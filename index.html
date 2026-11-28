@@ -5,35 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus Sequence Labs</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    :root { --bg:#050505; --gold:#d4af37; --text:#f0f0f0; --muted:#a0a0a0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:Inter,sans-serif; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; border-bottom:1px solid #333; }
+    nav a { color:var(--gold); margin-left:1.2rem; text-decoration:none; font-weight:600; text-transform:uppercase; font-size:0.85rem; }
+    .hero { text-align:center; padding:5rem 1rem; }
+    h1 { font-size:3rem; color:var(--gold); }
+    .tagline { color:var(--gold); letter-spacing:0.15em; margin:0.5rem 0 1.5rem; }
+    .card { background:#111; border:1px solid #333; padding:1.5rem; max-width:600px; margin:2rem auto; }
+    footer { text-align:center; padding:2rem; color:var(--muted); border-top:1px solid #333; margin-top:3rem; }
+  </style>
 </head>
 <body>
   <header>
-    <a href="/" class="logo-link"><img src="/assets/logo.png" alt="Nexus Sequence Labs"></a>
+    <strong style="color:var(--gold);">NEXUS SEQUENCE LABS</strong>
     <nav>
       <a href="/">Home</a>
       <a href="/compounds/">Compounds</a>
-      <a href="/research/">Research</a>
-      <a href="/shop/">Shop</a>
       <a href="/about/">About</a>
-      <a href="/compliance/">Compliance</a>
       <a href="/contact/">Contact</a>
     </nav>
   </header>
   <section class="hero">
-    <img src="/assets/logo.png" alt="Logo" class="logo-large">
     <h1>NEXUS SEQUENCE LABS</h1>
-    <p class="tagline">Research Without the Noise</p>
-    <div class="disclaimer"><strong>FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</strong></div>
-  </section>
-  <section>
-    <h2>Compounds</h2>
-    <div class="cards">
-      <a href="/compounds/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>View Compounds</h3><p>Research reference.</p></a>
+    <p class="tagline">RESEARCH WITHOUT THE NOISE</p>
+    <div class="card">
+      <p><strong>FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</strong></p>
+      <p style="margin-top:1rem;color:var(--muted);">Small, focused research supplier. Inventory expands based on requests.</p>
     </div>
   </section>
-  <footer>
-    <div class="footer-bottom"><p><strong>FOR RESEARCH USE ONLY</strong></p><p>© Nexus Sequence Labs</p></div>
-  </footer>
+  <footer>© Nexus Sequence Labs — Research Use Only</footer>
 </body>
 </html>
