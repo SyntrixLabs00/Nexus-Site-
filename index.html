@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nexus Sequence Labs</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="age-gate" id="ageGate">
+    <div class="age-gate-box">
+      <h2>Age Verification</h2>
+      <label><input type="checkbox" id="ageCheck"><span>I am 21+ for research only.</span></label>
+      <button id="ageEnter" disabled>Enter</button>
+    </div>
+  </div>
+  <header>
+    <a href="/" class="logo-link"><img src="/assets/logo.png" alt="Logo"></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/compounds/">Compounds</a>
+      <a href="/research/">Research</a>
+      <a href="/shop/">Shop</a>
+      <a href="/about/">About</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/contact/">Contact</a>
+      <a href="/account/">Account</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <img src="/assets/logo.png" alt="Logo" class="logo-large">
+    <h1>NEXUS SEQUENCE LABS</h1>
+    <p class="tagline">Research Without the Noise</p>
+  </section>
+  <section>
+    <h2>Compounds</h2>
+    <p><a href="/compounds/">View all compounds →</a></p>
+  </section>
+  <footer>
+    <div class="footer-grid">
+      <div><h4>Policies</h4>
+        <a href="/legal/shipping/">Shipping</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/legal/privacy/">Privacy</a>
+        <a href="/legal/refund/">Refund</a>
+        <a href="/legal/payment/">Payment</a>
+        <a href="/legal/disclaimer/">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>FOR RESEARCH USE ONLY</p></div>
+  </footer>
+  <script>
+    const g=document.getElementById('ageGate'),c=document.getElementById('ageCheck'),e=document.getElementById('ageEnter');
+    if(localStorage.getItem('nsl_age_verified')==='true') g.classList.add('hidden');
+    c.onchange=()=>e.disabled=!c.checked;
+    e.onclick=()=>{if(c.checked){localStorage.setItem('nsl_age_verified','true');g.classList.add('hidden');}};
+  </script>
+</body>
+</html>
