@@ -12,11 +12,8 @@
   <div class="age-gate" id="ageGate">
     <div class="age-gate-box">
       <h2>Age Verification Required</h2>
-      <p>This website contains information about research compounds. You must be 21 years of age or older to enter.</p>
-      <label>
-        <input type="checkbox" id="ageCheck">
-        <span>I confirm that I am 21 years of age or older. I am accessing this site solely for laboratory research purposes. I understand that all materials discussed are for research use only and not for human or veterinary consumption.</span>
-      </label>
+      <p>You must be 21 years of age or older to enter.</p>
+      <label><input type="checkbox" id="ageCheck"><span>I confirm I am 21+ and accessing for laboratory research purposes only.</span></label>
       <button id="ageEnter" disabled>Enter Site</button>
     </div>
   </div>
@@ -25,57 +22,47 @@
     <a href="/" class="logo-link"><img src="/assets/logo.png" alt="Nexus Sequence Labs"></a>
     <nav>
       <a href="/">Home</a>
+      <a href="/compounds/">Compounds</a>
       <a href="/shop/">Shop</a>
-      <a href="/research/">Research</a>
-      <a href="/reference/">Reference</a>
-      <a href="/certificates/">Certificates</a>
-      <a href="/about/">About</a>
+      <a href="/account/">Account</a>
       <a href="/contact/">Contact</a>
-      <a href="/compliance/">Compliance</a>
     </nav>
   </header>
 
   <section class="hero">
-    <img src="/assets/logo.png" alt="Nexus Sequence Labs Emblem" class="logo-large">
+    <img src="/assets/logo.png" alt="Nexus Sequence Labs" class="logo-large">
     <h1>NEXUS SEQUENCE LABS</h1>
     <p class="tagline">Research Without the Noise</p>
     <div class="disclaimer">
-      <strong>FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</strong><br>
-      All information on this site is intended solely for qualified laboratory research. Not for human or veterinary use.
+      <strong>FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</strong>
     </div>
   </section>
 
   <section>
-    <h2>Featured Research Compounds</h2>
+    <h2>Featured Compounds</h2>
     <div class="cards">
-      <article class="card">
-        <div class="badge">RESEARCH USE ONLY</div>
-        <h3>BPC-157</h3>
-        <p>Synthetic pentadecapeptide studied in laboratory models for tissue and recovery research.</p>
-      </article>
-      <article class="card">
-        <div class="badge">RESEARCH USE ONLY</div>
-        <h3>TB-500</h3>
-        <p>Thymosin beta-4 fragment examined in preclinical research involving cellular migration.</p>
-      </article>
-      <article class="card">
-        <div class="badge">RESEARCH USE ONLY</div>
-        <h3>GHK-Cu</h3>
-        <p>Copper-binding tripeptide used in laboratory studies of skin and tissue models.</p>
-      </article>
-      <article class="card">
-        <div class="badge">RESEARCH USE ONLY</div>
-        <h3>Retatrutide</h3>
-        <p>Triple receptor agonist compound investigated in metabolic research settings.</p>
-      </article>
+      <a href="/compounds/bpc-157/" class="card" style="display:block;color:inherit;"><div class="badge">RESEARCH USE ONLY</div><h3>BPC-157</h3><p>Synthetic peptide studied in tissue recovery research models.</p></a>
+      <a href="/compounds/tb-500/" class="card" style="display:block;color:inherit;"><div class="badge">RESEARCH USE ONLY</div><h3>TB-500</h3><p>Thymosin fragment examined in cellular research.</p></a>
+      <a href="/compounds/ghk-cu/" class="card" style="display:block;color:inherit;"><div class="badge">RESEARCH USE ONLY</div><h3>GHK-Cu</h3><p>Copper peptide used in tissue remodeling studies.</p></a>
+      <a href="/compounds/retatrutide/" class="card" style="display:block;color:inherit;"><div class="badge">RESEARCH USE ONLY</div><h3>Retatrutide</h3><p>Triple agonist investigated in metabolic research.</p></a>
     </div>
-    <p style="text-align:center; margin-top:2rem;"><a href="/research/">View all research compounds →</a></p>
+    <p style="text-align:center;margin-top:1.5rem;"><a href="/compounds/">View all compounds →</a></p>
   </section>
 
   <footer>
-    <p><strong>NEXUS SEQUENCE LABS</strong> — Research Without the Noise</p>
-    <p style="margin-top:0.75rem;"><strong>FOR RESEARCH USE ONLY — NOT FOR HUMAN USE</strong></p>
-    <p>© <span id="year"></span> Nexus Sequence Labs. All rights reserved.</p>
+    <div class="footer-grid">
+      <div><h4>Shop</h4><a href="/shop/">Agents</a></div>
+      <div><h4>Account</h4><a href="/account/">My Account</a><a href="/account/recover/">Password Recovery</a></div>
+      <div><h4>Policies</h4>
+        <a href="/legal/Shipping-and-Handling.pdf" target="_blank">Shipping & Handling</a>
+        <a href="/legal/Terms-and-Conditions.pdf" target="_blank">Terms and Conditions</a>
+        <a href="/legal/Privacy-Policy.pdf" target="_blank">Privacy Policy</a>
+        <a href="/legal/Refund-Policy.pdf" target="_blank">Refund Policy</a>
+        <a href="/legal/Payment-Policy.pdf" target="_blank">Payment Policy</a>
+        <a href="/legal/Legal-Disclaimer.pdf" target="_blank">Legal Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><p><strong>FOR RESEARCH USE ONLY — NOT FOR HUMAN USE</strong></p><p>© <span id="year"></span> Nexus Sequence Labs</p></div>
   </footer>
 
   <script>
@@ -85,12 +72,7 @@
     const enter = document.getElementById('ageEnter');
     if (localStorage.getItem('nsl_age_verified') === 'true') gate.classList.add('hidden');
     check.addEventListener('change', () => enter.disabled = !check.checked);
-    enter.addEventListener('click', () => {
-      if (check.checked) {
-        localStorage.setItem('nsl_age_verified', 'true');
-        gate.classList.add('hidden');
-      }
-    });
+    enter.addEventListener('click', () => { if (check.checked) { localStorage.setItem('nsl_age_verified', 'true'); gate.classList.add('hidden'); } });
   </script>
 </body>
 </html>
