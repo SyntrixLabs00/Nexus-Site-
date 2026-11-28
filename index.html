@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus Sequence Labs — Research Without the Noise</title>
+  <title>Nexus Sequence Labs</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="icon" href="/assets/logo.png">
 </head>
 <body>
   <div class="age-gate" id="ageGate">
     <div class="age-gate-box">
       <h2>Age Verification Required</h2>
-      <p>You must be 21 years of age or older to enter.</p>
-      <label><input type="checkbox" id="ageCheck"><span>I confirm I am 21+ and accessing for laboratory research purposes only.</span></label>
-      <button id="ageEnter" disabled>Enter Site</button>
+      <p>You must be 21 years of age or older.</p>
+      <label><input type="checkbox" id="ageCheck"><span>I am 21+ accessing for research only.</span></label>
+      <button id="ageEnter" disabled>Enter</button>
     </div>
   </div>
   <header>
@@ -28,21 +27,19 @@
     </nav>
   </header>
   <section class="hero">
-    <img src="/assets/logo.png" alt="Nexus Sequence Labs" class="logo-large">
+    <img src="/assets/logo.png" alt="Logo" class="logo-large">
     <h1>NEXUS SEQUENCE LABS</h1>
     <p class="tagline">Research Without the Noise</p>
-    <div class="disclaimer"><strong>FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</strong></div>
   </section>
   <section>
     <h2>Compounds</h2>
-    <p style="color:var(--text-muted);margin-bottom:1.5rem;">Small, focused research inventory. Click any compound for details.</p>
     <div class="cards">
-      <a href="/compounds/bpc-157/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>BPC-157</h3><p>Synthetic pentadecapeptide studied in tissue research models.</p></a>
-      <a href="/compounds/tb-500/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>TB-500</h3><p>Thymosin beta-4 fragment in cellular research.</p></a>
-      <a href="/compounds/ghk-cu/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>GHK-Cu</h3><p>Copper tripeptide in remodeling studies.</p></a>
+      <a href="/compounds/bpc-157/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>BPC-157</h3><p>Synthetic peptide in tissue research models.</p></a>
+      <a href="/compounds/tb-500/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>TB-500</h3><p>Thymosin fragment in cellular research.</p></a>
+      <a href="/compounds/ghk-cu/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>GHK-Cu</h3><p>Copper peptide in remodeling studies.</p></a>
       <a href="/compounds/retatrutide/" class="card" style="display:block;color:inherit;"><div class="badge">RUO</div><h3>Retatrutide</h3><p>Triple agonist in metabolic research.</p></a>
     </div>
-    <p style="text-align:center;margin-top:1.5rem;"><a href="/compounds/">View all compounds →</a></p>
+    <p style="text-align:center;margin-top:1rem;"><a href="/compounds/">View all compounds →</a></p>
   </section>
   <footer>
     <div class="footer-grid">
@@ -55,7 +52,7 @@
         <a href="/legal/disclaimer/">Legal Disclaimer</a>
       </div>
     </div>
-    <div class="footer-bottom"><p><strong>FOR RESEARCH USE ONLY — NOT FOR HUMAN USE</strong></p><p>© <span id="year"></span> Nexus Sequence Labs</p></div>
+    <div class="footer-bottom"><p><strong>FOR RESEARCH USE ONLY</strong></p><p>© <span id="year"></span> Nexus Sequence Labs</p></div>
   </footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
