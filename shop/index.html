@@ -3,49 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <title>Shop — Nexus Sequence Labs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    html, body { background:#050505; color:#f0f0f0; font-family: Inter, system-ui, -apple-system, sans-serif; line-height:1.6; margin:0; }
+    a { color:#d4af37; text-decoration:none; }
+    header { position:sticky; top:0; z-index:100; background:rgba(5,5,5,.92); border-bottom:1px solid rgba(212,175,55,.25); padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .logo-link img { height:48px; width:auto; }
+    nav a { margin-left:1rem; font-weight:500; letter-spacing:.03em; text-transform:uppercase; font-size:.85rem; }
+    h2 { font-size:1.8rem; color:#d4af37; margin:0 0 1rem; letter-spacing:.05em; text-transform:uppercase; border-bottom:1px solid rgba(212,175,55,.25); padding-bottom:.5rem; }
+    footer { border-top:1px solid rgba(212,175,55,.25); color:#a0a0a0; font-size:.85rem; margin-top:2rem; }
+    .age-gate { position:fixed; inset:0; background:rgba(0,0,0,.96); z-index:9999; display:flex; align-items:center; justify-content:center; padding:2rem; }
+    .age-gate.hidden { display:none; }
+    .age-gate-box { background:#0c0c0c; border:1px solid #d4af37; max-width:500px; width:100%; padding:2rem 1.4rem; text-align:center; }
+    .age-gate-box h2 { border:none; text-transform:none; letter-spacing:0; }
+    .age-gate-box label { display:flex; gap:.6rem; text-align:left; margin:1rem 0; }
+    .age-gate-box button { background:#d4af37; color:#000; font-weight:700; border:0; padding:.7rem 1.4rem; cursor:pointer; }
+    .age-gate-box button:disabled { opacity:.4; cursor:not-allowed; }
+    .nsl-note { color:#aaa; margin:0 0 1.25rem; }
+    .nsl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; }
+    .nsl-card { background:#111; border:1px solid #333; padding:1.1rem; border-radius:6px; display:flex; flex-direction:column; }
+    .nsl-card img { width:100%; height:150px; object-fit:contain; margin-bottom:.75rem; background:#000; }
+    .nsl-card h3 { margin:0 0 .35rem; color:#d4af37; font-size:1.15rem; }
+    .nsl-meta { color:#ccc; font-size:.95rem; margin:0; }
+    .nsl-price { font-size:1.25rem; margin:.7rem 0; }
+    .nsl-row { display:flex; gap:.4rem; margin-top:auto; align-items:center; }
+    .nsl-step, .nsl-add, .nsl-go, .nsl-clear { background:#d4af37; color:#000; font-weight:700; border:0; cursor:pointer; border-radius:4px; }
+    .nsl-step { width:2.2rem; height:2.4rem; font-size:1.2rem; }
+    .nsl-qty { width:3.2rem; height:2.4rem; text-align:center; background:#000; color:#fff; border:1px solid #444; border-radius:4px; font-size:1rem; }
+    .nsl-add { flex:1; height:2.4rem; }
+    .nsl-cart { background:#0c0c0c; border:1px solid rgba(212,175,55,.45); border-radius:6px; padding:1.1rem 1.2rem; margin-bottom:1.5rem; }
+    .nsl-cart h3 { color:#d4af37; margin:0 0 .75rem; letter-spacing:.04em; }
+    .nsl-line { display:flex; justify-content:space-between; gap:1rem; padding:.35rem 0; border-bottom:1px solid #222; }
+    .nsl-line button { background:none; border:0; color:#888; cursor:pointer; margin-left:.6rem; }
+    .nsl-money { display:flex; justify-content:space-between; margin-top:.35rem; }
+    .nsl-money.total { font-size:1.2rem; color:#f5d76e; margin-top:.6rem; font-weight:700; }
+    .nsl-push { color:#f5d76e; margin:.8rem 0 0; }
+    .nsl-form { display:grid; gap:.55rem; margin-top:1rem; }
+    .nsl-form input { width:100%; background:#000; color:#fff; border:1px solid #444; border-radius:4px; padding:.6rem .7rem; }
+    .nsl-two { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+    .nsl-check { display:flex; gap:.5rem; align-items:flex-start; color:#ccc; font-size:.92rem; }
+    .nsl-go, .nsl-clear { height:2.6rem; padding:0 1rem; }
+    .nsl-clear { background:#222; color:#ddd; }
+    .nsl-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .nsl-fine { color:#888; font-size:.85rem; margin-top:.6rem; }
+    .nsl-bar { position:sticky; bottom:0; background:#050505; border-top:1px solid rgba(212,175,55,.45); padding:.7rem 1rem; display:none; justify-content:space-between; align-items:center; z-index:50; }
+    @media (max-width:640px) { .nsl-two { grid-template-columns:1fr; } .nsl-bar { display:flex; } }
+  </style>
 </head>
 <body>
-  <script>
-(function () {
-  if (!document.querySelector('meta[name="viewport"]')) {
-    var m = document.createElement("meta");
-    m.name = "viewport";
-    m.content = "width=device-width, initial-scale=1";
-    document.head.appendChild(m);
-  }
-  if (document.getElementById("age-gate")) return;
-  var KEY = "nsl-age-ok";
-  var gate = document.createElement("div");
-  gate.className = "age-gate";
-  gate.id = "age-gate";
-  gate.innerHTML =
-    '<div class="age-gate-box">' +
-      '<h2>21+ Research Access</h2>' +
-      '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-      '<label><input type="checkbox" id="age-check"> ' +
-      '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-      '<button type="button" id="age-enter" disabled>Enter</button>' +
-    '</div>';
-  document.body.insertBefore(gate, document.body.firstChild);
-  var box = document.getElementById("age-check");
-  var btn = document.getElementById("age-enter");
-  function closeGate() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
-    gate.classList.add("hidden");
-  }
-  try {
-    if (localStorage.getItem(KEY) === "1") {
-      gate.classList.add("hidden");
-      return;
-    }
-  } catch (e) {}
-  box.addEventListener("change", function () { btn.disabled = !box.checked; });
-  btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-})();
-</script>
   <header>
-    <a href="/" class="logo-link"><img src="/assets/logo.png" alt="Nexus Sequence Labs"></a>
+    <a href="/" class="logo-link"><img src="https://nexussequencelabs.com/assets/logo.png" alt="Nexus Sequence Labs"></a>
     <nav>
       <a href="/">Home</a>
       <a href="/compounds/">Compounds</a>
@@ -57,102 +65,126 @@
     </nav>
   </header>
 
-  <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem;">
+  <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem 1rem;">
     <h2>Shop</h2>
-    <p style="color:#aaa; margin-bottom:2rem;">Small batch. Independently tested. Research use only.</p>
+    <p class="nsl-note">Add as many vials as you want. One order, one total. Shipping and handling are charged once, not per vial. Both drop to $0 when the product total is $250 or more. Research use only. US shipping only.</p>
+    <div class="nsl-cart" id="cart-box">
+      <h3>Order</h3>
+      <div id="cart-lines"></div>
+    </div>
+    <div class="nsl-grid" id="catalog">
 
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem;">
-
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/BPC-157%2010MG.png" alt="BPC-157" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">BPC-157</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">10 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$49</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/BPC-157%2010MG.png" alt="BPC-157">
+        <h3>BPC-157</h3>
+        <p class="nsl-meta">10 mg · Research Use Only</p>
+        <p class="nsl-price">$49</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="bpc157" data-name="BPC-157" data-size="10 mg" data-price="49">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/GHK-Cu%20100MG.png" alt="GHK-Cu" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">GHK-Cu</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">100 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$69</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/GHK-Cu%20100MG.png" alt="GHK-Cu">
+        <h3>GHK-Cu</h3>
+        <p class="nsl-meta">100 mg · Research Use Only</p>
+        <p class="nsl-price">$69</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="ghkcu" data-name="GHK-Cu" data-size="100 mg" data-price="69">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/KLOW%2080MG.png" alt="KLOW" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">KLOW</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">80 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$89</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/KLOW%2080MG.png" alt="KLOW">
+        <h3>KLOW</h3>
+        <p class="nsl-meta">80 mg · Research Use Only</p>
+        <p class="nsl-price">$89</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="klow" data-name="KLOW" data-size="80 mg" data-price="89">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/MOTS-C%2040MG.png" alt="MOTS-C" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">MOTS-C</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">40 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$59</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/MOTS-C%2040MG.png" alt="MOTS-C">
+        <h3>MOTS-C</h3>
+        <p class="nsl-meta">40 mg · Research Use Only</p>
+        <p class="nsl-price">$59</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="motsc" data-name="MOTS-C" data-size="40 mg" data-price="59">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/Retatrutide%2010.png" alt="Retatrutide" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">Retatrutide</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">10 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$79</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/Retatrutide%2010.png" alt="Retatrutide">
+        <h3>Retatrutide</h3>
+        <p class="nsl-meta">10 mg · Research Use Only</p>
+        <p class="nsl-price">$79</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="reta" data-name="Retatrutide" data-size="10 mg" data-price="79">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/Semaglutide%205MG.png" alt="Semaglutide" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">Semaglutide</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">5 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$55</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/Semaglutide%205MG.png" alt="Semaglutide">
+        <h3>Semaglutide</h3>
+        <p class="nsl-meta">5 mg · Research Use Only</p>
+        <p class="nsl-price">$55</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="sema" data-name="Semaglutide" data-size="5 mg" data-price="55">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/TB-500%2010MG.png" alt="TB-500" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">TB-500</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">10 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$45</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/TB-500%2010MG.png" alt="TB-500">
+        <h3>TB-500</h3>
+        <p class="nsl-meta">10 mg · Research Use Only</p>
+        <p class="nsl-price">$45</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="tb500" data-name="TB-500" data-size="10 mg" data-price="45">Add</button>
         </div>
       </div>
 
-      <div style="background:#111; border:1px solid #333; padding:1.25rem; border-radius:6px; display:flex; flex-direction:column;">
-        <img src="/assets/Tesamorelin%205MG.png" alt="Tesamorelin" style="width:100%; height:160px; object-fit:contain; margin-bottom:0.75rem; background:#000;">
-        <h3 style="margin:0 0 0.5rem; color:#d4af37;">Tesamorelin</h3>
-        <p style="flex-grow:1; color:#ccc; font-size:0.95rem;">5 mg · Research Use Only</p>
-        <p style="font-size:1.25rem; margin:0.75rem 0;">$65</p>
-        <div style="display:flex; gap:0.5rem; margin-top:auto;">
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay BTC</a>
-          <a href="#" class="btn" style="background:#d4af37; color:#000; font-weight:700; flex:1; text-align:center; padding:0.6rem 0.5rem;">Pay Monero</a>
+      <div class="nsl-card">
+        <img src="https://nexussequencelabs.com/assets/Tesamorelin%205MG.png" alt="Tesamorelin">
+        <h3>Tesamorelin</h3>
+        <p class="nsl-meta">5 mg · Research Use Only</p>
+        <p class="nsl-price">$65</p>
+        <div class="nsl-row">
+          <button type="button" class="nsl-step" data-dir="-1">−</button>
+          <input class="nsl-qty" type="number" min="1" max="99" value="1">
+          <button type="button" class="nsl-step" data-dir="1">+</button>
+          <button type="button" class="nsl-add" data-id="tesa" data-name="Tesamorelin" data-size="5 mg" data-price="65">Add</button>
         </div>
       </div>
 
     </div>
   </section>
+
+  <div class="nsl-bar" id="cart-bar">
+    <span id="bar-text">Cart empty</span>
+    <button type="button" class="nsl-go" id="bar-jump">View order</button>
+  </div>
 
   <footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
@@ -176,10 +208,152 @@
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Nexus Sequence Labs</h4>
-        <p style="margin:0; font-size:0.9rem;">Veteran owned • USA 🇺🇸</p>
+        <p style="margin:0; font-size:0.9rem;">Veteran owned • USA</p>
         <p style="margin:0.5rem 0 0; font-size:0.85rem; color:#888;">FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</p>
       </div>
     </div>
   </footer>
+
+<script>
+(function () {
+  var SHIPPING = 12;
+  var HANDLING = 5;
+  var FREE_AT = 250;
+  var ORDER_EMAIL = "admin@nexussequencelabs.com";
+  var KEY = "nsl-cart";
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cart = {}; }
+  function money(n) { return "$" + n.toFixed(2); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+  function totals() {
+    var sub = 0, vials = 0, ids = Object.keys(cart);
+    ids.forEach(function (id) {
+      sub += cart[id].price * cart[id].qty;
+      vials += cart[id].qty;
+    });
+    var free = sub >= FREE_AT && sub > 0;
+    var ship = free ? 0 : (sub > 0 ? SHIPPING : 0);
+    var hand = free ? 0 : (sub > 0 ? HANDLING : 0);
+    return { sub: sub, vials: vials, ship: ship, hand: hand, total: sub + ship + hand, free: free, ids: ids };
+  }
+  function render() {
+    var t = totals();
+    var box = document.getElementById("cart-lines");
+    var bar = document.getElementById("bar-text");
+    if (!t.ids.length) {
+      box.innerHTML = "<p class=\"nsl-note\" style=\"margin:0;\">Nothing added yet. Set a quantity on a compound and hit Add. You can add several compounds on the same order.</p>";
+      bar.textContent = "Cart empty";
+      return;
+    }
+    var html = "";
+    t.ids.forEach(function (id) {
+      var item = cart[id];
+      html += "<div class=\"nsl-line\"><span>" + item.qty + " × " + item.name + " (" + item.size + ")</span><span>" + money(item.price * item.qty) + "<button type=\"button\" data-remove=\"" + id + "\">Remove</button></span></div>";
+    });
+    html += "<div class=\"nsl-money\"><span>Products (" + t.vials + " vials)</span><span>" + money(t.sub) + "</span></div>";
+    html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship) + "</span></div>";
+    html += "<div class=\"nsl-money\"><span>Handling</span><span>" + money(t.hand) + "</span></div>";
+    html += "<div class=\"nsl-money total\"><span>Order total</span><span>" + money(t.total) + "</span></div>";
+    if (t.free) {
+      html += "<p class=\"nsl-push\">Shipping and handling are $0 on this order.</p>";
+    } else {
+      html += "<p class=\"nsl-push\">Add " + money(FREE_AT - t.sub) + " more in product and the $" + (SHIPPING + HANDLING) + " shipping and handling come off.</p>";
+    }
+    html += "<form class=\"nsl-form\" id=\"order-form\">";
+    html += "<input name=\"name\" placeholder=\"Name\" required>";
+    html += "<input name=\"email\" type=\"email\" placeholder=\"Email\" required>";
+    html += "<input name=\"addr\" placeholder=\"Street address\" required>";
+    html += "<div class=\"nsl-two\"><input name=\"city\" placeholder=\"City\" required><input name=\"state\" placeholder=\"State\" required></div>";
+    html += "<input name=\"zip\" placeholder=\"ZIP code\" required pattern=\"[0-9]{5}(-[0-9]{4})?\">";
+    html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\" required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
+    html += "<div class=\"nsl-actions\"><button class=\"nsl-go\" type=\"submit\">Email this order</button><button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear order</button></div>";
+    html += "<p class=\"nsl-fine\">This emails the order. It does not take payment. We reply with one invoice for the total above.</p>";
+    html += "</form>";
+    box.innerHTML = html;
+    bar.textContent = t.vials + " vials · " + money(t.total);
+    document.getElementById("clear-cart").onclick = function () { cart = {}; save(); render(); };
+    document.getElementById("order-form").onsubmit = function (ev) {
+      ev.preventDefault();
+      var f = ev.target;
+      var lines = ["Nexus Sequence Labs research order", ""];
+      t.ids.forEach(function (id) {
+        var item = cart[id];
+        lines.push(item.qty + " x " + item.name + " " + item.size + " @ $" + item.price + " = $" + (item.price * item.qty));
+      });
+      lines.push("");
+      lines.push("Products: " + money(t.sub));
+      lines.push("Shipping: " + money(t.ship));
+      lines.push("Handling: " + money(t.hand));
+      lines.push("TOTAL: " + money(t.total));
+      lines.push("");
+      lines.push("Name: " + f.name.value);
+      lines.push("Email: " + f.email.value);
+      lines.push("Address: " + f.addr.value);
+      lines.push(f.city.value + ", " + f.state.value + " " + f.zip.value);
+      lines.push("");
+      lines.push("Buyer confirmed 21+ and laboratory research use only.");
+      window.location.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research order " + money(t.total)) + "&body=" + encodeURIComponent(lines.join("\n"));
+    };
+  }
+  document.getElementById("catalog").addEventListener("click", function (ev) {
+    var step = ev.target.closest(".nsl-step");
+    if (step) {
+      var input = step.parentNode.querySelector(".nsl-qty");
+      var n = parseInt(input.value, 10) || 1;
+      n += parseInt(step.getAttribute("data-dir"), 10);
+      if (n < 1) n = 1;
+      if (n > 99) n = 99;
+      input.value = n;
+      return;
+    }
+    var add = ev.target.closest(".nsl-add");
+    if (!add) return;
+    var input = add.parentNode.querySelector(".nsl-qty");
+    var qty = parseInt(input.value, 10) || 1;
+    if (qty < 1) qty = 1;
+    if (qty > 99) qty = 99;
+    var id = add.getAttribute("data-id");
+    if (!cart[id]) {
+      cart[id] = { name: add.getAttribute("data-name"), size: add.getAttribute("data-size"), price: parseFloat(add.getAttribute("data-price")), qty: 0 };
+    }
+    cart[id].qty += qty;
+    if (cart[id].qty > 99) cart[id].qty = 99;
+    input.value = 1;
+    save();
+    render();
+  });
+  document.getElementById("cart-lines").addEventListener("click", function (ev) {
+    var id = ev.target.getAttribute("data-remove");
+    if (!id) return;
+    delete cart[id];
+    save();
+    render();
+  });
+  document.getElementById("bar-jump").onclick = function () {
+    document.getElementById("cart-box").scrollIntoView({ behavior: "smooth" });
+  };
+  render();
+})();
+</script>
+<script>
+(function () {
+  var KEY = "nsl-age-ok";
+  if (document.getElementById("age-gate")) return;
+  var gate = document.createElement("div");
+  gate.className = "age-gate";
+  gate.id = "age-gate";
+  gate.innerHTML = '<div class="age-gate-box"><h2>21+ Research Access</h2><p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p><label><input type="checkbox" id="age-check"> <span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label><button type="button" id="age-enter" disabled>Enter</button></div>';
+  document.body.insertBefore(gate, document.body.firstChild);
+  var box = document.getElementById("age-check");
+  var btn = document.getElementById("age-enter");
+  try { if (localStorage.getItem(KEY) === "1") { gate.classList.add("hidden"); return; } } catch (e) {}
+  box.addEventListener("change", function () { btn.disabled = !box.checked; });
+  btn.addEventListener("click", function () {
+    if (!box.checked) return;
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    gate.classList.add("hidden");
+  });
+})();
+</script>
 </body>
 </html>
