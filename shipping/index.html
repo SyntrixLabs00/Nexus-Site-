@@ -3,62 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <title>Shipping & Handling — Nexus Sequence Labs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    html, body { background:#050505; color:#f0f0f0; font-family: Inter, system-ui, -apple-system, sans-serif; line-height:1.6; margin:0; }
+    a { color:#d4af37; text-decoration:none; }
+    header { position:sticky; top:0; z-index:100; background:rgba(5,5,5,.92); border-bottom:1px solid rgba(212,175,55,.25); padding:1rem 1.2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+    .logo-link img { height:48px; width:auto; }
+    nav a { margin-left:1rem; font-weight:500; letter-spacing:.03em; text-transform:uppercase; font-size:.85rem; }
+    h2 { font-size:1.8rem; color:#d4af37; margin:0 0 1rem; letter-spacing:.05em; text-transform:uppercase; border-bottom:1px solid rgba(212,175,55,.25); padding-bottom:.5rem; }
+    footer { border-top:1px solid rgba(212,175,55,.25); color:#a0a0a0; font-size:.85rem; margin-top:2rem; }
+    .age-gate { position:fixed; inset:0; background:rgba(0,0,0,.96); z-index:9999; display:flex; align-items:center; justify-content:center; padding:2rem; }
+    .age-gate.hidden { display:none; }
+    .age-gate-box { background:#0c0c0c; border:1px solid #d4af37; max-width:500px; width:100%; padding:2rem 1.4rem; text-align:center; }
+    .age-gate-box h2 { border:none; text-transform:none; letter-spacing:0; }
+    .age-gate-box label { display:flex; gap:.6rem; text-align:left; margin:1rem 0; }
+    .age-gate-box button { background:#d4af37; color:#000; font-weight:700; border:0; padding:.7rem 1.4rem; cursor:pointer; }
+    .age-gate-box button:disabled { opacity:.4; cursor:not-allowed; }
+  </style>
 </head>
 <body>
-  <script>
-(function () {
-  if (!document.querySelector('meta[name="viewport"]')) {
-    var m = document.createElement("meta");
-    m.name = "viewport";
-    m.content = "width=device-width, initial-scale=1";
-    document.head.appendChild(m);
-  }
-  if (document.getElementById("age-gate")) return;
-  var KEY = "nsl-age-ok";
-  var gate = document.createElement("div");
-  gate.className = "age-gate";
-  gate.id = "age-gate";
-  gate.innerHTML =
-    '<div class="age-gate-box">' +
-      '<h2>21+ Research Access</h2>' +
-      '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-      '<label><input type="checkbox" id="age-check"> ' +
-      '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-      '<button type="button" id="age-enter" disabled>Enter</button>' +
-    '</div>';
-  document.body.insertBefore(gate, document.body.firstChild);
-  var box = document.getElementById("age-check");
-  var btn = document.getElementById("age-enter");
-  function closeGate() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
-    gate.classList.add("hidden");
-  }
-  try {
-    if (localStorage.getItem(KEY) === "1") {
-      gate.classList.add("hidden");
-      return;
-    }
-  } catch (e) {}
-  box.addEventListener("change", function () { btn.disabled = !box.checked; });
-  btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-})();
-</script>
   <header>
-    <a href="/" class="logo-link"><img src="/assets/logo.png" alt="Nexus Sequence Labs"></a>
+    <a href="/" class="logo-link"><img src="https://nexussequencelabs.com/assets/logo.png" alt="Nexus Sequence Labs"></a>
     <nav>
-  <a href="/">Home</a>
-  <a href="/compounds/">Compounds</a>
-  <a href="/shop/">Shop</a>
-  <a href="/certificates/">Certificates</a>
-  <a href="/about/">About</a>
-  <a href="/compliance/">Compliance</a>
-  <a href="/contact/">Contact</a>
-</nav>
+      <a href="/">Home</a>
+      <a href="/compounds/">Compounds</a>
+      <a href="/shop/">Shop</a>
+      <a href="/certificates/">Certificates</a>
+      <a href="/about/">About</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/contact/">Contact</a>
+    </nav>
   </header>
   <section style="max-width:760px; margin:0 auto; padding:2rem 1rem;">
     <h2>Shipping & Handling</h2>
     <p>Orders are processed and shipped within 1–3 business days after payment confirmation. We ship domestically within the United States via tracked shipping. International shipping is not currently offered. Risk of loss passes to the buyer upon delivery to the carrier. Nexus Sequence Labs is not responsible for delays caused by carriers or customs. All shipments are discreetly packaged.</p>
+    <p style="margin-top:1rem;">Shipping is $12 per order. Handling is $5 per order. Neither fee is charged per vial. If the product total is $250 or more, shipping and handling are both $0. The shop total includes these fees before the order is sent.</p>
+    <p style="margin-top:1rem;">Materials are supplied for laboratory research use only. Not for human consumption.</p>
   </section>
   <footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
@@ -82,10 +63,30 @@
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Nexus Sequence Labs</h4>
-        <p style="margin:0; font-size:0.9rem;">Veteran owned • USA 🇺🇸</p>
+        <p style="margin:0; font-size:0.9rem;">Veteran owned • USA</p>
         <p style="margin:0.5rem 0 0; font-size:0.85rem; color:#888;">FOR RESEARCH USE ONLY. NOT FOR HUMAN CONSUMPTION.</p>
       </div>
     </div>
   </footer>
+  <script>
+  (function () {
+    var KEY = "nsl-age-ok";
+    if (document.getElementById("age-gate")) return;
+    var gate = document.createElement("div");
+    gate.className = "age-gate";
+    gate.id = "age-gate";
+    gate.innerHTML = '<div class="age-gate-box"><h2>21+ Research Access</h2><p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p><label><input type="checkbox" id="age-check"> <span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label><button type="button" id="age-enter" disabled>Enter</button></div>';
+    document.body.insertBefore(gate, document.body.firstChild);
+    var box = document.getElementById("age-check");
+    var btn = document.getElementById("age-enter");
+    try { if (localStorage.getItem(KEY) === "1") { gate.classList.add("hidden"); return; } } catch (e) {}
+    box.addEventListener("change", function () { btn.disabled = !box.checked; });
+    btn.addEventListener("click", function () {
+      if (!box.checked) return;
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      gate.classList.add("hidden");
+    });
+  })();
+  </script>
 </body>
 </html>
