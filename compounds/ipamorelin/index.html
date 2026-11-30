@@ -6,6 +6,44 @@
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+  <script>
+(function () {
+  if (!document.querySelector('meta[name="viewport"]')) {
+    var m = document.createElement("meta");
+    m.name = "viewport";
+    m.content = "width=device-width, initial-scale=1";
+    document.head.appendChild(m);
+  }
+  if (document.getElementById("age-gate")) return;
+  var KEY = "nsl-age-ok";
+  var gate = document.createElement("div");
+  gate.className = "age-gate";
+  gate.id = "age-gate";
+  gate.innerHTML =
+    '<div class="age-gate-box">' +
+      '<h2>21+ Research Access</h2>' +
+      '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
+      '<label><input type="checkbox" id="age-check"> ' +
+      '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
+      '<button type="button" id="age-enter" disabled>Enter</button>' +
+    '</div>';
+  document.body.insertBefore(gate, document.body.firstChild);
+  var box = document.getElementById("age-check");
+  var btn = document.getElementById("age-enter");
+  function closeGate() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    gate.classList.add("hidden");
+  }
+  try {
+    if (localStorage.getItem(KEY) === "1") {
+      gate.classList.add("hidden");
+      return;
+    }
+  } catch (e) {}
+  box.addEventListener("change", function () { btn.disabled = !box.checked; });
+  btn.addEventListener("click", function () { if (box.checked) closeGate(); });
+})();
+</script>
   <header>
     <a href="/" class="logo-link"><img src="/assets/logo.png" alt="Nexus Sequence Labs"></a>
   <nav>
