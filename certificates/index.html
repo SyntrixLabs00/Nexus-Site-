@@ -8,10 +8,13 @@
     .coa-wrap { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem; }
     .coa-wrap p { color: #a0a0a0; margin-bottom: 1rem; }
     .coa-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
-    .coa-table th, .coa-table td { text-align: left; padding: 0.85rem 0.7rem; border-bottom: 1px solid rgba(212,175,55,0.25); }
+    .coa-table th, .coa-table td { text-align: left; padding: 0.85rem 0.7rem; border-bottom: 1px solid rgba(212,175,55,0.25); vertical-align: top; }
     .coa-table th { color: #d4af37; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
     .coa-table td { color: #f0f0f0; }
     .coa-note { color: #888; font-size: 0.85rem; margin-top: 1.25rem; }
+    @media (max-width: 800px) {
+      .coa-table { display: block; overflow-x: auto; }
+    }
   </style>
 </head>
 <body>
@@ -68,7 +71,7 @@
 
   <section class="coa-wrap">
     <h2>Certificates of Analysis</h2>
-    <p>All batches are third-party tested. COAs are posted here as they become available. The lot identifier, test method, and results stay visible. The upstream supplier’s name may be redacted. That commercial detail is withheld to protect confidential sourcing relationships and the continuity of supply. The analytical record itself is not changed.</p>
+    <p>Current batch records are posted below. The compound, amount, lot, and result on each row are taken from the linked certificate. The test reported on these records is chromatographic purity.</p>
     <p>These records are for laboratory research reference only. They are not a claim of fitness for human use, veterinary use, or any use outside a research setting.</p>
 
     <table class="coa-table">
@@ -84,16 +87,72 @@
       </thead>
       <tbody>
         <tr>
+          <td>BPC-157</td>
+          <td>10 mg</td>
+          <td>PEP260628-BPC10</td>
+          <td>Chromatography</td>
+          <td>99.12%</td>
+          <td><a href="/certificates/COA/bpc157-10mg-260628pdf.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
+          <td>GHK-Cu</td>
+          <td>100 mg</td>
+          <td>PEP260705-CU100</td>
+          <td>Chromatography</td>
+          <td>99.6%</td>
+          <td><a href="/certificates/COA/ghkcu-100mg-260705.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
+          <td>KLOW</td>
+          <td>80 mg</td>
+          <td>PEP260704-KLW80</td>
+          <td>Chromatography</td>
+          <td>Meets spec (at least 98.0%). No exact percentage is printed.</td>
+          <td><a href="/certificates/COA/klow-80mg-260704.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
+          <td>MOTS-C</td>
+          <td>40 mg</td>
+          <td>PEP260712-MOTS4C40</td>
+          <td>Chromatography</td>
+          <td>99.13%</td>
+          <td><a href="/certificates/COA/mots-c-40mg-260712.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
           <td>Retatrutide</td>
           <td>10 mg</td>
-          <td>RT2623</td>
-          <td>HPLC</td>
+          <td>PEP260712-RT10</td>
+          <td>Chromatography</td>
           <td>99.25%</td>
-          <td><a href="/certificates/COA/retatrutide-10mg-RT2623.pdf" target="_blank" rel="noopener">View PDF</a></td>
+          <td><a href="/certificates/COA/retatrutide-10mg-260712.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
+          <td>Semaglutide</td>
+          <td>5 mg</td>
+          <td>PEP260705-SM5</td>
+          <td>Chromatography</td>
+          <td>99.2%</td>
+          <td><a href="/certificates/COA/semaglutide-5mg-260705.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
+          <td>TB-500</td>
+          <td>10 mg</td>
+          <td>PEP260715-BT10</td>
+          <td>Chromatography</td>
+          <td>99.3%</td>
+          <td><a href="/certificates/COA/tb-500-10mg-260715.pdf" target="_blank" rel="noopener">View PDF</a></td>
+        </tr>
+        <tr>
+          <td>Tesamorelin</td>
+          <td>10 mg</td>
+          <td>PEP260709-TSM10</td>
+          <td>Chromatography</td>
+          <td>99.1%</td>
+          <td><a href="/certificates/COA/tesamorelin-10mg-260709pdf.pdf" target="_blank" rel="noopener">View PDF</a></td>
         </tr>
       </tbody>
     </table>
-    <p class="coa-note">Additional lots will be added as testing is completed.</p>
+    <p class="coa-note">Additional lots will be added as records are completed.</p>
   </section>
 
   <footer>
