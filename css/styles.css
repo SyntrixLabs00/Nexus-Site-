@@ -421,3 +421,33 @@ header nav a {
   .brand img { height: 64px; }
   header { min-height: 72px; }
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  line-height: normal;
+  text-decoration: none;
+}
+.brand img {
+  height: 68px;
+  width: auto;
+  flex: 0 0 auto;
+}
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  color: #e6c35c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .brand { gap: 8px; }
+  .brand img { height: 54px; }
+  .brand-name { font-size: 11px; letter-spacing: 0.12em; }
+}
