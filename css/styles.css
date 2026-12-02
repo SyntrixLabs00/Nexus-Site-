@@ -451,3 +451,41 @@ header nav a {
   .brand img { height: 54px; }
   .brand-name { font-size: 11px; letter-spacing: 0.12em; }
 }
+header.home-test .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  line-height: normal;
+  text-decoration: none;
+}
+header.home-test .brand img {
+  height: 64px;
+  width: auto;
+}
+header.home-test .brand-name {
+  display: flex;
+  flex-direction: column;
+  color: #e6c35c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.home-hero {
+  text-align: center;
+  padding: 28px 16px 8px;
+}
+.home-hero img {
+  width: min(420px, 86vw);
+  height: auto;
+}
+.home-hero p {
+  color: #b7b7b7;
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  header.home-test .brand img { height: 52px; }
+  header.home-test .brand-name { font-size: 10px; letter-spacing: 0.12em; }
+}
