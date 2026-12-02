@@ -331,3 +331,36 @@ footer a {
 footer a:hover {
   color: #d4af37;
 }
+
+.nsl-tools { display:flex; align-items:center; gap:0.15rem; margin-left:0.4rem; }
+.nsl-iconbtn {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:42px; height:42px; padding:0; border:0; background:transparent; cursor:pointer;
+}
+.nsl-iconbtn svg { width:22px; height:22px; fill:none; stroke:#d4af37; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.nsl-badge {
+  position:absolute; top:4px; right:2px; min-width:16px; height:16px; padding:0 4px;
+  border-radius:99px; background:#d4af37; color:#000; font-size:0.65rem; font-weight:700;
+  line-height:16px; text-align:center;
+}
+.nsl-badge[hidden] { display:none !important; }
+.nsl-burger { display:none; }
+
+@media (max-width: 760px) {
+  .nsl-burger { display:inline-flex; }
+  header:has(.nsl-burger) {
+    flex-wrap:nowrap !important; align-items:center !important;
+    justify-content:space-between !important; padding:0.55rem 0.7rem !important; gap:0.5rem !important;
+  }
+  header:has(.nsl-burger) nav { display:none !important; }
+  header.nav-open nav {
+    display:flex !important; flex-direction:column; position:absolute; left:0; right:0; top:100%;
+    width:100% !important; max-width:none !important; background:#050505;
+    border-bottom:1px solid rgba(212,175,55,.4); padding:0.25rem 0 0.5rem; z-index:300;
+  }
+  header.nav-open nav a {
+    margin:0 !important; padding:0.9rem 1.25rem !important; font-size:0.95rem !important;
+    letter-spacing:0.08em !important; text-align:left !important; flex-basis:auto !important;
+    border-top:1px solid rgba(212,175,55,.15);
+  }
+}
