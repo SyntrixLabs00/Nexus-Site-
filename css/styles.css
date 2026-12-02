@@ -364,3 +364,60 @@ footer a:hover {
     border-top:1px solid rgba(212,175,55,.15);
   }
 }
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 6px 10px 6px 6px;
+  min-height: 84px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+.brand img {
+  height: 78px;
+  width: auto;
+  display: block;
+}
+.nsl-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nsl-burger {
+  display: inline-flex;
+}
+.nsl-iconbtn {
+  width: 46px;
+  height: 46px;
+}
+header nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 8px;
+  background: #0c0c0e;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  z-index: 60;
+}
+header.nav-open nav {
+  display: flex;
+}
+header nav a {
+  padding: 14px 16px;
+}
+@media (max-width: 640px) {
+  .brand img { height: 64px; }
+  header { min-height: 72px; }
+}
