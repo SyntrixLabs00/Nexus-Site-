@@ -64,15 +64,4 @@
   document.addEventListener("click", function () { setTimeout(paint, 0); });
   window.addEventListener("storage", paint);
 })();
-if (!header || !nav || header.querySelector(".nsl-tools")) return;
-  var brand = header.querySelector(".brand");
-  if (!brand) {
-    var img = header.querySelector("img");
-    if (img) brand = img.closest("a") || img.parentElement;
-  }
-  if (brand && !brand.querySelector(".brand-name")) {
-    var name = document.createElement("span");
-    name.className = "brand-name";
-    name.innerHTML = "<span>Nexus</span><span>Sequence</span><span>Labs</span>";
-    brand.appendChild(name);
-  }
+
