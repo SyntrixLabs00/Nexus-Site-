@@ -64,3 +64,4 @@
   document.addEventListener("click", function () { setTimeout(paint, 0); });
   window.addEventListener("storage", paint);
 })();
+if (!header || !nav || header.querySelector(".nsl-tools")) return;
