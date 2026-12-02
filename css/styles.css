@@ -528,3 +528,27 @@ header.home-test .brand-name {
   header.home-test .brand-name { font-size: 11px; letter-spacing: 0.12em; }
   header.home-test nav a { margin: 0 10px 6px 0; font-size: 12px; }
 }
+header.home-test {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 8px 10px !important;
+}
+header.home-test .brand img { height: 48px !important; }
+header.home-test .brand-name { font-size: 11px !important; }
+header.home-test nav {
+  display: none !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  flex-direction: column !important;
+  background: #050505 !important;
+  border-bottom: 1px solid rgba(212,175,55,.4) !important;
+  z-index: 300 !important;
+}
+header.home-test.nav-open nav { display: flex !important; }
+header.home-test .nsl-burger { display: inline-flex !important; }
