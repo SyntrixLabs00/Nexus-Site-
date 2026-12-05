@@ -3,66 +3,225 @@
 <head>
   <meta charset="UTF-8">
   <title>Privacy Policy — Nexus Sequence Labs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .policy { max-width: 760px; margin: 0 auto; padding: 3rem 1.2rem 4rem; }
+    .policy .company {
+      color: #f5d76e;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+    }
+    .policy h2 { margin-top: 0; }
+    .policy .meta { color: #a0a0a0; font-size: 0.92rem; margin: 0.75rem 0 0; }
+    .policy h3 {
+      color: #d4af37;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      margin: 2.1rem 0 0.65rem;
+      border: 0;
+      padding: 0;
+    }
+    .policy h4 {
+      color: #f5d76e;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.2rem 0 0.45rem;
+    }
+    .policy p, .policy li { color: #c8c8c8; }
+    .policy p { margin: 0 0 0.9rem; }
+    .policy a { color: #d4af37; }
+    .policy ul { margin: 0 0 0.9rem 1.2rem; }
+    .policy li { margin: 0 0 0.45rem; }
+    .policy-toc {
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: #0c0c0c;
+      padding: 1rem 1.2rem;
+      margin: 1.6rem 0 0.2rem;
+    }
+    .policy-toc p {
+      color: #f5d76e;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.6rem;
+    }
+    .policy-toc ol { margin: 0 0 0 1.2rem; }
+    .policy-toc li { margin: 0.2rem 0; font-size: 0.92rem; }
+  </style>
 </head>
 <body>
-  <script>
-(function () {
-  if (!document.querySelector('meta[name="viewport"]')) {
-    var m = document.createElement("meta");
-    m.name = "viewport";
-    m.content = "width=device-width, initial-scale=1";
-    document.head.appendChild(m);
-  }
-  if (document.getElementById("age-gate")) return;
-  var KEY = "nsl-age-ok";
-  var gate = document.createElement("div");
-  gate.className = "age-gate";
-  gate.id = "age-gate";
-  gate.innerHTML =
-    '<div class="age-gate-box">' +
-      '<h2>21+ Research Access</h2>' +
-      '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-      '<label><input type="checkbox" id="age-check"> ' +
-      '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-      '<button type="button" id="age-enter" disabled>Enter</button>' +
-    '</div>';
-  document.body.insertBefore(gate, document.body.firstChild);
-  var box = document.getElementById("age-check");
-  var btn = document.getElementById("age-enter");
-  function closeGate() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
-    gate.classList.add("hidden");
-  }
-  try {
-    if (localStorage.getItem(KEY) === "1") {
-      gate.classList.add("hidden");
-      return;
-    }
-  } catch (e) {}
-  box.addEventListener("change", function () { btn.disabled = !box.checked; });
-  btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-})();
-</script>
   <header class="home-test">
-  <a class="brand" href="/">
-    <img src="/mark.png" alt="">
-    <span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span>
-  </a>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/compounds/">Compounds</a>
-    <a href="/shop/">Shop</a>
-    <a href="/certificates/">Certificates</a>
-    <a href="/about/">About</a>
-    <a href="/compliance/">Compliance</a>
-    <a href="/contact/">Contact</a>
-  </nav>
-</header>
-  <section style="max-width:760px; margin:0 auto; padding:2rem 1rem;">
+    <a class="brand" href="/">
+      <img src="/mark.png" alt="">
+      <span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/compounds/">Compounds</a>
+      <a href="/shop/">Shop</a>
+      <a href="/certificates/">Certificates</a>
+      <a href="/about/">About</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
+  <section class="policy">
+    <p class="company">Nexus Sequence Labs, LLC</p>
     <h2>Privacy Policy</h2>
-    <p>We collect only the information necessary to process orders and respond to inquiries. This may include name, shipping address, email address, and payment reference information. We do not sell or share personal data with third parties except as required to fulfill an order or as required by law. Order-related information is retained for record-keeping purposes. You may request deletion of non-transactional data by contacting us.</p>
+    <p class="meta">Effective Date: December 5, 2026</p>
+    <p class="meta">Last Updated: December 5, 2026</p>
+
+    <nav class="policy-toc" aria-label="Privacy sections">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#s1">Introduction</a></li>
+        <li><a href="#s2">Information We May Collect</a></li>
+        <li><a href="#s3">How We Use Information</a></li>
+        <li><a href="#s4">How We May Disclose Information</a></li>
+        <li><a href="#s5">Sale or Sharing of Personal Information</a></li>
+        <li><a href="#s6">Data Retention</a></li>
+        <li><a href="#s7">Data Security</a></li>
+        <li><a href="#s8">Your Privacy Rights</a></li>
+        <li><a href="#s9">Email Communications</a></li>
+        <li><a href="#s10">Children's Privacy</a></li>
+        <li><a href="#s11">Third-Party Websites</a></li>
+        <li><a href="#s12">Changes to This Privacy Policy</a></li>
+        <li><a href="#s13">Contact and Privacy Requests</a></li>
+      </ol>
+    </nav>
+
+    <h3 id="s1">1. Introduction</h3>
+    <p>Nexus Sequence Labs, LLC ("Nexus Sequence Labs," "Nexus," "we," "us," or "our") respects the privacy of individuals who visit our website or communicate with our business.</p>
+    <p>This Privacy Policy explains the categories of information we may collect, how that information may be used and disclosed, the measures we take to protect it, and the choices that may be available to you.</p>
+    <p>This policy applies to information collected through <a href="https://www.nexussequencelabs.com">https://www.nexussequencelabs.com</a> and related communications that link to or reference this policy.</p>
+    <p>Our privacy practices are subject to applicable federal and state privacy laws.</p>
+
+    <h3 id="s2">2. Information We May Collect</h3>
+    <p>Depending on how you interact with our website and which features are enabled, we may collect the following categories of information.</p>
+
+    <h4>A. Information You Provide</h4>
+    <p>Information voluntarily submitted through a contact form, order inquiry, email, or other communication may include:</p>
+    <ul>
+      <li>Name</li>
+      <li>Email address</li>
+      <li>Telephone number, if provided</li>
+      <li>Organization or institutional affiliation, if provided</li>
+      <li>Shipping or billing information, if applicable to an enabled transaction</li>
+      <li>Order or inquiry details</li>
+      <li>Information contained in messages or correspondence</li>
+    </ul>
+    <p>Please do not submit medical records, sensitive personal information, passwords, or other confidential information unless specifically requested through an appropriate and secure process.</p>
+
+    <h4>B. Transaction Information</h4>
+    <p>If online ordering and payment processing are activated, we may collect or receive information associated with a transaction, such as order details, transaction status, billing information, shipping information, and payment confirmation.</p>
+    <p>Payment card or financial account information may be processed directly by an authorized third-party payment provider. The extent of information received by Nexus will depend on the provider and the payment arrangement.</p>
+    <p>Online payment processing is not currently available. This section describes potential future processing and does not represent that a payment processor is presently active.</p>
+
+    <h4>C. Automatically Collected Information</h4>
+    <p>When you visit the website, certain technical information may be collected automatically, depending on the website's configuration. This may include:</p>
+    <ul>
+      <li>Internet Protocol (IP) address</li>
+      <li>Browser type and version</li>
+      <li>Device and operating system information</li>
+      <li>Pages viewed and referring website</li>
+      <li>Date, time, and duration of visits</li>
+      <li>Basic website performance and diagnostic information</li>
+    </ul>
+
+    <h4>D. Cookies and Similar Technologies</h4>
+    <p>The website may use cookies or similar technologies to support essential functionality, remember preferences, analyze website performance, or improve the user experience.</p>
+    <p>The specific cookies and technologies used depend on the services and tools enabled on the website.</p>
+    <p>You may be able to control cookies through your browser settings. Disabling certain cookies may affect website functionality.</p>
+
+    <h3 id="s3">3. How We Use Information</h3>
+    <p>Information collected through the website may be used, where appropriate, to:</p>
+    <ul>
+      <li>Respond to inquiries and customer communications.</li>
+      <li>Operate, maintain, and improve the website.</li>
+      <li>Review and administer order inquiries and accepted transactions.</li>
+      <li>Communicate about products, documentation, or business matters requested by the user.</li>
+      <li>Maintain business records and transaction documentation.</li>
+      <li>Detect, investigate, and prevent fraud, misuse, security incidents, or unlawful activity.</li>
+      <li>Evaluate and satisfy applicable legal, regulatory, and compliance obligations.</li>
+      <li>Enforce our website policies and agreements.</li>
+    </ul>
+    <p>We will not use personal information for a materially different purpose without providing any notice or obtaining any consent required by applicable law.</p>
+
+    <h3 id="s4">4. How We May Disclose Information</h3>
+    <p>We may disclose information in the following circumstances, subject to applicable law.</p>
+
+    <h4>A. Service Providers</h4>
+    <p>Information may be shared with vendors that provide services necessary to operate our business or website, such as website hosting, email delivery, website maintenance, customer support, security, analytics, shipping, or payment processing.</p>
+    <p>These providers may access information only as reasonably necessary to perform their services, subject to applicable contractual and legal requirements.</p>
+
+    <h4>B. Legal and Regulatory Requirements</h4>
+    <p>We may disclose information when reasonably necessary to comply with applicable law, regulation, legal process, or a valid governmental request, or to protect the rights, safety, and security of Nexus Sequence Labs or others.</p>
+
+    <h4>C. Business Transactions</h4>
+    <p>Information may be transferred as part of a merger, acquisition, financing, restructuring, sale of assets, or similar business transaction, subject to applicable privacy requirements.</p>
+
+    <h4>D. With Your Direction or Consent</h4>
+    <p>We may disclose information when you request or authorize us to do so, or when disclosure is otherwise permitted by law.</p>
+
+    <h3 id="s5">5. Sale or Sharing of Personal Information</h3>
+    <p>The terms "sale" and "sharing" may have specific meanings under certain state privacy laws.</p>
+    <p>This policy does not state that personal information is sold or shared, and it does not state that it is not. That determination depends on the website tools and service providers actually in use. Those practices must be verified before a definitive statement is published here.</p>
+    <p>If applicable law requires an opt-out or additional disclosures, those will be described on this page when they apply.</p>
+
+    <h3 id="s6">6. Data Retention</h3>
+    <p>We retain personal information for as long as reasonably necessary for the purposes described in this policy, including responding to inquiries, maintaining business records, administering transactions, resolving disputes, protecting our business, and satisfying applicable legal obligations.</p>
+    <p>Retention periods may vary depending on the type of information, the purpose for which it was collected, and applicable legal requirements.</p>
+    <p>When information is no longer reasonably necessary and no legal retention obligation applies, we will take reasonable steps to delete it, de-identify it, or securely dispose of it.</p>
+
+    <h3 id="s7">7. Data Security</h3>
+    <p>We use reasonable administrative, technical, and organizational measures designed to protect personal information against unauthorized access, disclosure, alteration, or destruction.</p>
+    <p>No website, electronic transmission, or storage system can be guaranteed to be completely secure. We therefore cannot promise absolute security.</p>
+    <p>Users should avoid transmitting sensitive information through ordinary website forms or unsecured email.</p>
+
+    <h3 id="s8">8. Your Privacy Rights</h3>
+    <p>Depending on your state of residence and applicable law, you may have rights concerning personal information, which may include:</p>
+    <ul>
+      <li>The right to know whether personal information is being processed.</li>
+      <li>The right to request access to certain personal information.</li>
+      <li>The right to request correction of inaccurate personal information.</li>
+      <li>The right to request deletion of eligible personal information.</li>
+      <li>The right to obtain a copy of certain personal information in a portable format.</li>
+      <li>The right to opt out of certain forms of targeted advertising, sale, or sharing, where applicable.</li>
+      <li>The right not to be unlawfully discriminated against for exercising applicable privacy rights.</li>
+    </ul>
+    <p>These rights are subject to statutory exceptions, verification requirements, and other limitations under applicable law.</p>
+    <p>To submit a privacy request, contact us using the information below. We may need to verify your identity or authority before processing a request.</p>
+
+    <h3 id="s9">9. Email Communications</h3>
+    <p>If you contact us, we may use your email address to respond to your inquiry or provide information directly related to your request or an existing transaction.</p>
+    <p>We will send promotional communications only where permitted by applicable law and will provide any required means to opt out.</p>
+    <p>An opt-out request does not necessarily prevent us from sending non-promotional communications, such as responses to inquiries or important business and legal notices.</p>
+
+    <h3 id="s10">10. Children's Privacy</h3>
+    <p>This website is not intended for children, and we do not knowingly collect personal information from children in violation of applicable law.</p>
+    <p>If we become aware that personal information has been collected from a child in circumstances requiring parental consent or deletion, we will take appropriate steps in accordance with applicable law.</p>
+
+    <h3 id="s11">11. Third-Party Websites</h3>
+    <p>Our website may contain links to external websites or services. Those websites operate independently and may maintain their own privacy policies and data practices.</p>
+    <p>Nexus Sequence Labs is not responsible for the privacy or security practices of third-party websites. We encourage users to review the applicable privacy policies before providing information to those services.</p>
+
+    <h3 id="s12">12. Changes to This Privacy Policy</h3>
+    <p>We may update this Privacy Policy as our business, website, technology, or legal obligations change.</p>
+    <p>The revised policy will be posted on this website with an updated "Last Updated" date. Where required by law, we will provide additional notice or obtain consent before implementing material changes.</p>
+
+    <h3 id="s13">13. Contact and Privacy Requests</h3>
+    <p>Nexus Sequence Labs, LLC<br>
+    Privacy contact: <a href="mailto:admin@nexussequencelabs.com">admin@nexussequencelabs.com</a></p>
+    <p>Please include "Privacy Request" in the subject line of email correspondence so that your request can be directed appropriately.</p>
   </section>
+
   <footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
       <div>
@@ -72,7 +231,7 @@
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4>
-        <a href="/shipping/">Shipping & Handling</a><br>
+        <a href="/shipping/">Shipping &amp; Handling</a><br>
         <a href="/payment/">Payment Policies</a><br>
         <a href="/contact/">Contact</a>
       </div>
@@ -90,6 +249,27 @@
       </div>
     </div>
   </footer>
+
+  <script>
+  (function () {
+    var KEY = "nsl-age-ok";
+    if (document.getElementById("age-gate")) return;
+    var gate = document.createElement("div");
+    gate.className = "age-gate";
+    gate.id = "age-gate";
+    gate.innerHTML = '<div class="age-gate-box"><h2>21+ Research Access</h2><p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p><label><input type="checkbox" id="age-check"> <span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label><button type="button" id="age-enter" disabled>Enter</button></div>';
+    document.body.insertBefore(gate, document.body.firstChild);
+    var box = document.getElementById("age-check");
+    var btn = document.getElementById("age-enter");
+    try { if (localStorage.getItem(KEY) === "1") { gate.classList.add("hidden"); return; } } catch (e) {}
+    box.addEventListener("change", function () { btn.disabled = !box.checked; });
+    btn.addEventListener("click", function () {
+      if (!box.checked) return;
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      gate.classList.add("hidden");
+    });
+  })();
+  </script>
   <script src="/js/nav.js"></script>
 </body>
 </html>
