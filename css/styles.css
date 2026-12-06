@@ -19,8 +19,13 @@ html, body {
   min-height: 100vh;
 }
 
-a { color: var(--gold); text-decoration: none; }
-a:hover { color: var(--gold-bright); }
+.nsl-noscript {
+  background: #111;
+  color: #f0f0f0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 0.8rem 1rem;
+  text-align: center;
+}
 
 header,
 header.home-test {
