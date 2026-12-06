@@ -27,6 +27,9 @@ html, body {
   text-align: center;
 }
 
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-bright); }
+
 header,
 header.home-test {
   position: sticky;
@@ -97,10 +100,12 @@ header.home-test nav a {
   margin: 0 0 0 1.05rem;
   padding: 0;
   border: 0;
+  color: var(--gold);
   font-weight: 500;
   font-size: 0.78rem;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+  text-decoration: none;
 }
 
 .nsl-tools {
