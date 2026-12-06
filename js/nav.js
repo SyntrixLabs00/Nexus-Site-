@@ -1,7 +1,23 @@
 (function () {
   var header = document.querySelector("header");
   var nav = header && header.querySelector("nav");
-  if (!header || !nav || header.querySelector(".nsl-tools")) return;
+  if (!header || !nav) return;
+
+  if (!nav.querySelector('a[href="/research/"]')) {
+    var link = document.createElement("a");
+    link.href = "/research/";
+    link.textContent = "Research";
+    var compounds = nav.querySelector('a[href="/compounds/"]');
+    if (compounds && compounds.nextSibling) {
+      nav.insertBefore(link, compounds.nextSibling);
+    } else if (compounds) {
+      nav.appendChild(link);
+    } else {
+      nav.insertBefore(link, nav.firstChild);
+    }
+  }
+
+  if (header.querySelector(".nsl-tools")) return;
 
   var tools = document.createElement("div");
   tools.className = "nsl-tools";
@@ -64,4 +80,3 @@
   document.addEventListener("click", function () { setTimeout(paint, 0); });
   window.addEventListener("storage", paint);
 })();
-
