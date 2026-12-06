@@ -2,68 +2,310 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Research — Nexus Sequence Labs</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Research Library — Nexus Sequence Labs</title>
   <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .nsl-lib-bleed { background: #050505; }
+    .nsl-lib-bleed-hero {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(212, 175, 55, 0.09), transparent 42%),
+        linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+        #050505;
+      background-size: auto, 56px 56px, 56px 56px, auto;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .nsl-lib-bleed-alt {
+      background: #0a0a0a;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .nsl-lib-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.6rem 1.5rem;
+    }
+    .nsl-lib-eyebrow {
+      color: #b9b9b9;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 0.9rem;
+    }
+    .nsl-lib h1,
+    .nsl-lib h2 {
+      text-transform: none;
+      letter-spacing: -0.02em;
+      border: 0;
+      padding: 0;
+      color: #f4f4f4;
+      font-weight: 650;
+      line-height: 1.15;
+    }
+    .nsl-lib h1 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      margin: 0 0 0.8rem;
+      max-width: 12ch;
+    }
+    .nsl-lib h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin: 0 0 0.85rem;
+    }
+    .nsl-lib h2::after,
+    .nsl-lib-rule {
+      content: "";
+      display: block;
+      width: 3rem;
+      height: 1px;
+      margin: 0.9rem 0 1rem;
+      background: #d4af37;
+    }
+    .nsl-lib h2::after { margin-top: 0.8rem; }
+    .nsl-lib-deck {
+      color: #f5d76e;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin: 0;
+      max-width: 22ch;
+    }
+    .nsl-lib p,
+    .nsl-lib li {
+      color: #c8c8c8;
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+    .nsl-lib-lead { max-width: 40rem; margin: 0 0 0.8rem; }
+    .nsl-lib-slogan {
+      color: #d4af37;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      margin: 0 0 0.8rem;
+    }
+    .nsl-lib-note {
+      color: #a3a3a3;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .nsl-lib-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.4rem;
+    }
+    .nsl-lib-card {
+      grid-column: span 2;
+      background: #0c0c0c;
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-top: 2px solid #d4af37;
+      padding: 1.3rem 1.15rem 1.15rem;
+    }
+    .nsl-lib-icon {
+      width: 28px;
+      height: 28px;
+      display: block;
+      margin-bottom: 0.85rem;
+      stroke: #d4af37;
+      fill: none;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nsl-lib-card h3 {
+      color: #f5d76e;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.55rem;
+    }
+    .nsl-lib-card p { margin: 0; font-size: 0.96rem; }
+    .nsl-lib-soon {
+      display: inline-block;
+      margin-top: 0.95rem;
+      color: #f5d76e;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 0.28rem 0.5rem;
+    }
+    .nsl-lib-panel {
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #080808;
+      padding: 1.45rem 1.3rem 1.3rem;
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.08);
+    }
+    .nsl-lib-kicker {
+      color: #d4af37;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 0.7rem;
+    }
+    .nsl-lib-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.15rem; }
+    a.nsl-lib-btn {
+      display: inline-block;
+      background: #d4af37;
+      color: #16140c;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.15rem;
+      border: 1px solid #d4af37;
+      text-decoration: none;
+    }
+    a.nsl-lib-btn:hover { background: #e3c25a; color: #16140c; border-color: #e3c25a; }
+    a.nsl-lib-btn-ghost {
+      background: transparent;
+      color: #f5d76e;
+      border-color: rgba(212, 175, 55, 0.7);
+    }
+    a.nsl-lib-btn-ghost:hover { color: #fff; border-color: #f5d76e; background: transparent; }
+    a:focus-visible,
+    button:focus-visible { outline: 2px solid #f5d76e; outline-offset: 3px; }
+    @media (max-width: 900px) {
+      .nsl-lib-grid { grid-template-columns: 1fr 1fr; }
+      .nsl-lib-card { grid-column: auto; }
+    }
+    @media (max-width: 640px) {
+      .nsl-lib-grid { grid-template-columns: 1fr; }
+      .nsl-lib-wrap { padding: 2.5rem 1.15rem; }
+      .nsl-lib h1,
+      .nsl-lib-deck { max-width: none; }
+    }
+  </style>
 </head>
 <body>
   <script>
-(function () {
-  if (!document.querySelector('meta[name="viewport"]')) {
-    var m = document.createElement("meta");
-    m.name = "viewport";
-    m.content = "width=device-width, initial-scale=1";
-    document.head.appendChild(m);
-  }
-  if (document.getElementById("age-gate")) return;
-  var KEY = "nsl-age-ok";
-  var gate = document.createElement("div");
-  gate.className = "age-gate";
-  gate.id = "age-gate";
-  gate.innerHTML =
-    '<div class="age-gate-box">' +
-      '<h2>21+ Research Access</h2>' +
-      '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-      '<label><input type="checkbox" id="age-check"> ' +
-      '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-      '<button type="button" id="age-enter" disabled>Enter</button>' +
-    '</div>';
-  document.body.insertBefore(gate, document.body.firstChild);
-  var box = document.getElementById("age-check");
-  var btn = document.getElementById("age-enter");
-  function closeGate() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
-    gate.classList.add("hidden");
-  }
-  try {
-    if (localStorage.getItem(KEY) === "1") {
+  (function () {
+    if (document.getElementById("age-gate")) return;
+    var KEY = "nsl-age-ok";
+    var gate = document.createElement("div");
+    gate.className = "age-gate";
+    gate.id = "age-gate";
+    gate.innerHTML =
+      '<div class="age-gate-box">' +
+        '<h2>21+ Research Access</h2>' +
+        '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
+        '<label><input type="checkbox" id="age-check"> ' +
+        '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
+        '<button type="button" id="age-enter" disabled>Enter</button>' +
+      '</div>';
+    document.body.insertBefore(gate, document.body.firstChild);
+    var box = document.getElementById("age-check");
+    var btn = document.getElementById("age-enter");
+    function closeGate() {
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
       gate.classList.add("hidden");
-      return;
     }
-  } catch (e) {}
-  box.addEventListener("change", function () { btn.disabled = !box.checked; });
-  btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-})();
-</script>
+    try {
+      if (localStorage.getItem(KEY) === "1") {
+        gate.classList.add("hidden");
+        return;
+      }
+    } catch (e) {}
+    box.addEventListener("change", function () { btn.disabled = !box.checked; });
+    btn.addEventListener("click", function () { if (box.checked) closeGate(); });
+  })();
+  </script>
+
   <header class="home-test">
-  <a class="brand" href="/">
-    <img src="/mark.png" alt="">
-    <span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span>
-  </a>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/compounds/">Compounds</a>
-    <a href="/shop/">Shop</a>
-    <a href="/certificates/">Certificates</a>
-    <a href="/about/">About</a>
-    <a href="/compliance/">Compliance</a>
-    <a href="/contact/">Contact</a>
-  </nav>
-</header>
-  <section>
-    <h2>Research</h2>
-    <div class="card" style="max-width:700px;"><p>Compound references are on the <a href="/compounds/">Compounds</a> page. This section is not a separate catalog.</p></div>
-  </section>
-    <footer>
+    <a class="brand" href="/">
+      <img src="/mark.png" alt="">
+      <span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span>
+    </a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/compounds/">Compounds</a>
+      <a href="/research/">Research</a>
+      <a href="/shop/">Shop</a>
+      <a href="/certificates/">Certificates</a>
+      <a href="/about/">About</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
+  <main class="nsl-lib">
+    <div class="nsl-lib-bleed nsl-lib-bleed-hero">
+      <section class="nsl-lib-wrap" aria-labelledby="lib-title">
+        <p class="nsl-lib-eyebrow">Nexus Sequence Labs | Research Library</p>
+        <h1 id="lib-title">The Research Library</h1>
+        <p class="nsl-lib-deck">Science deserves context. Evidence deserves attention.</p>
+        <span class="nsl-lib-rule" aria-hidden="true"></span>
+        <p class="nsl-lib-lead">Explore scientific articles, published studies, biological mechanisms, clinical developments, and foundational research concepts through an organized knowledge resource built around evidence, context, and clarity.</p>
+        <p class="nsl-lib-slogan">Research Without the Noise.</p>
+        <p class="nsl-lib-note">For laboratory research use only. Not for human or veterinary use.</p>
+      </section>
+    </div>
+
+    <section class="nsl-lib-wrap" aria-labelledby="cat-title">
+      <h2 id="cat-title">Sections in progress</h2>
+      <p class="nsl-lib-lead">These are the sections this library will hold. No articles are published in them yet, so none of the cards open a second page.</p>
+      <div class="nsl-lib-grid">
+        <article class="nsl-lib-card" id="articles">
+          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24"></rect><path d="M11 11h10M11 16h10M11 21h6"></path></svg>
+          <h3>Research Articles</h3>
+          <p>Educational articles exploring peptide science, biological processes, scientific developments, and emerging areas of investigation.</p>
+          <span class="nsl-lib-soon">Coming soon</span>
+        </article>
+        <article class="nsl-lib-card" id="studies">
+          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="7"></circle><path d="M19.2 19.2 26 26"></path></svg>
+          <h3>Study Breakdowns</h3>
+          <p>Closer examinations of published studies, including methodology, research models, endpoints, findings, and limitations.</p>
+          <span class="nsl-lib-soon">Coming soon</span>
+        </article>
+        <article class="nsl-lib-card" id="fundamentals">
+          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="2.2"></circle><circle cx="16" cy="8" r="2.2"></circle><circle cx="24" cy="16" r="2.2"></circle><circle cx="16" cy="24" r="2.2"></circle><path d="M10 15.2 14.2 9.6M18 9.2 22.2 14.4M22.2 17.6 18 22.8M14 23.2 10 17.6"></path></svg>
+          <h3>Research Fundamentals</h3>
+          <p>Explore biological pathways, mechanisms of action, scientific terminology, and foundational research concepts.</p>
+          <span class="nsl-lib-soon">Coming soon</span>
+        </article>
+        <article class="nsl-lib-card" id="clinical">
+          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24"></rect><path d="M16 10v8M12 14h8"></path></svg>
+          <h3>Clinical Research</h3>
+          <p>Follow developments in clinical investigations, trial phases, published findings, and the evolving landscape of scientific evidence.</p>
+          <span class="nsl-lib-soon">Coming soon</span>
+        </article>
+        <article class="nsl-lib-card" id="literature">
+          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h8a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H6z"></path><path d="M26 8h-8a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h8z"></path></svg>
+          <h3>Scientific Literature</h3>
+          <p>A curated reference area for peer-reviewed publications, scientific papers, and relevant research sources.</p>
+          <span class="nsl-lib-soon">Coming soon</span>
+        </article>
+      </div>
+    </section>
+
+    <div class="nsl-lib-bleed nsl-lib-bleed-alt">
+      <section class="nsl-lib-wrap" aria-labelledby="featured-title">
+        <div class="nsl-lib-panel">
+          <p class="nsl-lib-kicker">Nothing listed yet</p>
+          <h2 id="featured-title">Featured Research</h2>
+          <p>Selected scientific topics and research notes will be added here only when there is a real source to cite. No studies, dates, or papers are listed yet.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="nsl-lib-wrap" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">This is not the compound list</h2>
+      <p class="nsl-lib-lead">Names, short descriptions, stock, and links to each compound stay on the Compounds page. Certificates stay on their own page. This library is only for articles and study notes, which are still being added.</p>
+      <div class="nsl-lib-actions">
+        <a class="nsl-lib-btn" href="/compounds/">Browse Compounds</a>
+        <a class="nsl-lib-btn nsl-lib-btn-ghost" href="/compliance/">Our Research Standards</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4>
@@ -72,7 +314,7 @@
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4>
-        <a href="/shipping/">Shipping & Handling</a><br>
+        <a href="/shipping/">Shipping &amp; Handling</a><br>
         <a href="/payment/">Payment Policies</a><br>
         <a href="/contact/">Contact</a>
       </div>
