@@ -17,7 +17,8 @@
     <img src="/mark.png" alt="">
     <span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span>
   </a>
-  <nav>
+  <input class="nsl-nav-toggle" id="nsl-nav-toggle" type="checkbox" aria-label="Menu" aria-controls="site-nav">
+    <nav id="site-nav">
     <a href="/">Home</a>
     <a href="/compounds/">Compounds</a>
     <a href="/research/">Research</a>
@@ -27,6 +28,10 @@
     <a href="/compliance/">Compliance</a>
     <a href="/contact/">Contact</a>
   </nav>
+    <div class="nsl-tools">
+      <a class="nsl-iconbtn nsl-cartlink" href="/shop/#cart-box" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="nsl-badge" hidden>0</span></a>
+      <label class="nsl-iconbtn nsl-burger" for="nsl-nav-toggle"><svg class="nsl-burger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="nsl-burger-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+    </div>
 </header>
 <main>
   <section style="max-width:760px; margin:0 auto;">
