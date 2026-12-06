@@ -48,6 +48,51 @@ header.home-test {
   border-bottom: 1px solid var(--border);
 }
 
+.nsl-paynote {
+  flex: 1 0 100%;
+  order: -1;
+  overflow: hidden;
+  margin: -8px -10px 0;
+  background: #111;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.nsl-paynote-track {
+  display: flex;
+  width: max-content;
+  animation: nsl-paynote 28s linear infinite;
+}
+
+.nsl-paynote-track p {
+  margin: 0;
+  padding: 0.45rem 2.75rem;
+  color: #f5d76e;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.nsl-paynote a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.nsl-paynote:hover .nsl-paynote-track,
+.nsl-paynote:focus-within .nsl-paynote-track {
+  animation-play-state: paused;
+}
+
+@keyframes nsl-paynote {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nsl-paynote-track { animation: none; width: auto; justify-content: center; }
+  .nsl-paynote-track p[aria-hidden="true"] { display: none; }
+  .nsl-paynote-track p { white-space: normal; text-align: center; }
+}
+
 .brand,
 header.home-test .brand {
   display: flex;
