@@ -474,13 +474,18 @@ header.home-test nav {
 }
 header.home-test.nav-open nav { display: flex !important; }
 header.home-test .nsl-burger { display: inline-flex !important; }
-@media (min-width: 1040px) {
+@media (min-width: 761px) {
+  header.home-test {
+    flex-wrap: wrap !important;
+  }
   header.home-test nav {
     display: flex !important;
     position: static !important;
+    flex: 1 1 280px;
     flex-direction: row !important;
     flex-wrap: wrap !important;
     align-items: center !important;
+    justify-content: flex-end;
     width: auto !important;
     margin: 0 !important;
     padding: 0 !important;
