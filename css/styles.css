@@ -552,3 +552,29 @@ header.home-test nav {
 }
 header.home-test.nav-open nav { display: flex !important; }
 header.home-test .nsl-burger { display: inline-flex !important; }
+@media (min-width: 1040px) {
+  header.home-test nav {
+    display: flex !important;
+    position: static !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+  }
+  header.home-test nav a {
+    margin: 0 0 0 1.05rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 0.78rem !important;
+  }
+  header.home-test .nsl-burger {
+    display: none !important;
+  }
+}
