@@ -6,14 +6,22 @@
   <title>The Research Library — Nexus Sequence Labs</title>
   <link rel="stylesheet" href="/css/styles.css">
   <style>
-    .nsl-lib { background: #050505; }
-    .nsl-lib-bleed { background: #050505; }
+.nsl-lib {
+  background:
+    radial-gradient(ellipse at 80% 8%, rgba(212, 175, 55, 0.10), transparent 42%),
+    radial-gradient(ellipse at 10% 40%, rgba(212, 175, 55, 0.06), transparent 46%),
+    linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+    #050505;
+  background-size: auto, auto, 56px 56px, 56px 56px, auto;
+}
+.nsl-lib-bleed { background: transparent; }
     .nsl-lib-bleed-hero {
       background: radial-gradient(ellipse at 12% 0%, rgba(212,175,55,.09), transparent 42%), linear-gradient(rgba(212,175,55,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.03) 1px, transparent 1px), #050505;
       background-size: auto, 56px 56px, 56px 56px, auto;
       border-bottom: 1px solid rgba(212,175,55,.16);
     }
-    .nsl-lib-bleed-alt { background: #0a0a0a; border-top: 1px solid rgba(212,175,55,.12); border-bottom: 1px solid rgba(212,175,55,.12); }
+    .nsl-lib-bleed-alt { background: rgba(0,0,0,0.45); border-top: 1px solid rgba(212,175,55,.12); border-bottom: 1px solid rgba(212,175,55,.12); }
     .nsl-lib-wrap { max-width: 1100px; margin: 0 auto; padding: 3.6rem 1.5rem; }
     .nsl-lib section.nsl-lib-wrap { max-width: 1100px; margin: 0 auto; padding: 3.6rem 1.5rem; }
     .nsl-lib-eyebrow { color: #b9b9b9; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.9rem; }
