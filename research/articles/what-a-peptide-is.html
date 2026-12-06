@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What a Peptide Is — Nexus Sequence Labs</title>
+  <meta name="description" content="What a peptide is: a chain of amino acids, how that differs from a protein, and what a laboratory description does not prove.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .nsl-lib { background: #050505; }
+    .nsl-lib section { max-width: 1100px; margin: 0 auto; padding: 3.2rem 1.5rem; }
+    .nsl-lib h1, .nsl-lib h2 { text-transform: none; letter-spacing: -0.02em; border: 0; padding: 0; color: #f4f4f4; font-weight: 650; line-height: 1.15; }
+    .nsl-lib h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); margin: 0 0 0.8rem; }
+    .nsl-lib h2 { font-size: clamp(1.45rem, 2.5vw, 1.9rem); margin: 0 0 0.85rem; color: #f4f4f4; scroll-margin-top: 5.5rem; }
+    .nsl-lib h2::after { content: ""; display: block; width: 3rem; height: 1px; margin-top: 0.75rem; background: #d4af37; }
+    .nsl-lib h3 { color: #f5d76e; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 1.6rem 0 0.45rem; }
+    .nsl-lib p, .nsl-lib li { color: #c8c8c8; font-size: 1.02rem; line-height: 1.75; }
+    .nsl-lib-hero {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(212,175,55,.10), transparent 46%),
+        linear-gradient(rgba(212,175,55,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,.035) 1px, transparent 1px),
+        #050505;
+      background-size: auto, 56px 56px, 56px 56px, auto;
+      border-bottom: 1px solid rgba(212,175,55,.16);
+    }
+    .nsl-lib-eyebrow { color: #b9b9b9; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.8rem; }
+    .nsl-lib-lead { max-width: 42rem; margin: 0 0 0.8rem; color: #d5d5d5; }
+    .nsl-lib-note { color: #a3a3a3; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
+    .nsl-read { max-width: 44rem; }
+    .nsl-read p { margin: 0 0 1rem; }
+    .nsl-toc { background: #0c0c0c; border: 1px solid rgba(212,175,55,.22); border-top: 2px solid #d4af37; padding: 1.2rem 1.25rem 1.05rem; margin: 1.6rem 0 0; }
+    .nsl-toc p { color: #b9b9b9; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.7rem; }
+    .nsl-toc ol { margin: 0; padding: 0 0 0 1.15rem; }
+    .nsl-toc li { margin: 0.35rem 0; }
+    .nsl-toc a { color: #f5d76e; text-decoration: none; }
+    .nsl-toc a:hover { color: #fff; }
+    .nsl-rule { background: #0c0c0c; border: 1px solid rgba(212,175,55,.28); border-left: 2px solid #d4af37; padding: 1rem 1.15rem; margin: 1.4rem 0 0.4rem; }
+    .nsl-rule p { margin: 0; color: #e6e6e6; }
+    .nsl-lib-band { background: #0a0a0a; border-top: 1px solid rgba(212,175,55,.12); border-bottom: 1px solid rgba(212,175,55,.12); }
+    .nsl-sources { margin: 0.4rem 0 0; padding: 0 0 0 1.15rem; }
+    .nsl-sources li { margin: 0 0 0.85rem; color: #b7b7b7; font-size: 0.95rem; }
+    .nsl-sources a { color: #f5d76e; }
+    .nsl-back { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-top: 0.5rem; }
+    .nsl-back a { color: #f5d76e; font-weight: 650; letter-spacing: 0.02em; }
+    a:focus-visible { outline: 2px solid #f5d76e; outline-offset: 3px; }
+    @media (max-width: 640px) {
+      .nsl-lib section { padding: 2.4rem 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+  (function () {
+    if (document.getElementById("age-gate")) return;
+    var KEY = "nsl-age-ok";
+    var gate = document.createElement("div");
+    gate.className = "age-gate";
+    gate.id = "age-gate";
+    gate.innerHTML = '<div class="age-gate-box"><h2>21+ Research Access</h2><p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p><label><input type="checkbox" id="age-check"> <span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label><button type="button" id="age-enter" disabled>Enter</button></div>';
+    document.body.insertBefore(gate, document.body.firstChild);
+    var box = document.getElementById("age-check");
+    var btn = document.getElementById("age-enter");
+    function closeGate() { try { localStorage.setItem(KEY, "1"); } catch (e) {} gate.classList.add("hidden"); }
+    try { if (localStorage.getItem(KEY) === "1") { gate.classList.add("hidden"); return; } } catch (e) {}
+    box.addEventListener("change", function () { btn.disabled = !box.checked; });
+    btn.addEventListener("click", function () { if (box.checked) closeGate(); });
+  })();
+  </script>
+  <header class="home-test">
+    <a class="brand" href="/"><img src="/mark.png" alt=""><span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span></a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/compounds/">Compounds</a>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/shop/">Shop</a>
+      <a href="/certificates/">Certificates</a>
+      <a href="/about/">About</a>
+      <a href="/compliance/">Compliance</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
+  <main class="nsl-lib">
+    <div class="nsl-lib-hero">
+      <section aria-labelledby="page-title">
+        <p class="nsl-lib-eyebrow">Research Library · Fundamentals</p>
+        <h1 id="page-title">What a Peptide Is</h1>
+        <p class="nsl-lib-lead">A peptide is a molecule made by joining amino acids. The word describes a chemical class. It does not describe a use, a dose, or a result in a person.</p>
+        <p class="nsl-lib-note">For laboratory research use only. Not for human or veterinary use.</p>
+      </section>
+    </div>
+
+    <article>
+      <section class="nsl-read" aria-labelledby="define-title">
+        <h2 id="define-title">The definition</h2>
+        <p>In chemical nomenclature, peptides are amides made from two or more amino carboxylic acids. A bond forms between the carbonyl carbon of one and the nitrogen of the next, with formal loss of water. The term is usually applied to chains built from alpha-amino acids, the amino acids found in proteins, but the class is wider than that everyday use.</p>
+        <p>That definition is about structure. It says nothing about whether a particular peptide has been studied, what was measured, or what a reader is allowed to conclude. A name, a sequence, and a catalog description are not a finding.</p>
+        <nav class="nsl-toc" aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#parts">The parts of the chain</a></li>
+            <li><a href="#length">Length, and the word protein</a></li>
+            <li><a href="#sequence">What a sequence specifies</a></li>
+            <li><a href="#lab">What a laboratory can say</a></li>
+            <li><a href="#not">What this page will not say</a></li>
+          </ol>
+        </nav>
+      </section>
+
+      <section class="nsl-read" aria-labelledby="parts">
+        <h2 id="parts">The parts of the chain</h2>
+        <p>An amino acid used in this chemistry has an amino group and a carboxyl group on the same carbon, plus a side chain that differs from one amino acid to the next. When two of them join, the piece that remains in the chain is called a residue. The bond between residues is a peptide bond.</p>
+        <h3>Two ends</h3>
+        <p>A simple chain has a direction. One end still has a free amino group, or an amino group that is not tied to another residue. That end is the N-terminus. The other end still has a free carboxyl group, or a carboxyl group that is not tied to another residue. That end is the C-terminus. Sequences are written from the N-terminus on the left to the C-terminus on the right. Reversing that order is a different molecule.</p>
+        <h3>Side chains</h3>
+        <p>The backbone repeats. The side chains do not. They are what make one residue chemically unlike another: some are charged, some are not, some are bulky, some are small. A paper that talks about binding, folding, or a receptor interaction is usually talking about how those side chains sit in a particular setting. The setting still has to be named. A side chain does not carry a result by itself.</p>
+      </section>
+
+      <section class="nsl-read" aria-labelledby="length">
+        <h2 id="length">Length, and the word protein</h2>
+        <p>Length is a convention, and authors do not draw the line in the same place. Shorter chains, often those with fewer than about ten to twenty residues, may be called oligopeptides. Longer chains are polypeptides. Polypeptides with a defined sequence of more than about fifty residues are usually called proteins. Some writers start that word earlier. Some start it later.</p>
+        <p>The practical point is narrower than the argument about the cutoff. Peptide and protein are not safety categories, potency categories, or legal categories. Moving a molecule from one word to the other does not create evidence, and it does not remove a limit that the evidence already had. A short chain and a long chain are both molecules whose effects, if any are claimed, have to be read in the study that measured them.</p>
+        <div class="nsl-rule">
+          <p>If a source uses peptide for one compound and protein for another, ask what structural fact it is marking. Do not treat the word choice as a finding.</p>
+        </div>
+      </section>
+
+      <section class="nsl-read" aria-labelledby="sequence">
+        <h2 id="sequence">What a sequence specifies</h2>
+        <p>The order of residues is the primary structure. It is the list a chemist means by a sequence. Cells build proteins on ribosomes by adding amino acids to the growing chain according to a genetic message. Chemists can also assemble a chosen sequence in a laboratory. Those are different origins of a chain with a stated order. The origin does not, by itself, tell you what the chain does.</p>
+        <h3>Shape is a further fact</h3>
+        <p>Chains fold. Helices, sheets, and less regular stretches are descriptions of shape, and shape depends on the sequence and on the conditions around the molecule. Two samples with the same written sequence can still differ if one is modified, broken, aggregated, or placed in a different solvent. A certificate that confirms identity is not the same document as a paper that measured a biological endpoint.</p>
+        <h3>A name is a label</h3>
+        <p>Catalog names, abbreviations, and trade-style nicknames point at a sequence or a preparation. They are useful only when a reader can tell which molecule is meant. They are not citations. “Studied as a peptide” is not a description of a result.</p>
+      </section>
+
+      <section class="nsl-read" aria-labelledby="lab">
+        <h2 id="lab">What a laboratory can say</h2>
+        <p>A laboratory can say which sequence was tested, how identity and purity were checked, and what was measured in that experiment. The measurement might be a chemical property, a binding result in a biochemical assay, a change in cultured cells, or an endpoint in an animal model. Each of those is a report about that system.</p>
+        <p>Binding shows an interaction under the conditions of the assay. A change in cells shows a change in those cells. An animal result is about that model. None of those sentences becomes a statement about people because the molecule is a peptide, or because a related human protein exists, or because a later article uses a clinical word. The earlier note in this library, on how to read a result, is the rule for that step.</p>
+        <h3>Endogenous is not the same as supplied</h3>
+        <p>Bodies make many peptides and proteins and use them as signals, enzymes, and structural parts. That fact explains why the chemistry matters in biology. It does not mean a prepared research material is the same thing as the molecule in its original tissue context, and it does not transfer a physiological role onto a vial. A research material supplied for laboratory work is a research material.</p>
+      </section>
+
+      <div class="nsl-lib-band">
+        <section class="nsl-read" aria-labelledby="not">
+          <h2 id="not">What this page will not say</h2>
+          <p>This page does not rank compounds. It does not give amounts, routes, or schedules. It does not turn a definition into a benefit. Compound names, short descriptions, and stock stay on the Compounds page. Papers, when this library discusses them, stay attached to the setting in which the measurement was made.</p>
+          <p>Materials this company supplies are for laboratory research use only. They are not for human or veterinary use. Nothing here is medical, veterinary, or usage advice.</p>
+          <h3 id="sources">Sources for the definitions above</h3>
+          <ol class="nsl-sources">
+            <li>International Union of Pure and Applied Chemistry. Peptides. In: IUPAC Compendium of Chemical Terminology (the Gold Book). 5th ed. Online version 5.0.0, 2025. <a href="https://doi.org/10.1351/goldbook.P04479">doi:10.1351/goldbook.P04479</a></li>
+            <li>IUPAC-IUB Joint Commission on Biochemical Nomenclature. Nomenclature and symbolism for amino acids and peptides. Recommendations 1983. Sections 3AA-11 and 3AA-12. <a href="https://www.qmul.ac.uk/sbcs/iupac/AminoAcid/A1113.html">qmul.ac.uk/sbcs/iupac/AminoAcid/A1113.html</a></li>
+            <li>Moss GP, Smith PAS, Tavernier D. Glossary of class names of organic compounds and reactivity intermediates based on structure (IUPAC Recommendations 1995). Pure and Applied Chemistry. 1995;67(8-9):1307-1375. <a href="https://doi.org/10.1351/pac199567081307">doi:10.1351/pac199567081307</a></li>
+            <li>Alberts B, Johnson A, Lewis J, Raff M, Roberts K, Walter P. Molecular Biology of the Cell. 4th ed. New York: Garland Science; 2002. The chemical components of a cell; proteins. <a href="https://www.ncbi.nlm.nih.gov/books/NBK21054/">NCBI Bookshelf, NBK21054</a></li>
+          </ol>
+          <p>Those sources define the chemistry and the ordinary biological vocabulary. They are not studies of any compound sold on this site.</p>
+          <div class="nsl-back">
+            <a href="/research/fundamentals/">Back to Research Fundamentals</a>
+            <a href="/research/articles/">Back to Research Articles</a>
+            <a href="/research/">Back to the Research Library</a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
+      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4><a href="/shop/">Shop</a><br><a href="/compounds/">Compounds</a></div>
+      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4><a href="/shipping/">Shipping and Handling</a><br><a href="/payment/">Payment Policies</a><br><a href="/contact/">Contact</a></div>
+      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Policies</h4><a href="/terms/">Terms and Conditions</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/disclaimer/">Research Disclaimer</a><br><a href="/compliance/">Compliance</a></div>
+      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Nexus Sequence Labs</h4><p style="margin:0; font-size:0.9rem;">Veteran owned • USA</p><p style="margin:0.5rem 0 0; font-size:0.85rem; color:#888;">FOR RESEARCH USE ONLY. NOT FOR HUMAN OR VETERINARY USE.</p></div>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+</body>
+</html>
