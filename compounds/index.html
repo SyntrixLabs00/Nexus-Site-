@@ -3,48 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <title>Compounds — Nexus Sequence Labs</title>
+  <link rel="canonical" href="https://nexussequencelabs.com/compounds/">
+  <meta name="description" content="Reference pages for research compounds. Each card says whether the material is in stock or listed for reference only.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <script>
-(function () {
-  if (!document.querySelector('meta[name="viewport"]')) {
-    var m = document.createElement("meta");
-    m.name = "viewport";
-    m.content = "width=device-width, initial-scale=1";
-    document.head.appendChild(m);
-  }
-  if (document.getElementById("age-gate")) return;
-  var KEY = "nsl-age-ok";
-  var gate = document.createElement("div");
-  gate.className = "age-gate";
-  gate.id = "age-gate";
-  gate.innerHTML =
-    '<div class="age-gate-box">' +
-      '<h2>21+ Research Access</h2>' +
-      '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-      '<label><input type="checkbox" id="age-check"> ' +
-      '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-      '<button type="button" id="age-enter" disabled>Enter</button>' +
-    '</div>';
-  document.body.insertBefore(gate, document.body.firstChild);
-  var box = document.getElementById("age-check");
-  var btn = document.getElementById("age-enter");
-  function closeGate() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
-    gate.classList.add("hidden");
-  }
-  try {
-    if (localStorage.getItem(KEY) === "1") {
-      gate.classList.add("hidden");
-      return;
-    }
-  } catch (e) {}
-  box.addEventListener("change", function () { btn.disabled = !box.checked; });
-  btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-})();
-</script>
+<script src="/js/age-gate.js"></script>
+<noscript><p class="nsl-noscript">This site is for researchers 21 or older. Materials are for laboratory research only, not for human or veterinary use.</p></noscript>
+
 <header class="home-test">
   <a class="brand" href="/">
     <img src="/mark.png" alt="">
@@ -53,6 +20,7 @@
   <nav>
     <a href="/">Home</a>
     <a href="/compounds/">Compounds</a>
+    <a href="/research/">Research</a>
     <a href="/shop/">Shop</a>
     <a href="/certificates/">Certificates</a>
     <a href="/about/">About</a>
@@ -60,50 +28,56 @@
     <a href="/contact/">Contact</a>
   </nav>
 </header>
-
+<main>
   <section style="max-width:1100px; margin:0 auto; padding: 2rem 1rem;">
-    <h2>Compounds</h2>
-    <p style="color:#aaa; margin-bottom:2rem;">These pages are for laboratory research reference only. Cards marked <span style="color:#d4af37;">In stock</span> are the ones we currently ship. The rest are reference pages only.</p>
+    <h1 class="page-title">Compounds</h1>
+    <p style="color:#aaa; margin-bottom:2rem;">These pages are for laboratory research reference only. Gold cards marked <span style="color:#d4af37;">In stock</span> are the ones we currently ship. Every other card is marked <span style="color:#888;">Not stocked</span> and is a reference page only.</p>
     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:1.5rem;">
-      <a href="/compounds/5-amino-1mq/" class="card" style="text-decoration:none; color:inherit;"><h3>5-Amino-1MQ</h3><p>NNMT inhibitor studied for metabolic and fat-cell research.</p></a>
-      <a href="/compounds/aod-9604/" class="card" style="text-decoration:none; color:inherit;"><h3>AOD-9604</h3><p>Modified growth hormone fragment researched for fat metabolism.</p></a>
+      <a href="/compounds/5-amino-1mq/" class="card" style="text-decoration:none; color:inherit;"><h3>5-Amino-1MQ</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>NNMT inhibitor studied for metabolic and fat-cell research.</p></a>
+      <a href="/compounds/aod-9604/" class="card" style="text-decoration:none; color:inherit;"><h3>AOD-9604</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Modified growth hormone fragment researched for fat metabolism.</p></a>
       <a href="/compounds/bpc-157/" class="card" style="text-decoration:none; color:inherit;"><h3>BPC-157</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>Synthetic peptide studied for tissue repair and recovery pathways.</p></a>
-      <a href="/compounds/cagrilintide/" class="card" style="text-decoration:none; color:inherit;"><h3>Cagrilintide</h3><p>Long-acting amylin agonist researched for appetite regulation.</p></a>
-      <a href="/compounds/cjc-1295/" class="card" style="text-decoration:none; color:inherit;"><h3>CJC-1295</h3><p>Growth hormone releasing hormone analogue used in endocrine research.</p></a>
-      <a href="/compounds/cortagen/" class="card" style="text-decoration:none; color:inherit;"><h3>Cortagen</h3><p>Peptide studied for cognitive and neuroprotective effects in models.</p></a>
-      <a href="/compounds/dsip/" class="card" style="text-decoration:none; color:inherit;"><h3>DSIP</h3><p>Delta sleep-inducing peptide researched for sleep and stress pathways.</p></a>
-      <a href="/compounds/epitalon/" class="card" style="text-decoration:none; color:inherit;"><h3>Epitalon</h3><p>Tetrapeptide studied for telomerase activity and aging markers.</p></a>
+      <a href="/compounds/cagrilintide/" class="card" style="text-decoration:none; color:inherit;"><h3>Cagrilintide</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Long-acting amylin agonist researched for appetite regulation.</p></a>
+      <a href="/compounds/cjc-1295/" class="card" style="text-decoration:none; color:inherit;"><h3>CJC-1295</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Growth hormone releasing hormone analogue used in endocrine research.</p></a>
+      <a href="/compounds/cortagen/" class="card" style="text-decoration:none; color:inherit;"><h3>Cortagen</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Peptide studied for cognitive and neuroprotective effects in models.</p></a>
+      <a href="/compounds/dsip/" class="card" style="text-decoration:none; color:inherit;"><h3>DSIP</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Delta sleep-inducing peptide researched for sleep and stress pathways.</p></a>
+      <a href="/compounds/epitalon/" class="card" style="text-decoration:none; color:inherit;"><h3>Epitalon</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Tetrapeptide studied for telomerase activity and aging markers.</p></a>
       <a href="/compounds/ghk-cu/" class="card" style="text-decoration:none; color:inherit;"><h3>GHK-Cu</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>Copper peptide researched for tissue remodeling and gene expression.</p></a>
-      <a href="/compounds/hexarelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Hexarelin</h3><p>Growth hormone secretagogue studied for endocrine and cardiac effects.</p></a>
-      <a href="/compounds/humanin/" class="card" style="text-decoration:none; color:inherit;"><h3>Humanin</h3><p>Mitochondrial peptide researched for cellular stress and aging models.</p></a>
-      <a href="/compounds/ipamorelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Ipamorelin</h3><p>Selective growth hormone secretagogue used in endocrine research.</p></a>
-      <a href="/compounds/kisspeptin/" class="card" style="text-decoration:none; color:inherit;"><h3>Kisspeptin</h3><p>Peptide studied for reproductive hormone signaling pathways.</p></a>
+      <a href="/compounds/hexarelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Hexarelin</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Growth hormone secretagogue studied for endocrine and cardiac effects.</p></a>
+      <a href="/compounds/humanin/" class="card" style="text-decoration:none; color:inherit;"><h3>Humanin</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Mitochondrial peptide researched for cellular stress and aging models.</p></a>
+      <a href="/compounds/ipamorelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Ipamorelin</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Selective growth hormone secretagogue used in endocrine research.</p></a>
+      <a href="/compounds/kisspeptin/" class="card" style="text-decoration:none; color:inherit;"><h3>Kisspeptin</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Peptide studied for reproductive hormone signaling pathways.</p></a>
       <a href="/compounds/klow/" class="card" style="text-decoration:none; color:inherit;"><h3>KLOW</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>Research blend of KPV, GHK-Cu, BPC-157, and TB-500.</p></a>
-      <a href="/compounds/kpv/" class="card" style="text-decoration:none; color:inherit;"><h3>KPV</h3><p>Tripeptide researched for anti-inflammatory and barrier effects.</p></a>
-      <a href="/compounds/ll-37/" class="card" style="text-decoration:none; color:inherit;"><h3>LL-37</h3><p>Cathelicidin peptide studied for antimicrobial and immune modulation.</p></a>
-      <a href="/compounds/melanotan-ii/" class="card" style="text-decoration:none; color:inherit;"><h3>Melanotan II</h3><p>Melanocortin agonist researched for pigmentation and receptor activity.</p></a>
+      <a href="/compounds/kpv/" class="card" style="text-decoration:none; color:inherit;"><h3>KPV</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Tripeptide researched for anti-inflammatory and barrier effects.</p></a>
+      <a href="/compounds/ll-37/" class="card" style="text-decoration:none; color:inherit;"><h3>LL-37</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Cathelicidin peptide studied for antimicrobial and immune modulation.</p></a>
+      <a href="/compounds/melanotan-ii/" class="card" style="text-decoration:none; color:inherit;"><h3>Melanotan II</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Melanocortin agonist researched for pigmentation and receptor activity.</p></a>
       <a href="/compounds/mots-c/" class="card" style="text-decoration:none; color:inherit;"><h3>MOTS-c</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>Mitochondrial-derived peptide studied for metabolic regulation.</p></a>
-      <a href="/compounds/pinealon/" class="card" style="text-decoration:none; color:inherit;"><h3>Pinealon</h3><p>Pineal peptide researched for neuroprotective and cognitive models.</p></a>
-      <a href="/compounds/pt-141/" class="card" style="text-decoration:none; color:inherit;"><h3>PT-141</h3><p>Melanocortin agonist studied for receptor-mediated pathways.</p></a>
+      <a href="/compounds/pinealon/" class="card" style="text-decoration:none; color:inherit;"><h3>Pinealon</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Pineal peptide researched for neuroprotective and cognitive models.</p></a>
+      <a href="/compounds/pt-141/" class="card" style="text-decoration:none; color:inherit;"><h3>PT-141</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Melanocortin agonist studied for receptor-mediated pathways.</p></a>
       <a href="/compounds/retatrutide/" class="card" style="text-decoration:none; color:inherit;"><h3>Retatrutide</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>Triple agonist researched for metabolic and receptor signaling.</p></a>
-      <a href="/compounds/selank/" class="card" style="text-decoration:none; color:inherit;"><h3>Selank</h3><p>Synthetic peptide studied for anxiety and stress-related pathways.</p></a>
+      <a href="/compounds/selank/" class="card" style="text-decoration:none; color:inherit;"><h3>Selank</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Synthetic peptide studied for anxiety and stress-related pathways.</p></a>
       <a href="/compounds/semaglutide/" class="card" style="text-decoration:none; color:inherit;"><h3>Semaglutide</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>GLP-1 receptor agonist studied for glucose and appetite signaling.</p></a>
-      <a href="/compounds/semax/" class="card" style="text-decoration:none; color:inherit;"><h3>Semax</h3><p>Synthetic ACTH fragment studied for cognitive and neurotrophic pathways.</p></a>
-      <a href="/compounds/sermorelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Sermorelin</h3><p>Growth hormone-releasing hormone analog used in endocrine research.</p></a>
-      <a href="/compounds/ss-31/" class="card" style="text-decoration:none; color:inherit;"><h3>SS-31</h3><p>Mitochondria-targeted peptide studied for cellular energy pathways.</p></a>
+      <a href="/compounds/semax/" class="card" style="text-decoration:none; color:inherit;"><h3>Semax</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Synthetic ACTH fragment studied for cognitive and neurotrophic pathways.</p></a>
+      <a href="/compounds/sermorelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Sermorelin</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Growth hormone-releasing hormone analog used in endocrine research.</p></a>
+      <a href="/compounds/ss-31/" class="card" style="text-decoration:none; color:inherit;"><h3>SS-31</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Mitochondria-targeted peptide studied for cellular energy pathways.</p></a>
+      <a href="/compounds/survodutide/" class="card" style="text-decoration:none; color:inherit;"><h3>Survodutide</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Dual GLP-1 and glucagon receptor agonist studied for energy use and liver-lipid research.</p></a>
       <a href="/compounds/tb-500/" class="card" style="text-decoration:none; color:inherit;"><h3>TB-500</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>Thymosin beta-4 fragment researched for tissue repair models.</p></a>
       <a href="/compounds/tesamorelin/" class="card" style="text-decoration:none; color:inherit;"><h3>Tesamorelin</h3><p style="color:#d4af37; font-size:0.8rem; margin:0 0 0.35rem;">In stock</p><p>GHRH analog studied for growth hormone and metabolic signaling.</p></a>
-      <a href="/compounds/thymalin/" class="card" style="text-decoration:none; color:inherit;"><h3>Thymalin</h3><p>Thymic peptide complex researched for immune cell maturation.</p></a>
-      <a href="/compounds/thymosin-alpha-1/" class="card" style="text-decoration:none; color:inherit;"><h3>Thymosin Alpha-1</h3><p>Thymic peptide studied for immune signaling pathways.</p></a>
+      <a href="/compounds/thymalin/" class="card" style="text-decoration:none; color:inherit;"><h3>Thymalin</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Thymic peptide complex researched for immune cell maturation.</p></a>
+      <a href="/compounds/thymosin-alpha-1/" class="card" style="text-decoration:none; color:inherit;"><h3>Thymosin Alpha-1</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Thymic peptide studied for immune signaling pathways.</p></a>
+      <a href="/compounds/tirzepatide/" class="card" style="text-decoration:none; color:inherit;"><h3>Tirzepatide</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Dual GLP-1 and GIP agonist studied for glucose and energy-balance research.</p></a>
+      <a href="/compounds/vilon/" class="card" style="text-decoration:none; color:inherit;"><h3>Vilon</h3><p style="color:#888; font-size:0.8rem; margin:0 0 0.35rem;">Not stocked</p><p>Thymic dipeptide studied for immune-cell and aging-marker research.</p></a>
     </div>
   </section>
 
-  <footer>
+  
+</main>
+<footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4>
         <a href="/shop/">Shop</a><br>
-        <a href="/compounds/">Compounds</a>
+        <a href="/compounds/">Compounds</a><br>
+        <a href="/research/">Research</a>
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Read a Scientific Result — Nexus Sequence Labs</title>
+  <link rel="canonical" href="https://nexussequencelabs.com/research/articles/how-to-read-a-result.html">
   <meta name="description" content="How to read a scientific result: where a finding was made, what was measured, what it establishes, and what it does not prove.">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
@@ -50,23 +51,9 @@
   </style>
 </head>
 <body>
-  <script>
-  (function () {
-    if (document.getElementById("age-gate")) return;
-    var KEY = "nsl-age-ok";
-    var gate = document.createElement("div");
-    gate.className = "age-gate";
-    gate.id = "age-gate";
-    gate.innerHTML = '<div class="age-gate-box"><h2>21+ Research Access</h2><p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p><label><input type="checkbox" id="age-check"> <span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label><button type="button" id="age-enter" disabled>Enter</button></div>';
-    document.body.insertBefore(gate, document.body.firstChild);
-    var box = document.getElementById("age-check");
-    var btn = document.getElementById("age-enter");
-    function closeGate() { try { localStorage.setItem(KEY, "1"); } catch (e) {} gate.classList.add("hidden"); }
-    try { if (localStorage.getItem(KEY) === "1") { gate.classList.add("hidden"); return; } } catch (e) {}
-    box.addEventListener("change", function () { btn.disabled = !box.checked; });
-    btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-  })();
-  </script>
+<script src="/js/age-gate.js"></script>
+<noscript><p class="nsl-noscript">This site is for researchers 21 or older. Materials are for laboratory research only, not for human or veterinary use.</p></noscript>
+  
   <header class="home-test">
     <a class="brand" href="/"><img src="/mark.png" alt=""><span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span></a>
     <nav>
@@ -206,7 +193,8 @@
 
   <footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
-      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4><a href="/shop/">Shop</a><br><a href="/compounds/">Compounds</a></div>
+      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4><a href="/shop/">Shop</a><br><a href="/compounds/">Compounds</a><br>
+        <a href="/research/">Research</a></div>
       <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4><a href="/shipping/">Shipping and Handling</a><br><a href="/payment/">Payment Policies</a><br><a href="/contact/">Contact</a></div>
       <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Policies</h4><a href="/terms/">Terms and Conditions</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/disclaimer/">Research Disclaimer</a><br><a href="/compliance/">Compliance</a></div>
       <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Nexus Sequence Labs</h4><p style="margin:0; font-size:0.9rem;">Veteran owned • USA</p><p style="margin:0.5rem 0 0; font-size:0.85rem; color:#888;">FOR RESEARCH USE ONLY. NOT FOR HUMAN OR VETERINARY USE.</p></div>

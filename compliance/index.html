@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Standards &amp; Compliance — Nexus Sequence Labs</title>
+  <link rel="canonical" href="https://nexussequencelabs.com/compliance/">
+  <meta name="description" content="How Nexus Sequence Labs separates evidence levels and limits what research communication can claim.">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
     .nsl-std-bleed { background: #050505; }
@@ -155,38 +157,9 @@
   </style>
 </head>
 <body>
-  <script>
-  (function () {
-    if (document.getElementById("age-gate")) return;
-    var KEY = "nsl-age-ok";
-    var gate = document.createElement("div");
-    gate.className = "age-gate";
-    gate.id = "age-gate";
-    gate.innerHTML =
-      '<div class="age-gate-box">' +
-        '<h2>21+ Research Access</h2>' +
-        '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-        '<label><input type="checkbox" id="age-check"> ' +
-        '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-        '<button type="button" id="age-enter" disabled>Enter</button>' +
-      '</div>';
-    document.body.insertBefore(gate, document.body.firstChild);
-    var box = document.getElementById("age-check");
-    var btn = document.getElementById("age-enter");
-    function closeGate() {
-      try { localStorage.setItem(KEY, "1"); } catch (e) {}
-      gate.classList.add("hidden");
-    }
-    try {
-      if (localStorage.getItem(KEY) === "1") {
-        gate.classList.add("hidden");
-        return;
-      }
-    } catch (e) {}
-    box.addEventListener("change", function () { btn.disabled = !box.checked; });
-    btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-  })();
-  </script>
+<script src="/js/age-gate.js"></script>
+<noscript><p class="nsl-noscript">This site is for researchers 21 or older. Materials are for laboratory research only, not for human or veterinary use.</p></noscript>
+  
 
   <header class="home-test">
     <a class="brand" href="/">
@@ -196,6 +169,7 @@
     <nav>
       <a href="/">Home</a>
       <a href="/compounds/">Compounds</a>
+      <a href="/research/">Research</a>
       <a href="/shop/">Shop</a>
       <a href="/certificates/">Certificates</a>
       <a href="/about/">About</a>
@@ -322,7 +296,8 @@
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4>
         <a href="/shop/">Shop</a><br>
-        <a href="/compounds/">Compounds</a>
+        <a href="/compounds/">Compounds</a><br>
+        <a href="/research/">Research</a>
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4>
