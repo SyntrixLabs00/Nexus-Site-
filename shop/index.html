@@ -62,7 +62,7 @@
 <main>
   <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem 1rem;">
     <h1 class="page-title">Shop</h1>
-    <p class="nsl-note">Research use only. United States shipping only. $12 shipping and $5 handling, waived when the product total is over $250.</p>
+    <p class="nsl-note">Research use only. United States shipping only. Free shipping on orders over $250.</p>
 <p class="nsl-note">Cap colors and labels may vary from the images shown. The compound, amount, and lot on the certificate identify the material and purity.</p>
     <div class="nsl-cart" id="cart-box">
       <h3>Request</h3>
@@ -287,9 +287,9 @@
     html += "<div class=\"nsl-money\"><span>Handling</span><span>" + money(t.hand) + "</span></div>";
     html += "<div class=\"nsl-money total\"><span>Request total</span><span>" + money(t.total) + "</span></div>";
     if (t.free) {
-      html += "<p class=\"nsl-push\">The $12 shipping and $5 handling are waived because the product total is over $250.</p>";
+      html += "<p class=\"nsl-push\">Free shipping on this request. The product total is over $250.</p>";
     } else {
-      html += "<p class=\"nsl-push\">$12 shipping and $5 handling. Add " + money(FREE_AT - t.sub) + " more in product and both are waived.</p>";
+      html += "<p class=\"nsl-push\">Free shipping on orders over $250. Add " + money(FREE_AT - t.sub) + " more in product.</p>";
     }
     html += "<form class=\"nsl-form\" id=\"order-form\">";
     html += "<input name=\"name\" placeholder=\"Name\" required>";
