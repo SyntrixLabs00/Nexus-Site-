@@ -1,7 +1,32 @@
 (function () {
   var header = document.querySelector("header");
-  var nav = header && header.querySelector("nav");
-  if (!header || !nav) return;
+  if (!header) return;
+
+  if (!document.getElementById("nsl-paynote")) {
+    var note = document.createElement("div");
+    note.id = "nsl-paynote";
+    note.className = "nsl-paynote";
+    var track = document.createElement("div");
+    track.className = "nsl-paynote-track";
+    function line(hidden) {
+      var p = document.createElement("p");
+      if (hidden) p.setAttribute("aria-hidden", "true");
+      p.appendChild(document.createTextNode("Payments via the shop for Bitcoin and Monero are currently experiencing connectivity issues. Please "));
+      var link = document.createElement("a");
+      link.href = "mailto:admin@nexussequencelabs.com";
+      link.textContent = "email for your order";
+      p.appendChild(link);
+      p.appendChild(document.createTextNode("."));
+      return p;
+    }
+    track.appendChild(line(false));
+    track.appendChild(line(true));
+    note.appendChild(track);
+    header.insertBefore(note, header.firstChild);
+  }
+
+  var nav = header.querySelector("nav");
+  if (!nav) return;
 
   var toggle = header.querySelector(".nsl-nav-toggle");
   var cart = header.querySelector(".nsl-cartlink");
