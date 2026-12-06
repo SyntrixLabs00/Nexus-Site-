@@ -140,13 +140,41 @@
 </div>
       </section>
     </div>
-    <section class="nsl-lib-wrap" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">This is not the compound list</h2>
-      <p class="nsl-lib-lead">Names, short descriptions, stock, and links to each compound stay on the Compounds page. This library is for reading the science.</p>
-      <div class="nsl-lib-actions">
-        <a class="nsl-lib-btn" href="/compounds/">Browse Compounds</a>
-        <a class="nsl-lib-btn nsl-lib-btn-ghost" href="/compliance/">Our Research Standards</a>
-      </div>
+    <div class="nsl-lib-bleed nsl-lib-bleed-alt">
+  <section class="nsl-lib-wrap" aria-labelledby="featured-title">
+    <div id="nsl-article-feed" class="nsl-lib-panel">
+      <p class="nsl-lib-kicker">Featured Research</p>
+      <h2 id="featured-title">Loading articles</h2>
+    </div>
+  </section>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("nsl-article-feed");
+  if (!box) return;
+  fetch("/research/articles/list.json")
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (list) {
+      if (!list || !list.length) return;
+      var first = list[0];
+      var html = '<p class="nsl-lib-kicker">Start here</p><h2 id="featured-title">' + esc(first.title) + '</h2><p>' + esc(first.summary) + '</p><div class="nsl-lib-actions"><a class="nsl-lib-btn" href="' + esc(first.href) + '">Read the article</a></div>';
+      if (list.length > 1) {
+        html += '<div style="margin-top:1.4rem">';
+        for (var i = 1; i < list.length; i++) {
+          html += '<p style="margin:0.75rem 0 0"><a href="' + esc(list[i].href) + '">' + esc(list[i].title) + '</a></p>';
+        }
+        html += '</div>';
+      }
+      box.innerHTML = html;
+    })
+    .catch(function () {});
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+})();
+</script>
     </section>
   </main>
   <footer>
