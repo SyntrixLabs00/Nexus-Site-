@@ -234,38 +234,7 @@
   </style>
 </head>
 <body>
-  <script>
-  (function () {
-    if (document.getElementById("age-gate")) return;
-    var KEY = "nsl-age-ok";
-    var gate = document.createElement("div");
-    gate.className = "age-gate";
-    gate.id = "age-gate";
-    gate.innerHTML =
-      '<div class="age-gate-box">' +
-        '<h2>21+ Research Access</h2>' +
-        '<p>This site is for researchers 21 or older. Materials are supplied for laboratory research only. They are not for human use, veterinary use, or any use outside a research setting.</p>' +
-        '<label><input type="checkbox" id="age-check"> ' +
-        '<span>I am 21 or older. I understand these materials are for laboratory research only, and not for human or veterinary use.</span></label>' +
-        '<button type="button" id="age-enter" disabled>Enter</button>' +
-      '</div>';
-    document.body.insertBefore(gate, document.body.firstChild);
-    var box = document.getElementById("age-check");
-    var btn = document.getElementById("age-enter");
-    function closeGate() {
-      try { localStorage.setItem(KEY, "1"); } catch (e) {}
-      gate.classList.add("hidden");
-    }
-    try {
-      if (localStorage.getItem(KEY) === "1") {
-        gate.classList.add("hidden");
-        return;
-      }
-    } catch (e) {}
-    box.addEventListener("change", function () { btn.disabled = !box.checked; });
-    btn.addEventListener("click", function () { if (box.checked) closeGate(); });
-  })();
-  </script>
+  <script src="/js/age-gate.js"></script>
 
   <header class="home-test">
     <a class="brand" href="/">
@@ -296,7 +265,7 @@
           <p class="nsl-land-note">For laboratory research use only. Not for human or veterinary use.</p>
          <div class="nsl-land-actions">
   <a class="nsl-land-btn" href="/shop/">Shop</a>
-  <a class="nsl-land-btn nsl-land-btn-ghost" href="/compounds/">Explore Research Library</a>
+  <a class="nsl-land-btn nsl-land-btn-ghost" href="/research/">Explore Research Library</a>
 </div>
         </div>
         <img class="nsl-land-badge" src="/badge.png" alt="Nexus Sequence Labs emblem">
@@ -346,7 +315,7 @@
           <h2 id="library-title">Explore the Research Library</h2>
           <p>Scientific research spans a wide range of compounds, biological pathways, and investigative models. Our research library provides an organized starting point for exploring compound-specific background information and the available scientific literature.</p>
           <div class="nsl-land-actions">
-            <a class="nsl-land-btn" href="/compounds/">Browse Compounds</a>
+            <a class="nsl-land-btn" href="/research/">Open the Research Library</a>
           </div>
         </div>
         <figure class="nsl-land-figure">
@@ -427,7 +396,8 @@
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4>
         <a href="/shop/">Shop</a><br>
-        <a href="/compounds/">Compounds</a>
+        <a href="/compounds/">Compounds</a><br>
+        <a href="/research/">Research</a>
       </div>
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4>
