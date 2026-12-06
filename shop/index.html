@@ -23,22 +23,40 @@
     .nsl-add { flex:1; height:2.4rem; }
     .nsl-cart { background:#0c0c0c; border:1px solid rgba(212,175,55,.45); border-radius:6px; padding:1.1rem 1.2rem; margin-bottom:1.5rem; }
     .nsl-cart h3 { color:#d4af37; margin:0 0 .75rem; letter-spacing:.04em; }
-    .nsl-line { display:flex; justify-content:space-between; gap:1rem; padding:.35rem 0; border-bottom:1px solid #222; }
-    .nsl-line button { background:none; border:0; color:#888; cursor:pointer; margin-left:.6rem; }
-    .nsl-money { display:flex; justify-content:space-between; margin-top:.35rem; }
+    .nsl-line { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.35rem .75rem; align-items:center; padding:.7rem 0; border-bottom:1px solid #222; }
+    .nsl-line-name { min-width:0; }
+    .nsl-line-name strong { color:#f0f0f0; }
+    .nsl-line-total { color:#f5d76e; font-weight:700; text-align:right; }
+    .nsl-line-tools { grid-column:1 / -1; display:flex; gap:.4rem; align-items:center; }
+    .nsl-remove { margin-left:auto; background:none; border:0; color:#f5d76e; cursor:pointer; font-size:.9rem; min-height:2.4rem; padding:0 .2rem; }
+    .nsl-money { display:flex; justify-content:space-between; gap:1rem; margin-top:.35rem; }
     .nsl-money.total { font-size:1.2rem; color:#f5d76e; margin-top:.6rem; font-weight:700; }
-    .nsl-push { color:#f5d76e; margin:.8rem 0 0; }
+    .nsl-push, .nsl-why { color:#f5d76e; margin:.8rem 0 0; }
+    .nsl-why { color:#bbb; font-size:.9rem; }
     .nsl-form { display:grid; gap:.55rem; margin-top:1rem; }
     .nsl-field { display:grid; gap:.25rem; color:#ccc; font-size:.85rem; text-align:left; }
-    .nsl-form input { width:100%; background:#000; color:#fff; border:1px solid #444; border-radius:4px; padding:.6rem .7rem; }
+    .nsl-form input, .nsl-draft { width:100%; background:#000; color:#fff; border:1px solid #444; border-radius:4px; padding:.6rem .7rem; font-size:16px; }
+    .nsl-form input[aria-invalid="true"] { border-color:#f5d76e; }
     .nsl-two { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
     .nsl-check { display:flex; gap:.5rem; align-items:flex-start; color:#ccc; font-size:.92rem; }
     .nsl-go, .nsl-clear { height:2.6rem; padding:0 1rem; }
     .nsl-clear { background:#222; color:#ddd; }
     .nsl-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
-    .nsl-fine { color:#888; font-size:.85rem; margin-top:.6rem; }
-    .nsl-bar { position:sticky; bottom:0; background:#050505; border-top:1px solid rgba(212,175,55,.45); padding:.7rem 1rem; display:none; justify-content:space-between; align-items:center; z-index:50; }
-    @media (max-width:640px) { .nsl-two { grid-template-columns:1fr; } .nsl-bar { display:flex; } }
+    .nsl-fine, .nsl-status { color:#888; font-size:.85rem; margin:.6rem 0 0; }
+    .nsl-status { min-height:1.2em; }
+    .nsl-warn { background:#111; border:1px solid rgba(212,175,55,.45); padding:.9rem 1rem; margin-top:1rem; }
+    .nsl-warn p { margin:0 0 .6rem; color:#ddd; }
+    .nsl-error { color:#f5d76e; margin:0; }
+    .nsl-draft { min-height:9rem; resize:vertical; }
+    .nsl-bar { position:sticky; bottom:0; background:#050505; border-top:1px solid rgba(212,175,55,.45); padding:.7rem 1rem; display:none; justify-content:space-between; align-items:center; gap:.75rem; z-index:50; }
+    @media (max-width:640px) {
+      .nsl-two { grid-template-columns:1fr; }
+      .nsl-bar { display:flex; }
+      .nsl-grid { margin-bottom:4.5rem; }
+      .nsl-row { flex-wrap:wrap; }
+      .nsl-add { flex:1 1 100%; min-height:2.75rem; }
+      .nsl-step, .nsl-qty { height:2.75rem; }
+    }
     .nsl-coa { display:block; margin-top:.75rem; font-size:.85rem; letter-spacing:.03em; text-transform:uppercase; }
   </style>
 </head>
@@ -69,11 +87,13 @@
 <main>
   <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem 1rem;">
     <h1 class="page-title">Shop</h1>
-    <p class="nsl-note">Research use only. United States shipping only. Free shipping on orders over $250.</p>
+    <p class="nsl-note">Research use only. United States shipping only. Shipping is $12 and handling is $5. Both are $0 when the product total is over $250. This page does not take payment.</p>
 <p class="nsl-note">Cap colors and labels may vary from the images shown. The compound, amount, and lot on the certificate identify the material and purity.</p>
     <div class="nsl-cart" id="cart-box">
       <h3>Request</h3>
+      <p id="cart-status" class="nsl-status" aria-live="polite"></p>
       <div id="cart-lines"></div>
+      <div id="mail-result"></div>
     </div>
     <div class="nsl-grid" id="catalog">
 
@@ -233,18 +253,55 @@
 (function () {
   var SHIPPING = 12;
   var HANDLING = 5;
-  var FREE_AT = 251;
+  var FREE_OVER = 250;
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
   var KEY = "nsl-cart";
   var cart = {};
+  var savedOk = true;
+  var statusText = "";
+  var STATES = {
+    AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
+    CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
+    FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
+    IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana",
+    ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
+    MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada",
+    NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
+    NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
+    PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
+    TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia",
+    WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
+    AA: "Armed Forces Americas", AE: "Armed Forces Europe", AP: "Armed Forces Pacific",
+    AS: "American Samoa", GU: "Guam", MP: "Northern Mariana Islands", PR: "Puerto Rico",
+    VI: "U.S. Virgin Islands"
+  };
+
   function money(n) { return "$" + n.toFixed(2); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      if (c === "&") return "&" + "amp;";
+      if (c === "<") return "&" + "lt;";
+      if (c === ">") return "&" + "gt;";
+      if (c === "\"") return "&" + "quot;";
+      return "&#" + "39;";
+    });
+  }
+
+  function clamp(value) {
+    var n = parseInt(value, 10);
+    if (!n || n < 1) return 1;
+    if (n > 99) return 99;
+    return n;
+  }
   function catalog() {
     var map = {};
     document.querySelectorAll(".nsl-add").forEach(function (btn) {
+      var price = parseFloat(btn.getAttribute("data-price"));
+      if (!isFinite(price)) return;
       map[btn.getAttribute("data-id")] = {
         name: btn.getAttribute("data-name"),
         size: btn.getAttribute("data-size"),
-        price: parseFloat(btn.getAttribute("data-price"))
+        price: price
       };
     });
     return map;
@@ -252,128 +309,348 @@
   function load() {
     var raw = {};
     try { raw = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { raw = {}; }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) raw = {};
     var cat = catalog();
     cart = {};
     Object.keys(raw).forEach(function (id) {
-      if (!cat[id]) return;
-      var qty = parseInt(raw[id].qty, 10) || 0;
-      if (qty < 1) return;
-      if (qty > 99) qty = 99;
+      if (!cat[id] || !raw[id]) return;
+      var qty = clamp(raw[id].qty);
+      if (parseInt(raw[id].qty, 10) < 1) return;
       cart[id] = { name: cat[id].name, size: cat[id].size, price: cat[id].price, qty: qty };
     });
   }
-  load();
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(cart));
+      savedOk = true;
+    } catch (e) {
+      savedOk = false;
+    }
+  }
   function totals() {
     var sub = 0, vials = 0, ids = Object.keys(cart);
     ids.forEach(function (id) {
       sub += cart[id].price * cart[id].qty;
       vials += cart[id].qty;
     });
-    var free = sub >= FREE_AT && sub > 0;
-    var ship = free ? 0 : (sub > 0 ? SHIPPING : 0);
-    var hand = free ? 0 : (sub > 0 ? HANDLING : 0);
+    var free = sub > FREE_OVER;
+    var ship = free || sub <= 0 ? 0 : SHIPPING;
+    var hand = free || sub <= 0 ? 0 : HANDLING;
     return { sub: sub, vials: vials, ship: ship, hand: hand, total: sub + ship + hand, free: free, ids: ids };
   }
+  function paintBadge() {
+    var n = totals().vials;
+    var badge = document.querySelector(".nsl-badge");
+    if (!badge) return;
+    if (n > 0) {
+      badge.hidden = false;
+      badge.textContent = n > 99 ? "99" : String(n);
+    } else {
+      badge.hidden = true;
+    }
+  }
+  function readForm() {
+    var f = document.getElementById("order-form");
+    if (!f) return null;
+    return {
+      name: f.name.value, email: f.email.value, addr: f.addr.value,
+      city: f.city.value, state: f.state.value, zip: f.zip.value, ruo: f.ruo.checked
+    };
+  }
+  function field(label, name, type, value, extra) {
+    return "<label class=\"nsl-field\">" + label + "<input name=\"" + name + "\" type=\"" + type + "\" value=\"" + esc(value || "") + "\" " + extra + "></label>";
+  }
+  function validState(value) {
+    var t = value.trim().replace(/\./g, "");
+    if (/^[A-Za-z]{2}$/.test(t)) return !!STATES[t.toUpperCase()];
+    var lower = t.toLowerCase();
+    return Object.keys(STATES).some(function (code) { return STATES[code].toLowerCase() === lower; });
+  }
+  function problems(f) {
+    var out = [];
+    var name = f.name.value.trim();
+    var email = f.email.value.trim();
+    var addr = f.addr.value.trim();
+    var city = f.city.value.trim();
+    var state = f.state.value.trim();
+    var zip = f.zip.value.trim();
+    if (name.length < 2 || name.length > 80 || /[<>]/.test(name)) out.push(["name", "Enter the name to put on the inquiry."]);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 80) out.push(["email", "Enter a real email address so we can reply."]);
+    if (addr.length < 5 || addr.length > 120 || !/\d/.test(addr) || /[<>]/.test(addr)) out.push(["addr", "Enter a street address or PO Box."]);
+    if (city.length < 2 || city.length > 60 || /[<>]/.test(city)) out.push(["city", "Enter a city."]);
+    if (!validState(state)) out.push(["state", "Enter a U.S. state. This request ships inside the United States only."]);
+    if (!/^\d{5}(-\d{4})?$/.test(zip)) out.push(["zip", "Enter a 5-digit ZIP code."]);
+    if (!f.ruo.checked) out.push(["ruo", "Check the research-use statement before emailing the inquiry."]);
+    return out;
+  }
+  function inquiryText(t, f) {
+    var lines = [
+      "Nexus Sequence Labs research inquiry",
+      "This is an inquiry only. It is not a payment and it is not an accepted order.",
+      "An order is accepted only if Nexus Sequence Labs confirms it in a separate email.",
+      "Do not send money unless that confirmation includes payment instructions.",
+      ""
+    ];
+    t.ids.forEach(function (id) {
+      var item = cart[id];
+      lines.push(item.qty + " x " + item.name + " " + item.size + " @ " + money(item.price) + " = " + money(item.price * item.qty));
+    });
+    lines.push("");
+    lines.push("Products (" + t.vials + " vials): " + money(t.sub));
+    lines.push("Shipping: " + money(t.ship) + (t.free ? " (product total is over $250)" : " (flat $12.00, United States)"));
+    lines.push("Handling: " + money(t.hand) + (t.free ? " (product total is over $250)" : " (flat $5.00)"));
+    lines.push("Inquiry total: " + money(t.total));
+    lines.push("Tax is not included.");
+    lines.push("");
+    lines.push("Name: " + f.name.value.trim());
+    lines.push("Email: " + f.email.value.trim());
+    lines.push("Address: " + f.addr.value.trim());
+    lines.push(f.city.value.trim() + ", " + f.state.value.trim() + " " + f.zip.value.trim());
+    lines.push("");
+    lines.push("The sender stated they are 21 or older and that this inquiry is for laboratory research use only. Not for human or veterinary use. United States shipping only.");
+    return lines.join("\n");
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    done(false);
+  }
+  function showDraft(body, href, tooLong) {
+    var box = document.getElementById("mail-result");
+    box.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "nsl-warn";
+    var lead = document.createElement("p");
+    lead.innerHTML = "<strong>This inquiry was not sent.</strong> Sending it is not a payment and not an accepted order. ";
+    if (tooLong) {
+      lead.appendChild(document.createTextNode("The request is too long for an email link. Copy it and send it to " + ORDER_EMAIL + "."));
+    } else {
+      lead.appendChild(document.createTextNode("If an email app did not open, copy the text below and send it to " + ORDER_EMAIL + ". Nothing leaves this page until you send that email."));
+    }
+    var area = document.createElement("textarea");
+    area.className = "nsl-draft";
+    area.readOnly = true;
+    area.value = body;
+    area.setAttribute("aria-label", "Inquiry text to copy");
+    var actions = document.createElement("div");
+    actions.className = "nsl-actions";
+    var copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "nsl-go";
+    copy.textContent = "Copy inquiry";
+    var note = document.createElement("p");
+    note.className = "nsl-fine";
+    copy.addEventListener("click", function () {
+      copyText(body, function (ok) {
+        if (ok) {
+          note.textContent = "Copied. Paste it into an email to " + ORDER_EMAIL + ".";
+          return;
+        }
+        area.focus();
+        area.select();
+        note.textContent = "Select the text, copy it, and send it to " + ORDER_EMAIL + ".";
+      });
+    });
+    actions.appendChild(copy);
+    if (!tooLong) {
+      var open = document.createElement("a");
+      open.className = "nsl-go";
+      open.href = href;
+      open.textContent = "Open email app";
+      open.style.display = "inline-flex";
+      open.style.alignItems = "center";
+      open.style.textDecoration = "none";
+      actions.appendChild(open);
+    }
+    wrap.appendChild(lead);
+    wrap.appendChild(area);
+    wrap.appendChild(actions);
+    wrap.appendChild(note);
+    box.appendChild(wrap);
+    wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
   function render() {
+    var kept = readForm();
     var t = totals();
     var box = document.getElementById("cart-lines");
     var bar = document.getElementById("bar-text");
+    var status = document.getElementById("cart-status");
+    document.getElementById("mail-result").innerHTML = "";
     if (!t.ids.length) {
       box.innerHTML = "<p class=\"nsl-note\" style=\"margin:0;\">Nothing added yet. Set a quantity on a compound and hit Add. You can add several compounds on the same request.</p>";
-      bar.textContent = "Cart empty";
+      bar.textContent = "Request empty";
+      status.textContent = statusText || "";
+      statusText = "";
+      paintBadge();
       return;
     }
     var html = "";
     t.ids.forEach(function (id) {
       var item = cart[id];
-      html += "<div class=\"nsl-line\"><span>" + item.qty + " × " + item.name + " (" + item.size + ")</span><span>" + money(item.price * item.qty) + "<button type=\"button\" data-remove=\"" + id + "\">Remove</button></span></div>";
+      html += "<div class=\"nsl-line\"><div class=\"nsl-line-name\"><strong>" + esc(item.name) + "</strong><p class=\"nsl-meta\">" + esc(item.size) + " · " + money(item.price) + " each</p></div>";
+      html += "<div class=\"nsl-line-total\">" + money(item.price * item.qty) + "</div>";
+      html += "<div class=\"nsl-line-tools\"><button type=\"button\" class=\"nsl-step\" data-cart-dir=\"-1\" data-id=\"" + esc(id) + "\" aria-label=\"Decrease " + esc(item.name) + " quantity\">−</button>";
+      html += "<input class=\"nsl-qty\" data-cart-qty=\"" + esc(id) + "\" type=\"number\" min=\"1\" max=\"99\" inputmode=\"numeric\" value=\"" + item.qty + "\" aria-label=\"" + esc(item.name) + " quantity\">";
+      html += "<button type=\"button\" class=\"nsl-step\" data-cart-dir=\"1\" data-id=\"" + esc(id) + "\" aria-label=\"Increase " + esc(item.name) + " quantity\">+</button>";
+      html += "<button type=\"button\" class=\"nsl-remove\" data-remove=\"" + esc(id) + "\">Remove</button></div></div>";
     });
-    html += "<div class=\"nsl-money\"><span>Products (" + t.vials + " vials)</span><span>" + money(t.sub) + "</span></div>";
+    html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
     html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship) + "</span></div>";
     html += "<div class=\"nsl-money\"><span>Handling</span><span>" + money(t.hand) + "</span></div>";
-    html += "<div class=\"nsl-money total\"><span>Request total</span><span>" + money(t.total) + "</span></div>";
+    html += "<div class=\"nsl-money total\"><span>Inquiry total</span><span>" + money(t.total) + "</span></div>";
+    html += "<p class=\"nsl-why\">Shipping is a flat $12.00 and handling is a flat $5.00 when the product total is $250.00 or less. Both are $0.00 when the product total is over $250.00. That cutoff uses the product total only. Tax is not calculated here. <a href=\"/shipping/\">Shipping policy</a></p>";
     if (t.free) {
-      html += "<p class=\"nsl-push\">Free shipping on this request. The product total is over $250.</p>";
+      html += "<p class=\"nsl-push\">Shipping and handling are $0.00 on this request because the product total is over $250.00.</p>";
     } else {
-      html += "<p class=\"nsl-push\">Free shipping on orders over $250. Add " + money(FREE_AT - t.sub) + " more in product.</p>";
+      html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more in product to make shipping and handling $0.00.</p>";
     }
-    html += "<form class=\"nsl-form\" id=\"order-form\">";
-    html += "<label class=\"nsl-field\">Name<input name=\"name\" autocomplete=\"name\" required></label>";
-    html += "<label class=\"nsl-field\">Email<input name=\"email\" type=\"email\" autocomplete=\"email\" required></label>";
-    html += "<label class=\"nsl-field\">Street address<input name=\"addr\" autocomplete=\"street-address\" required></label>";
-    html += "<div class=\"nsl-two\"><label class=\"nsl-field\">City<input name=\"city\" autocomplete=\"address-level2\" required></label><label class=\"nsl-field\">State<input name=\"state\" autocomplete=\"address-level1\" required></label></div>";
-    html += "<label class=\"nsl-field\">ZIP code<input name=\"zip\" autocomplete=\"postal-code\" required pattern=\"[0-9]{5}(-[0-9]{4})?\"></label>";
-    html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\" required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
-    html += "<div class=\"nsl-actions\"><button class=\"nsl-go\" type=\"submit\">Email this request</button><button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear request</button></div>";
-    html += "<p class=\"nsl-fine\">This opens an email request on your computer. It does not send by itself, and it does not take payment. We confirm the total against our prices before any invoice.</p>";
+    if (!savedOk) html += "<p class=\"nsl-error\">This browser could not save the request. It will be lost if you leave this page.</p>";
+    var form = kept || {};
+    html += "<form class=\"nsl-form\" id=\"order-form\" novalidate>";
+    html += "<p class=\"nsl-fine\" style=\"margin:0;\">Contact and shipping. United States only.</p>";
+    html += field("Name", "name", "text", form.name, "autocomplete=\"name\" maxlength=\"80\" required");
+    html += field("Email", "email", "email", form.email, "autocomplete=\"email\" maxlength=\"80\" required");
+    html += field("Street address", "addr", "text", form.addr, "autocomplete=\"street-address\" maxlength=\"120\" required");
+    html += "<div class=\"nsl-two\">" + field("City", "city", "text", form.city, "autocomplete=\"address-level2\" maxlength=\"60\" required") + field("State", "state", "text", form.state, "autocomplete=\"address-level1\" maxlength=\"30\" required") + "</div>";
+    html += field("ZIP code", "zip", "text", form.zip, "autocomplete=\"postal-code\" inputmode=\"numeric\" maxlength=\"10\" required");
+    html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
+    html += "<div id=\"form-error\" role=\"alert\"></div>";
+    html += "<div class=\"nsl-actions\"><button class=\"nsl-go\" type=\"submit\">Email this inquiry</button><button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear request</button></div>";
+    html += "<p class=\"nsl-fine\">Emailing this inquiry does not take payment and does not mean the order is accepted. Nexus Sequence Labs accepts an order only in a separate written reply. <a href=\"/payment/\">Payment policy</a></p>";
+    html += "<p class=\"nsl-fine\">Your name, email, and address are not saved on this website. They are placed only in the email you choose to send. The item list stays in this browser until you clear it. <a href=\"/privacy/\">Privacy policy</a></p>";
     html += "</form>";
     box.innerHTML = html;
-    bar.textContent = t.vials + " vials · " + money(t.total);
-    document.getElementById("clear-cart").onclick = function () { cart = {}; save(); render(); };
+    bar.textContent = t.vials + (t.vials === 1 ? " vial · " : " vials · ") + money(t.total) + " inquiry total";
+    var live = statusText;
+    if (!savedOk) live = (live ? live + " " : "") + "This browser could not save the request.";
+    status.textContent = live;
+    statusText = "";
+    paintBadge();
+    document.getElementById("clear-cart").onclick = function () {
+      if (!window.confirm("Clear every item in this request?")) return;
+      cart = {};
+      save();
+      statusText = "Request cleared.";
+      render();
+    };
     document.getElementById("order-form").onsubmit = function (ev) {
       ev.preventDefault();
       var f = ev.target;
-      var lines = ["Nexus Sequence Labs research request", "This is a request, not a paid order. Confirm every price before sending an invoice.", ""];
-      t.ids.forEach(function (id) {
-        var item = cart[id];
-        lines.push(item.qty + " x " + item.name + " " + item.size + " @ $" + item.price + " = $" + (item.price * item.qty));
+      var now = totals();
+      var found = problems(f);
+      var error = document.getElementById("form-error");
+      ["name", "email", "addr", "city", "state", "zip"].forEach(function (name) {
+        f[name].removeAttribute("aria-invalid");
       });
-      lines.push("");
-      lines.push("Products: " + money(t.sub));
-      lines.push("Shipping: " + money(t.ship));
-      lines.push("Handling: " + money(t.hand));
-      lines.push("TOTAL: " + money(t.total));
-      lines.push("");
-      lines.push("Name: " + f.name.value);
-      lines.push("Email: " + f.email.value);
-      lines.push("Address: " + f.addr.value);
-      lines.push(f.city.value + ", " + f.state.value + " " + f.zip.value);
-      lines.push("");
-      lines.push("Buyer confirmed 21+ and laboratory research use only.");
-      window.location.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research request") + "&body=" + encodeURIComponent(lines.join("\n"));
+      if (!now.ids.length) {
+        error.innerHTML = "<p class=\"nsl-error\">Add at least one compound before sending an inquiry.</p>";
+        return;
+      }
+      if (found.length) {
+        error.innerHTML = "<p class=\"nsl-error\">" + esc(found[0][1]) + "</p>";
+        var input = f[found[0][0]];
+        if (input && input.focus) {
+          if (input.setAttribute) input.setAttribute("aria-invalid", "true");
+          input.focus();
+        }
+        return;
+      }
+      error.innerHTML = "";
+      var body = inquiryText(now, f);
+      var href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research inquiry") + "&body=" + encodeURIComponent(body);
+      var tooLong = href.length > 1800;
+      if (!tooLong) {
+        var link = document.createElement("a");
+        link.href = href;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+      showDraft(body, href, tooLong);
     };
+  }
+  function setQty(id, qty) {
+    if (!cart[id]) return;
+    if (qty < 1) delete cart[id];
+    else cart[id].qty = qty > 99 ? 99 : qty;
+    save();
   }
   document.getElementById("catalog").addEventListener("click", function (ev) {
     var step = ev.target.closest(".nsl-step");
     if (step) {
       var input = step.parentNode.querySelector(".nsl-qty");
-      var n = parseInt(input.value, 10) || 1;
-      n += parseInt(step.getAttribute("data-dir"), 10);
-      if (n < 1) n = 1;
-      if (n > 99) n = 99;
-      input.value = n;
+      input.value = clamp((parseInt(input.value, 10) || 1) + parseInt(step.getAttribute("data-dir"), 10));
       return;
     }
     var add = ev.target.closest(".nsl-add");
     if (!add) return;
     var input = add.parentNode.querySelector(".nsl-qty");
-    var qty = parseInt(input.value, 10) || 1;
-    if (qty < 1) qty = 1;
-    if (qty > 99) qty = 99;
+    var qty = clamp(input.value);
     var id = add.getAttribute("data-id");
-    if (!cart[id]) {
-      cart[id] = { name: add.getAttribute("data-name"), size: add.getAttribute("data-size"), price: parseFloat(add.getAttribute("data-price")), qty: 0 };
-    }
+    var price = parseFloat(add.getAttribute("data-price"));
+    if (!isFinite(price)) return;
+    if (!cart[id]) cart[id] = { qty: 0 };
     cart[id].name = add.getAttribute("data-name");
     cart[id].size = add.getAttribute("data-size");
-    cart[id].price = parseFloat(add.getAttribute("data-price"));
-    cart[id].qty += qty;
-    if (cart[id].qty > 99) cart[id].qty = 99;
+    cart[id].price = price;
+    cart[id].qty = Math.min(99, (cart[id].qty || 0) + qty);
     input.value = 1;
     save();
+    statusText = "Added " + qty + " " + cart[id].name + ". Inquiry total " + money(totals().total) + ".";
     render();
   });
+  document.getElementById("catalog").addEventListener("change", function (ev) {
+    if (ev.target.classList.contains("nsl-qty")) ev.target.value = clamp(ev.target.value);
+  });
   document.getElementById("cart-lines").addEventListener("click", function (ev) {
-    var id = ev.target.getAttribute("data-remove");
-    if (!id) return;
-    delete cart[id];
+    var dir = ev.target.closest("[data-cart-dir]");
+    if (dir) {
+      var id = dir.getAttribute("data-id");
+      if (!cart[id]) return;
+      var name = cart[id].name;
+      var next = cart[id].qty + parseInt(dir.getAttribute("data-cart-dir"), 10);
+      setQty(id, next);
+      statusText = cart[id] ? name + " quantity is " + cart[id].qty + "." : "Removed " + name + ".";
+      render();
+      return;
+    }
+    var remove = ev.target.closest("[data-remove]");
+    if (!remove) return;
+    var rid = remove.getAttribute("data-remove");
+    var gone = cart[rid] ? cart[rid].name : "Item";
+    delete cart[rid];
+    save();
+    statusText = "Removed " + gone + ".";
+    render();
+  });
+  document.getElementById("cart-lines").addEventListener("change", function (ev) {
+    var id = ev.target.getAttribute("data-cart-qty");
+    if (!id || !cart[id]) return;
+    var name = cart[id].name;
+    var qty = parseInt(ev.target.value, 10);
+    if (!qty || qty < 1) {
+      delete cart[id];
+      statusText = "Removed " + name + ".";
+    } else {
+      cart[id].qty = qty > 99 ? 99 : qty;
+      statusText = name + " quantity is " + cart[id].qty + ".";
+    }
     save();
     render();
   });
   document.getElementById("bar-jump").onclick = function () {
     document.getElementById("cart-box").scrollIntoView({ behavior: "smooth" });
   };
+  window.addEventListener("storage", function (e) {
+    if (e.key !== KEY) return;
+    load();
+    statusText = "Request updated from another tab.";
+    render();
+  });
+  load();
   render();
 })();
 </script>
