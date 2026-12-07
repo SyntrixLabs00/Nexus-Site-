@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nexus Sequence Labs | Research Information and Documentation</title>
+  <title>Nexus Sequence Labs | Research Peptides & Compounds</title>
   <link rel="canonical" href="https://nexussequencelabs.com/">
-  <meta name="description" content="Research information, compound context, and batch certificates from Nexus Sequence Labs. Laboratory research use only. Not for human or veterinary use.">
+  <meta name="description" content="Explore the laboratory research peptides and compounds currently available from Nexus Sequence Labs. Review compound details, pricing, and available batch documentation. Research use only.">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
     .nsl-land-bleed { background: #050505; }
@@ -42,10 +42,18 @@
     .nsl-land-brand {
       color: #d4af37;
       font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      margin: 0 0 0.85rem;
+    }
+    .nsl-land-motto {
+      color: #f5d76e;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      font-size: 0.82rem;
-      margin: 0 0 0.7rem;
+      font-size: 0.92rem;
+      margin: 0 0 0.75rem;
     }
     .nsl-land-slogan {
       color: #f5d76e;
@@ -74,9 +82,11 @@
       line-height: 1.2;
     }
     .nsl-land h1 {
-      font-size: clamp(2rem, 4.4vw, 3.15rem);
-      margin: 0 0 1rem;
-      max-width: 16ch;
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      margin: 0 0 0.75rem;
+      max-width: 14em;
+      font-weight: 600;
+      line-height: 1.15;
     }
     .nsl-land h2 {
       font-size: clamp(1.55rem, 3vw, 2.15rem);
@@ -110,9 +120,10 @@
       background: #d4af37;
       color: #16140c;
       font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
-      padding: 0.75rem 1.15rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.15rem;
       border: 1px solid #d4af37;
       text-decoration: none;
     }
@@ -214,6 +225,100 @@
       color: #d7d7d7;
     }
     .nsl-land-close { text-align: left; max-width: 720px; }
+    .nsl-land-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.55rem;
+      align-items: center;
+      margin-top: 1.4rem;
+    }
+    .nsl-land-catalog {
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 0.15rem 0.1rem 0.7rem;
+      scrollbar-color: #d4af37 #111;
+    }
+    .nsl-land-arrow {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      border: 1px solid #d4af37;
+      background: #0c0c0c;
+      color: #f5d76e;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+    .nsl-land-arrow svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .nsl-land-arrow:hover { background: #16140c; }
+    .nsl-land-arrow:disabled { opacity: 0.35; cursor: default; }
+    a.nsl-land-card {
+      flex: 0 0 250px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #0a0a0a;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    a.nsl-land-card:hover {
+      border-color: #e3c25a;
+      transform: translateY(-2px);
+    }
+    a.nsl-land-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      background:
+        radial-gradient(ellipse at 50% 42%, #fff, #f4f0e6 72%);
+      padding: 0.85rem 0.6rem 0.4rem;
+      margin: 0;
+    }
+    .nsl-land-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 0.95rem 1rem 1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    a.nsl-land-card h3 {
+      color: #f5d76e;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.35rem;
+    }
+    .nsl-land-card-amt {
+      color: #bdbdbd;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.45rem;
+    }
+    .nsl-land-card-price {
+      color: #f4f4f4;
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin: 0 0 0.9rem;
+    }
+    .nsl-land-card-go {
+      margin-top: auto;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      color: #f5d76e;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .nsl-land-card-go::after { content: "  \2192"; }
     a:focus-visible,
     button:focus-visible {
       outline: 2px solid #f5d76e;
@@ -230,9 +335,15 @@
       .nsl-land-block,
       .nsl-land-split { padding: 2.6rem 1.15rem; }
     }
+    @media (max-width: 560px) {
+      a.nsl-land-card { flex-basis: min(78vw, 250px); }
+      a.nsl-land-card:hover { transform: none; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .nsl-land-pillar,
       a.nsl-land-btn { transition: none; }
+      .nsl-land-catalog { scroll-behavior: auto; }
+      a.nsl-land-card { transition: none; }
     }
   </style>
 </head>
@@ -267,94 +378,141 @@
     <div class="nsl-land-bleed nsl-land-bleed-hero">
       <section class="nsl-land-hero" aria-labelledby="home-title">
         <div class="nsl-land-copy">
-          <p class="nsl-land-brand">Nexus Sequence Labs</p>
-          <p class="nsl-land-slogan">Research Without the Noise.</p>
+          <h1 id="home-title">Research Peptides.</h1>
+          <p class="nsl-land-motto">Research without the noise.</p>
           <p class="nsl-land-eyebrow">Scientific information. Documentation. Transparency.</p>
-          <h1 id="home-title">Clarity matters in scientific research.</h1>
-          <p class="nsl-land-lead">Explore an organized research information library, compound-specific scientific context, and available batch documentation—with a focus on accuracy, transparency, and responsible communication.</p>
-          <p class="nsl-land-note">For laboratory research use only. Not for human or veterinary use.</p>
-         <div class="nsl-land-actions">
-  <a class="nsl-land-btn" href="/shop/">Shop</a>
-  <a class="nsl-land-btn nsl-land-btn-ghost" href="/research/">Explore Research Library</a>
-</div>
+          <p class="nsl-land-lead">Explore our selection of laboratory research peptides and compounds. Find currently available products, review compound-specific research information, and access published batch documentation where available.</p>
+          <p class="nsl-land-note">For laboratory research use only. Not for human or veterinary <span style="white-space:nowrap">use. 21+.</span></p>
+          <div class="nsl-land-actions">
+            <a class="nsl-land-btn" href="/shop/">Explore available compounds</a>
+            <a class="nsl-land-btn nsl-land-btn-ghost" href="/research/">Browse the research library</a>
+          </div>
         </div>
         <img class="nsl-land-badge" src="/badge.png" alt="Nexus Sequence Labs emblem">
       </section>
     </div>
 
-    <section class="nsl-land-block" aria-labelledby="pillars-title">
-      <h2 id="pillars-title">Scientific Information. Documentation. Transparency.</h2>
-      <div class="nsl-land-grid">
-        <article class="nsl-land-pillar">
-          <svg class="nsl-land-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <rect x="7" y="4" width="18" height="24"></rect>
-            <path d="M11 11h10M11 16h10M11 21h6"></path>
-          </svg>
-          <h3>Documentation</h3>
-          <p>Access available batch-specific documentation and Certificates of Analysis. Supporting records are organized to provide greater visibility into the materials represented in our research inventory.</p>
-          <a href="/certificates/">Certificates</a>
-        </article>
-        <article class="nsl-land-pillar">
-          <svg class="nsl-land-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="8" cy="16" r="2.2"></circle>
-            <circle cx="16" cy="8" r="2.2"></circle>
-            <circle cx="24" cy="16" r="2.2"></circle>
-            <circle cx="16" cy="24" r="2.2"></circle>
-            <path d="M10 15.2 14.2 9.6M18 9.2 22.2 14.4M22.2 17.6 18 22.8M14 23.2 10 17.6"></path>
-          </svg>
-          <h3>Scientific Context</h3>
-          <p>Explore compound-specific information, published research, and relevant scientific literature. Research findings deserve context, careful interpretation, and clear distinctions between evidence levels.</p>
-          <a href="/compounds/">Compounds</a>
-          <a href="/research/">Research Library</a>
-        </article>
-        <article class="nsl-land-pillar">
-          <svg class="nsl-land-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M6 16h20"></path>
-            <path d="M16 6v20"></path>
-            <circle cx="16" cy="16" r="6.5"></circle>
-          </svg>
-          <h3>Transparency</h3>
-          <p>Clear communication matters. We aim to distinguish documented information from interpretation, identify limitations, and avoid presenting preliminary findings as established conclusions.</p>
-          <a href="/compliance/">Compliance</a>
-        </article>
+    <section class="nsl-land-block" aria-labelledby="available-title">
+      <h2 id="available-title">Available compounds</h2>
+      <div class="nsl-land-row">
+        <button class="nsl-land-arrow" type="button" data-dir="-1" aria-label="Previous compounds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+        </button>
+        <div class="nsl-land-catalog" id="available-row">
+        <a class="nsl-land-card" href="/compounds/bpc-157/">
+          <img src="/assets/BPC-157%2010MG.png" alt="BPC-157, 10 mg">
+          <div class="nsl-land-card-body">
+            <h3>BPC-157</h3>
+            <p class="nsl-land-card-amt">10 mg</p>
+            <p class="nsl-land-card-price">$49</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/ghk-cu/">
+          <img src="/assets/GHK-Cu%20100MG.png" alt="GHK-Cu, 100 mg">
+          <div class="nsl-land-card-body">
+            <h3>GHK-Cu</h3>
+            <p class="nsl-land-card-amt">100 mg</p>
+            <p class="nsl-land-card-price">$69</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/klow/">
+          <img src="/assets/KLOW%2080MG.png" alt="KLOW, 80 mg">
+          <div class="nsl-land-card-body">
+            <h3>KLOW</h3>
+            <p class="nsl-land-card-amt">80 mg</p>
+            <p class="nsl-land-card-price">$89</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/mots-c/">
+          <img src="/assets/MOTS-C%2040MG.png" alt="MOTS-c, 40 mg">
+          <div class="nsl-land-card-body">
+            <h3>MOTS-c</h3>
+            <p class="nsl-land-card-amt">40 mg</p>
+            <p class="nsl-land-card-price">$59</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/retatrutide/">
+          <img src="/assets/Retatrutide%2010.png" alt="Retatrutide, 10 mg">
+          <div class="nsl-land-card-body">
+            <h3>Retatrutide</h3>
+            <p class="nsl-land-card-amt">10 mg</p>
+            <p class="nsl-land-card-price">$79</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/semaglutide/">
+          <img src="/assets/Semaglutide%205MG.png" alt="Semaglutide, 5 mg">
+          <div class="nsl-land-card-body">
+            <h3>Semaglutide</h3>
+            <p class="nsl-land-card-amt">5 mg</p>
+            <p class="nsl-land-card-price">$55</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/tb-500/">
+          <img src="/assets/TB-500%2010MG.png" alt="TB-500, 10 mg">
+          <div class="nsl-land-card-body">
+            <h3>TB-500</h3>
+            <p class="nsl-land-card-amt">10 mg</p>
+            <p class="nsl-land-card-price">$45</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        <a class="nsl-land-card" href="/compounds/tesamorelin/">
+          <img src="/assets/Tesamorelin%2010MG.png" alt="Tesamorelin, 10 mg">
+          <div class="nsl-land-card-body">
+            <h3>Tesamorelin</h3>
+            <p class="nsl-land-card-amt">10 mg</p>
+            <p class="nsl-land-card-price">$65</p>
+            <span class="nsl-land-card-go">View compound</span>
+          </div>
+        </a>
+        </div>
+        <button class="nsl-land-arrow" type="button" data-dir="1" aria-label="Next compounds">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+        </button>
       </div>
     </section>
 
     <div class="nsl-land-bleed nsl-land-bleed-alt">
-      <section class="nsl-land-split" aria-labelledby="library-title">
-        <div class="nsl-land-prose">
-          <h2 id="library-title">Explore the Research Library</h2>
-          <p>Scientific research spans a wide range of compounds, biological pathways, and investigative models. Our research library provides an organized starting point for exploring compound-specific background information and the available scientific literature.</p>
+      <section class="nsl-land-block" aria-labelledby="doc-title">
+        <div class="nsl-land-doc">
+          <p class="nsl-land-kicker">Batch records</p>
+          <h2 id="doc-title">Documentation You Can Review.</h2>
+          <p>Each listed compound has a batch record you can open and read. The certificate shows the analytical information reported for that batch.</p>
+          <p class="nsl-land-aside">Testing information is presented according to the documentation available for each batch. Published certificates identify in-house testing; they should not be represented as independent third-party verification.</p>
           <div class="nsl-land-actions">
-            <a class="nsl-land-btn" href="/research/">Open the Research Library</a>
+            <a class="nsl-land-btn" href="/certificates/">View Certificates</a>
           </div>
         </div>
-        <figure class="nsl-land-figure">
-          <svg viewBox="0 0 220 220" aria-hidden="true">
-            <g fill="none" stroke="#d4af37" stroke-width="1.2">
-              <circle cx="110" cy="40" r="8"></circle>
-              <circle cx="48" cy="92" r="8"></circle>
-              <circle cx="172" cy="92" r="8"></circle>
-              <circle cx="78" cy="168" r="8"></circle>
-              <circle cx="148" cy="160" r="8"></circle>
-              <path d="M110 48 54 86M110 48 166 86M54 100 74 160M166 100 152 152M86 168 140 162"></path>
-              <circle cx="110" cy="110" r="46" stroke-opacity="0.35"></circle>
-            </g>
-          </svg>
-        </figure>
       </section>
     </div>
 
-    <section class="nsl-land-block" aria-labelledby="doc-title">
-      <div class="nsl-land-doc">
-        <p class="nsl-land-kicker">Batch records</p>
-        <h2 id="doc-title">Documentation You Can Review.</h2>
-        <p>Batch-specific Certificates of Analysis are made available where documentation exists. These records provide analytical information associated with identified inventory batches and support a more transparent documentation process.</p>
-        <p class="nsl-land-aside">Testing information is presented according to the documentation available for each batch. Published certificates identify in-house testing; they should not be represented as independent third-party verification.</p>
+    <section class="nsl-land-split" aria-labelledby="library-title">
+      <div class="nsl-land-prose">
+        <h2 id="library-title">Explore the Research Library</h2>
+        <p>Scientific research spans a wide range of compounds, biological pathways, and investigative models. Our research library provides an organized starting point for exploring compound-specific background information and the available scientific literature.</p>
         <div class="nsl-land-actions">
-          <a class="nsl-land-btn" href="/certificates/">View Certificates</a>
+          <a class="nsl-land-btn" href="/research/">Open the Research Library</a>
         </div>
       </div>
+      <figure class="nsl-land-figure">
+        <svg viewBox="0 0 220 220" aria-hidden="true">
+          <g fill="none" stroke="#d4af37" stroke-width="1.2">
+            <circle cx="110" cy="40" r="8"></circle>
+            <circle cx="48" cy="92" r="8"></circle>
+            <circle cx="172" cy="92" r="8"></circle>
+            <circle cx="78" cy="168" r="8"></circle>
+            <circle cx="148" cy="160" r="8"></circle>
+            <path d="M110 48 54 86M110 48 166 86M54 100 74 160M166 100 152 152M86 168 140 162"></path>
+            <circle cx="110" cy="110" r="46" stroke-opacity="0.35"></circle>
+          </g>
+        </svg>
+      </figure>
     </section>
 
     <div class="nsl-land-bleed nsl-land-bleed-alt">
@@ -393,10 +551,11 @@
 
     <div class="nsl-land-bleed nsl-land-bleed-alt">
       <section class="nsl-land-block nsl-land-close" aria-labelledby="contact-title">
-        <h2 id="contact-title">Questions About Our Documentation or Research Library?</h2>
-        <p>For general inquiries regarding available documentation, website information, or Nexus Sequence Labs, please contact our team.</p>
+        <h2 id="contact-title">Questions About a Listed Compound or the Research Library?</h2>
+        <p>For questions about a listed compound, a published certificate, or the Research Library, contact Nexus Sequence Labs.</p>
         <div class="nsl-land-actions">
           <a class="nsl-land-btn" href="/contact/">Contact Nexus Sequence Labs</a>
+          <a class="nsl-land-btn nsl-land-btn-ghost" href="/shop/">Shop</a>
         </div>
       </section>
     </div>
@@ -430,6 +589,38 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var row = document.getElementById("available-row");
+      if (!row) return;
+      var buttons = document.querySelectorAll(".nsl-land-arrow");
+      function distance() {
+        var card = row.querySelector(".nsl-land-card");
+        if (!card) return 240;
+        var gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 14;
+        return card.getBoundingClientRect().width + gap;
+      }
+      function update() {
+        var max = row.scrollWidth - row.clientWidth - 2;
+        buttons.forEach(function (btn) {
+          var dir = Number(btn.getAttribute("data-dir"));
+          btn.disabled = dir < 0 ? row.scrollLeft <= 2 : row.scrollLeft >= max;
+        });
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          row.scrollBy({
+            left: Number(btn.getAttribute("data-dir")) * distance(),
+            behavior: reduce ? "auto" : "smooth"
+          });
+        });
+      });
+      row.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+  </script>
   <script src="/js/nav.js"></script>
 </body>
 </html>
