@@ -132,9 +132,9 @@ header {
 
 header nav {
   display: flex;
-  flex: 1 1 280px;
+  flex: 1 1 auto;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
   position: static;
@@ -210,9 +210,14 @@ header nav a[aria-current] {
   cursor: pointer;
 }
 
+.nsl-iconbtn.nsl-burger { display: none; }
+
 .nsl-iconbtn svg {
   width: 22px;
   height: 22px;
+  max-width: 22px;
+  max-height: 22px;
+  flex: 0 0 22px;
   fill: none;
   stroke: #d4af37;
   stroke-width: 1.8;
@@ -238,8 +243,8 @@ header nav a[aria-current] {
 
 .nsl-badge[hidden] { display: none; }
 
-@media (max-width: 1040px) and (min-width: 761px) {
-  header nav a { margin-left: 0.65rem; font-size: 0.72rem; }
+@media (max-width: 1180px) and (min-width: 761px) {
+  header nav a { margin-left: 0.55rem; font-size: 0.68rem; letter-spacing: 0.02em; }
 }
 
 section {
@@ -372,7 +377,7 @@ footer a:hover { color: var(--gold); }
     padding: 0 10px 8px;
   }
 
-  .nsl-burger { display: inline-flex; }
+  .nsl-iconbtn.nsl-burger { display: inline-flex; }
 
   header nav {
     display: none;
@@ -404,6 +409,8 @@ footer a:hover { color: var(--gold); }
     text-align: left;
     border-top: 1px solid rgba(212, 175, 55, 0.15);
   }
+}
 
+@media (max-width: 760px) {
   section { padding: 2.4rem 1.15rem; }
 }
