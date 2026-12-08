@@ -118,7 +118,8 @@ export async function onRequestPost(context) {
     },
     checkout: {
       redirectURL: "https://nexussequencelabs.com/shop/received/",
-      expirationMinutes: 60
+      expirationMinutes: 60,
+      paymentMethods: ["BTC-CHAIN"]
     }
   };
 
