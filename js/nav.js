@@ -25,6 +25,21 @@
     header.insertBefore(note, header.firstChild);
   }
 
+
+  var tools = header.querySelector(".nsl-tools");
+  if (tools && !tools.querySelector(".nsl-socials")) {
+    var socials = document.createElement("div");
+    socials.className = "nsl-socials";
+    socials.innerHTML = ''
+      + '<a class="nsl-iconbtn nsl-social" href="https://x.com/NexusSeqLabs" target="_blank" rel="noopener noreferrer" aria-label="Nexus Sequence Labs on X">'
+      + '<svg class="nsl-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 10.4 21.9 2h-2.1l-6.2 7.2L8.3 2H2.2l7.6 11L2.2 22h2.1l6.7-7.7L15.6 22h6.1l-7-11.6Zm-2.4 2.7-.8-1.1L5 3.6h2.6l5 7.2.8 1.1 6.5 9.4h-2.6l-5-7.2Z"/></svg></a>'
+      + '<a class="nsl-iconbtn nsl-social" href="https://www.instagram.com/NexusSequenceLabs/" target="_blank" rel="noopener noreferrer" aria-label="Nexus Sequence Labs on Instagram">'
+      + '<svg class="nsl-ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle class="nsl-ig-dot" cx="17.2" cy="6.8" r="0.9"/></svg></a>';
+    var cartLink = tools.querySelector(".nsl-cartlink");
+    if (cartLink) tools.insertBefore(socials, cartLink);
+    else tools.appendChild(socials);
+  }
+
   var nav = header.querySelector("nav");
   if (!nav) return;
 
@@ -76,3 +91,4 @@
   document.addEventListener("click", function () { setTimeout(paint, 0); });
   window.addEventListener("storage", paint);
 })();
+
