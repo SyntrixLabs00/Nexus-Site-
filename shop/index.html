@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Shop — Nexus Sequence Labs</title>
   <link rel="canonical" href="https://nexussequencelabs.com/shop/">
-  <meta name="description" content="Research compounds currently in stock at Nexus Sequence Labs. A request opens an email. United States shipping only.">
+  <meta name="description" content="Research compounds currently in stock at Nexus Sequence Labs. Pay the cart total with Bitcoin. United States shipping only.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
@@ -87,10 +87,11 @@
 <main>
   <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem 1rem;">
     <h1 class="page-title">Shop</h1>
-    <p class="nsl-note">Research use only. United States shipping only. Free shipping on orders over $250. .</p>
+    <p class="nsl-note">Research use only. United States shipping only. Free shipping on orders over $250.</p>
+    <p class="nsl-note">Add the vials here, then hit Pay with Bitcoin. The payment screen uses this cart total. You do not pick the items again.</p>
 <p class="nsl-note">Packaging colors and labels may vary from the images shown. Refer to the applicable product identification and batch-specific Certificate of Analysis for the analytical information reported for that lot.</p>
     <div class="nsl-cart" id="cart-box">
-      <h3>Request</h3>
+      <h3>Cart</h3>
       <p id="cart-status" class="nsl-status" aria-live="polite"></p>
       <div id="cart-lines"></div>
       <div id="mail-result"></div>
@@ -215,7 +216,7 @@
 
   <div class="nsl-bar" id="cart-bar">
     <span id="bar-text">Cart empty</span>
-    <button type="button" class="nsl-go" id="bar-jump">View request</button>
+    <button type="button" class="nsl-go" id="bar-jump">View cart</button>
   </div>
 
   
@@ -255,6 +256,7 @@
   var HANDLING = 5;
   var FREE_OVER = 250;
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
+  var PAY_URL = "https://btcpay.nexussequencelabs.com/apps/2zT5ZMVfoQ49bm1H9uke3yLTD8ho/pos/Light";
   var KEY = "nsl-cart";
   var cart = {};
   var savedOk = true;
@@ -374,13 +376,13 @@
     var city = f.city.value.trim();
     var state = f.state.value.trim();
     var zip = f.zip.value.trim();
-    if (name.length < 2 || name.length > 80 || /[<>]/.test(name)) out.push(["name", "Enter the name to put on the inquiry."]);
+    if (name.length < 2 || name.length > 80 || /[<>]/.test(name)) out.push(["name", "Enter the name for the shipment."]);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 80) out.push(["email", "Enter a real email address so we can reply."]);
     if (addr.length < 5 || addr.length > 120 || !/\d/.test(addr) || /[<>]/.test(addr)) out.push(["addr", "Enter a street address or PO Box."]);
     if (city.length < 2 || city.length > 60 || /[<>]/.test(city)) out.push(["city", "Enter a city."]);
     if (!validState(state)) out.push(["state", "Enter a U.S. state. This request ships inside the United States only."]);
     if (!/^\d{5}(-\d{4})?$/.test(zip)) out.push(["zip", "Enter a 5-digit ZIP code."]);
-    if (!f.ruo.checked) out.push(["ruo", "Check the research-use statement before emailing the inquiry."]);
+    if (!f.ruo.checked) out.push(["ruo", "Check the research-use statement before paying."]);
     return out;
   }
   function inquiryText(t, f) {
@@ -399,7 +401,7 @@
     lines.push("Products (" + t.vials + " vials): " + money(t.sub));
     lines.push("Shipping: " + money(t.ship) + (t.free ? " (product total is over $250)" : " (flat $12.00, United States)"));
     lines.push("Handling: " + money(t.hand) + (t.free ? " (product total is over $250)" : " (flat $5.00)"));
-    lines.push("Inquiry total: " + money(t.total));
+    lines.push("Total: " + money(t.total));
     lines.push("Tax is not included.");
     lines.push("");
     lines.push("Name: " + f.name.value.trim());
@@ -479,8 +481,8 @@
     var status = document.getElementById("cart-status");
     document.getElementById("mail-result").innerHTML = "";
     if (!t.ids.length) {
-      box.innerHTML = "<p class=\"nsl-note\" style=\"margin:0;\">Nothing added yet. Set a quantity on a compound and hit Add. You can add several compounds on the same request.</p>";
-      bar.textContent = "Request empty";
+      box.innerHTML = "<p class=\"nsl-note\" style=\"margin:0;\">Nothing added yet. Set a quantity on a compound and hit Add. You can add several compounds, then pay once.</p>";
+      bar.textContent = "Cart empty";
       status.textContent = statusText || "";
       statusText = "";
       paintBadge();
@@ -499,14 +501,14 @@
     html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
     html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship) + "</span></div>";
     html += "<div class=\"nsl-money\"><span>Handling</span><span>" + money(t.hand) + "</span></div>";
-    html += "<div class=\"nsl-money total\"><span>Inquiry total</span><span>" + money(t.total) + "</span></div>";
+    html += "<div class=\"nsl-money total\"><span>Total</span><span>" + money(t.total) + "</span></div>";
     html += "<p class=\"nsl-why\">Shipping is a flat $12.00 and handling is a flat $5.00 when the product total is $250.00 or less. Both are $0.00 when the product total is over $250.00. That cutoff uses the product total only. Tax is not calculated here. <a href=\"/shipping/\">Shipping policy</a></p>";
     if (t.free) {
-      html += "<p class=\"nsl-push\">Shipping and handling are $0.00 on this request because the product total is over $250.00.</p>";
+      html += "<p class=\"nsl-push\">Shipping and handling are $0.00 on this order because the product total is over $250.00.</p>";
     } else {
       html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more in product to make shipping and handling $0.00.</p>";
     }
-    if (!savedOk) html += "<p class=\"nsl-error\">This browser could not save the request. It will be lost if you leave this page.</p>";
+    if (!savedOk) html += "<p class=\"nsl-error\">This browser could not save the cart. It will be lost if you leave this page.</p>";
     var form = kept || {};
     html += "<form class=\"nsl-form\" id=\"order-form\" novalidate>";
     html += "<p class=\"nsl-fine\" style=\"margin:0;\">Contact and shipping. United States only.</p>";
@@ -517,22 +519,22 @@
     html += field("ZIP code", "zip", "text", form.zip, "autocomplete=\"postal-code\" inputmode=\"numeric\" maxlength=\"10\" required");
     html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
     html += "<div id=\"form-error\" role=\"alert\"></div>";
-    html += "<div class=\"nsl-actions\"><button class=\"nsl-go\" type=\"submit\">Email this inquiry</button><button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear request</button></div>";
-    html += "<p class=\"nsl-fine\">Emailing this inquiry does not take payment and does not mean the order is accepted. Nexus Sequence Labs accepts an order only in a separate written reply. <a href=\"/payment/\">Payment policy</a></p>";
-    html += "<p class=\"nsl-fine\">Your name, email, and address are not saved on this website. They are placed only in the email you choose to send. The item list stays in this browser until you clear it. <a href=\"/privacy/\">Privacy policy</a></p>";
+    html += "<div class=\"nsl-actions\"><button class=\"nsl-go\" type=\"submit\">Pay with Bitcoin</button><button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
+    html += "<p class=\"nsl-fine\">This opens one Bitcoin payment for this exact total. You do not pick the items again. Research use only. <a href=\"/payment/\">Payment policy</a></p>";
+    html += "<p class=\"nsl-fine\">Your name, email, and address are sent with that payment so the shipment can be matched. They are not stored on this website. <a href=\"/privacy/\">Privacy policy</a></p>";
     html += "</form>";
     box.innerHTML = html;
-    bar.textContent = t.vials + (t.vials === 1 ? " vial · " : " vials · ") + money(t.total) + " inquiry total";
+    bar.textContent = t.vials + (t.vials === 1 ? " vial · " : " vials · ") + money(t.total) + " total";
     var live = statusText;
-    if (!savedOk) live = (live ? live + " " : "") + "This browser could not save the request.";
+    if (!savedOk) live = (live ? live + " " : "") + "This browser could not save the cart.";
     status.textContent = live;
     statusText = "";
     paintBadge();
     document.getElementById("clear-cart").onclick = function () {
-      if (!window.confirm("Clear every item in this request?")) return;
+      if (!window.confirm("Clear every item in this cart?")) return;
       cart = {};
       save();
-      statusText = "Request cleared.";
+      statusText = "Cart cleared.";
       render();
     };
     document.getElementById("order-form").onsubmit = function (ev) {
@@ -545,7 +547,7 @@
         f[name].removeAttribute("aria-invalid");
       });
       if (!now.ids.length) {
-        error.innerHTML = "<p class=\"nsl-error\">Add at least one compound before sending an inquiry.</p>";
+        error.innerHTML = "<p class=\"nsl-error\">Add at least one compound before paying.</p>";
         return;
       }
       if (found.length) {
@@ -558,18 +560,28 @@
         return;
       }
       error.innerHTML = "";
-      var body = inquiryText(now, f);
-      var href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research inquiry") + "&body=" + encodeURIComponent(body);
-      var tooLong = href.length > 1800;
-      if (!tooLong) {
-        var link = document.createElement("a");
-        link.href = href;
-        link.style.display = "none";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+      var items = now.ids.map(function (id) {
+        var item = cart[id];
+        return item.qty + "x " + item.name + " " + item.size;
+      }).join(", ");
+      var note = items + " | " + f.name.value.trim() + " | " + f.addr.value.trim() + ", " + f.city.value.trim() + " " + f.state.value.trim() + " " + f.zip.value.trim() + " | " + money(now.total);
+      if (note.length > 480) note = note.slice(0, 477) + "...";
+      var pay = document.createElement("form");
+      pay.method = "POST";
+      pay.action = PAY_URL;
+      function hidden(name, value) {
+        var input = document.createElement("input");
+        input.type = "hidden";
+        input.name = name;
+        input.value = value;
+        pay.appendChild(input);
       }
-      showDraft(body, href, tooLong);
+      hidden("amount", now.total.toFixed(2));
+      hidden("email", f.email.value.trim());
+      hidden("orderId", note);
+      hidden("redirectUrl", "https://nexussequencelabs.com/shop/?paid=1");
+      document.body.appendChild(pay);
+      pay.submit();
     };
   }
   function setQty(id, qty) {
@@ -599,7 +611,7 @@
     cart[id].qty = Math.min(99, (cart[id].qty || 0) + qty);
     input.value = 1;
     save();
-    statusText = "Added " + qty + " " + cart[id].name + ". Inquiry total " + money(totals().total) + ".";
+    statusText = "Added " + qty + " " + cart[id].name + ". Total " + money(totals().total) + ".";
     render();
   });
   document.getElementById("catalog").addEventListener("change", function (ev) {
@@ -647,10 +659,15 @@
   window.addEventListener("storage", function (e) {
     if (e.key !== KEY) return;
     load();
-    statusText = "Request updated from another tab.";
+    statusText = "Cart updated from another tab.";
     render();
   });
   load();
+  if (location.search.indexOf("paid=1") !== -1) {
+    cart = {};
+    save();
+    statusText = "If the Bitcoin payment went through, the order is in. You do not need to pick the items again.";
+  }
   render();
 })();
 </script>
