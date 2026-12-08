@@ -101,11 +101,11 @@
   </p>
 
   <p class="nsl-note">
-    Select the compounds and quantities. Pay with Bitcoin on the next page when that button is shown. The amount you pay is the amount on that Bitcoin invoice. If the button is not there yet, email the request. An email is not a payment.
+    Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href="mailto:admin@nexussequencelabs.com">Email</a> for more information or order help.
   </p>
 
   <p class="nsl-note" style="font-size:.9rem;">
-    <strong style="color:#d4af37;">Shipping:</strong> United States only. Flat $12 shipping and $5 handling. Both are waived when the product total exceeds $250. See our <a href="/shipping/">Shipping & Handling policy</a> for details.
+    <strong style="color:#d4af37;">Shipping:</strong> Free shipping on orders over $250.
   </p>
 
   <p class="nsl-note" style="font-size:.9rem; margin-bottom:1.5rem;">
@@ -542,11 +542,11 @@
     if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
     var due = t.total - off;
     html += "<div class=\"nsl-money total\"><span>" + (bitcoinOn ? "Pay this" : "Total") + "</span><span>" + money(due) + "</span></div>";
-    html += "<p class=\"nsl-why\">Shipping is a flat $12.00 and handling is a flat $5.00 when the product total is $250.00 or less. Both are $0.00 when the product total is over $250.00. That cutoff uses the product total only. Tax is not calculated here. <a href=\"/shipping/\">Shipping policy</a></p>";
+    html += "<p class=\"nsl-why\">Free shipping on orders over $250.</p>";
     if (t.free) {
-      html += "<p class=\"nsl-push\">Shipping and handling are $0.00 on this request because the product total is over $250.00.</p>";
+      html += "<p class=\"nsl-push\">Free shipping on this order.</p>";
     } else {
-      html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more in product to make shipping and handling $0.00.</p>";
+      html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more for free shipping.</p>";
     }
     if (!savedOk) html += "<p class=\"nsl-error\">This browser could not save the request. It will be lost if you leave this page.</p>";
     var form = kept || {};
@@ -561,14 +561,10 @@
     html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
     html += "<div id=\"form-error\" role=\"alert\"></div>";
     html += "<div class=\"nsl-actions\">";
-    if (bitcoinOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-bitcoin\">Pay with Bitcoin</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Email instead</button>";
-    else html += "<button class=\"nsl-go\" type=\"submit\">Email this inquiry</button>";
+    if (bitcoinOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-bitcoin\">Pay with Bitcoin</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Email for help</button>";
+    else html += "<button class=\"nsl-go\" type=\"submit\">Email for help</button>";
     html += "<button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
-    if (bitcoinOn) {
-      html += "<p class=\"nsl-fine\">Pay with Bitcoin opens the only payment page. Check the amount there before you send it. Paying that invoice is the order. <a href=\"/payment/\">Payment policy</a></p>";
-    } else {
-      html += "<p class=\"nsl-fine\">Bitcoin checkout is not turned on yet. Emailing this inquiry does not take payment. <a href=\"/payment/\">Payment policy</a></p>";
-    }
+    html += "<p class=\"nsl-fine\">Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href=\"mailto:admin@nexussequencelabs.com\">Email</a> for more information or order help.</p>";
     html += "<p class=\"nsl-fine\">The item list stays in this browser until you clear it. Your name and address are sent only when you pay or email. <a href=\"/privacy/\">Privacy policy</a></p>";
     html += "</form>";
     box.innerHTML = html;
