@@ -11,12 +11,12 @@
     function line(hidden) {
       var p = document.createElement("p");
       if (hidden) p.setAttribute("aria-hidden", "true");
-      p.appendChild(document.createTextNode("Payments via the shop for Bitcoin and Monero are currently experiencing connectivity issues. Please "));
+      p.appendChild(document.createTextNode("Bitcoin checkout is open. Pay the cart total on "));
       var link = document.createElement("a");
-      link.href = "mailto:admin@nexussequencelabs.com";
-      link.textContent = "email for your order";
+      link.href = "/shop/";
+      link.textContent = "the shop";
       p.appendChild(link);
-      p.appendChild(document.createTextNode("."));
+      p.appendChild(document.createTextNode(". Monero is not available yet."));
       return p;
     }
     track.appendChild(line(false));
