@@ -11,12 +11,17 @@
     function line(hidden) {
       var p = document.createElement("p");
       if (hidden) p.setAttribute("aria-hidden", "true");
-      p.appendChild(document.createTextNode("Bitcoin checkout is open. Pay the cart total on "));
-      var link = document.createElement("a");
-      link.href = "/shop/";
-      link.textContent = "the shop";
-      p.appendChild(link);
-      p.appendChild(document.createTextNode(". Monero is not available yet."));
+      p.appendChild(document.createTextNode("Monero is currently experiencing issues as of December 8, 2026. Bitcoin is available on "));
+      var shop = document.createElement("a");
+      shop.href = "/shop/";
+      shop.textContent = "the shop";
+      p.appendChild(shop);
+      p.appendChild(document.createTextNode(", or please "));
+      var msg = document.createElement("a");
+      msg.href = "/contact/";
+      msg.textContent = "message us";
+      p.appendChild(msg);
+      p.appendChild(document.createTextNode(" for Monero orders."));
       return p;
     }
     track.appendChild(line(false));
