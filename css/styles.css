@@ -414,3 +414,44 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 760px) {
   section { padding: 2.4rem 1.15rem; }
 }
+
+.nsl-socials {
+  display: flex;
+  align-items: center;
+}
+
+.nsl-iconbtn.nsl-social {
+  width: 38px;
+  height: 38px;
+}
+
+.nsl-iconbtn.nsl-social svg.nsl-x {
+  width: 16px;
+  height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex-basis: 16px;
+  fill: #d4af37;
+  stroke: none;
+}
+
+.nsl-iconbtn.nsl-social svg.nsl-ig {
+  width: 18px;
+  height: 18px;
+  max-width: 18px;
+  max-height: 18px;
+  flex-basis: 18px;
+}
+
+.nsl-iconbtn.nsl-social svg.nsl-ig .nsl-ig-dot {
+  fill: #d4af37;
+  stroke: none;
+}
+
+.nsl-iconbtn.nsl-social:hover svg.nsl-x { fill: #f5d76e; }
+.nsl-iconbtn.nsl-social:hover svg.nsl-ig { stroke: #f5d76e; }
+.nsl-iconbtn.nsl-social:hover svg.nsl-ig .nsl-ig-dot { fill: #f5d76e; }
+
+@media (max-width: 760px) {
+  .nsl-iconbtn.nsl-social { width: 34px; height: 34px; }
+}
