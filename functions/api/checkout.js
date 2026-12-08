@@ -135,10 +135,17 @@ export async function onRequestPost(context) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(12000)
     });
-    if (!response.ok) return json({ error: "checkout_failed" }, 502);
+    if (!response.ok) {
+      let reason = "";
+      try {
+        const err = await response.json();
+        reason = String((err && (err.message || err.code)) || "").slice(0, 160);
+      } catch (e) {}
+      return json({ error: "checkout_failed", upstream: response.status, reason: reason }, 502);
+    }
     result = await response.json();
   } catch (e) {
-    return json({ error: "checkout_failed" }, 502);
+    return json({ error: "checkout_failed", reason: String(e && e.name || "fetch") }, 502);
   }
 
   const link = checkoutLink(result && result.checkoutLink);
