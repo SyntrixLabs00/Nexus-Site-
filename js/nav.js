@@ -8,19 +8,37 @@
     note.className = "nsl-paynote";
     var track = document.createElement("div");
     track.className = "nsl-paynote-track";
-    function line(hidden) {
+    function line(hidden, mode) {
       var p = document.createElement("p");
       if (hidden) p.setAttribute("aria-hidden", "true");
-      p.appendChild(document.createTextNode("Payment is not automatic yet. "));
-      var shop = document.createElement("a");
-      shop.href = "/shop/";
-      shop.textContent = "The shop";
-      p.appendChild(shop);
-      p.appendChild(document.createTextNode(" sends an email request. Do not send Bitcoin or Monero until we reply."));
+      if (mode === "bitcoin") {
+        p.appendChild(document.createTextNode("Pay with Bitcoin on "));
+        var shop = document.createElement("a");
+        shop.href = "/shop/";
+        shop.textContent = "the shop";
+        p.appendChild(shop);
+        p.appendChild(document.createTextNode(". Pay only the invoice that page opens. Monero is not automatic."));
+      } else {
+        p.appendChild(document.createTextNode("Payment is not automatic yet. "));
+        var emailShop = document.createElement("a");
+        emailShop.href = "/shop/";
+        emailShop.textContent = "The shop";
+        p.appendChild(emailShop);
+        p.appendChild(document.createTextNode(" sends an email request. Do not send Bitcoin or Monero until we reply."));
+      }
       return p;
     }
-    track.appendChild(line(false));
-    track.appendChild(line(true));
+    function fill(mode) {
+      track.textContent = "";
+      track.appendChild(line(false, mode));
+      track.appendChild(line(true, mode));
+    }
+    fill("email");
+    fetch("/api/checkout", { headers: { "accept": "application/json" } }).then(function (r) {
+      return r.json();
+    }).then(function (d) {
+      if (d && d.enabled) fill("bitcoin");
+    }).catch(function () {});
     note.appendChild(track);
     header.insertBefore(note, header.firstChild);
   }
