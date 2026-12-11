@@ -18,7 +18,7 @@
       codeLink.href = "/shop/?code=FIRST10";
       codeLink.textContent = CODE;
       msg.appendChild(codeLink);
-      msg.appendChild(document.createTextNode(" takes 10% off through December 15. Research orders only."));
+      msg.appendChild(document.createTextNode(" takes 10% off through December 15."));
       bar.appendChild(msg);
       var close = document.createElement("button");
       close.type = "button";
