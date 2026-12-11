@@ -1,5 +1,50 @@
 [
   {
+    "title": "What a Certificate of Analysis Reports",
+    "summary": "A certificate of analysis is a batch record. It can support identity and a purity figure. It is not a study, and it is not a result in a living system.",
+    "href": "/research/articles/what-a-coa-reports.html"
+  },
+  {
+    "title": "The Lyophilized Solid",
+    "summary": "Most research peptides are shipped as a dry solid made by freeze-drying. The solid is a preparation. It is not, by itself, evidence of purity or of a biological effect.",
+    "href": "/research/articles/lyophilized-solid.html"
+  },
+  {
+    "title": "Name, Sequence, and Salt",
+    "summary": "A short name points at a molecule only when the sequence and the modifications are fixed. Change the ends, or change the salt, and the preparation is no longer the same fact.",
+    "href": "/research/articles/name-sequence-salt.html"
+  },
+  {
+    "title": "Three Receptors: GLP-1, GIP, and Glucagon",
+    "summary": "A large share of recent metabolic research is organized around three receptors. Naming the receptor is part of naming the molecule. A shared topic is not a shared result.",
+    "href": "/research/articles/incretin-receptors.html"
+  },
+  {
+    "title": "Two Kinds of Growth Hormone Secretagogue",
+    "summary": "Secretagogue only means “a signal that asks a gland to release something.” For growth hormone, the papers are usually about one of two receptors. The word hides that split.",
+    "href": "/research/articles/secretagogue-classes.html"
+  },
+  {
+    "title": "Why Animal Data Does Not Transfer",
+    "summary": "An animal result is real evidence about that animal model. It is not a quieter way of stating a human result. The jump is a new study, not a change of adjectives.",
+    "href": "/research/articles/animal-data.html"
+  },
+  {
+    "title": "Half-Life and Stability",
+    "summary": "Half-life sounds like a property of the molecule, the way melting point is. For a peptide in a biological system, it is a property of the measurement.",
+    "href": "/research/articles/half-life-and-stability.html"
+  },
+  {
+    "title": "Why a Blend Is Harder to Read",
+    "summary": "A blend is a mixture. Papers about the parts are papers about the parts. Attributing the mixture to one famous name is a storytelling step the experiment did not take.",
+    "href": "/research/articles/why-a-blend-is-harder.html"
+  },
+  {
+    "title": "Receptors and Pathways",
+    "summary": "What a receptor, an agonist, and a pathway mean in a paper, and why a binding result is not a result in a person.",
+    "href": "/research/articles/receptors-and-pathways.html"
+  },
+  {
     "title": "What a Peptide Is",
     "summary": "A peptide is a chain of amino acids. The word names a chemical class. It is not a result, a dose, or a claim about people.",
     "href": "/research/articles/what-a-peptide-is.html"
