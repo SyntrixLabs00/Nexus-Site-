@@ -2,6 +2,38 @@
   var header = document.querySelector("header");
   if (!header) return;
 
+  if (!document.getElementById("nsl-coupon")) {
+    var CODE = "FIRST10";
+    var ENDS = Date.parse("2026-12-16T04:59:59.000Z");
+    var hidden = false;
+    try { hidden = localStorage.getItem("nsl-coupon-hide") === CODE; } catch (e) {}
+    if (!hidden && Date.now() <= ENDS) {
+      var bar = document.createElement("div");
+      bar.id = "nsl-coupon";
+      bar.className = "nsl-coupon";
+      var msg = document.createElement("p");
+      msg.style.margin = "0";
+      msg.appendChild(document.createTextNode("Code "));
+      var codeLink = document.createElement("a");
+      codeLink.href = "/shop/?code=FIRST10";
+      codeLink.textContent = CODE;
+      msg.appendChild(codeLink);
+      msg.appendChild(document.createTextNode(" takes 10% off through December 15. Research orders only."));
+      bar.appendChild(msg);
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "nsl-coupon-x";
+      close.setAttribute("aria-label", "Dismiss offer");
+      close.textContent = "\u00d7";
+      close.addEventListener("click", function () {
+        try { localStorage.setItem("nsl-coupon-hide", CODE); } catch (e) {}
+        bar.remove();
+      });
+      bar.appendChild(close);
+      header.insertBefore(bar, header.firstChild);
+    }
+  }
+
   if (!document.getElementById("nsl-paynote")) {
     var note = document.createElement("div");
     note.id = "nsl-paynote";

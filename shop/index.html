@@ -295,6 +295,11 @@
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
   var KEY = "nsl-cart";
   var CODE_ENDS = Date.parse("2026-12-16T04:59:59.000Z");
+  var pendingCode = "";
+  try {
+    var fromUrl = new URLSearchParams(location.search).get("code") || "";
+    if (fromUrl.trim().toUpperCase() === "FIRST10" && Date.now() <= CODE_ENDS) pendingCode = "FIRST10";
+  } catch (e) {}
   var bitcoinOn = false;
   var cart = {};
   var savedOk = true;
@@ -572,7 +577,7 @@
     html += field("Street address", "addr", "text", form.addr, "autocomplete=\"street-address\" maxlength=\"120\" required");
     html += "<div class=\"nsl-two\">" + field("City", "city", "text", form.city, "autocomplete=\"address-level2\" maxlength=\"60\" required") + field("State", "state", "text", form.state, "autocomplete=\"address-level1\" maxlength=\"30\" required") + "</div>";
     html += field("ZIP code", "zip", "text", form.zip, "autocomplete=\"postal-code\" inputmode=\"numeric\" maxlength=\"10\" required");
-    html += field("Code, optional", "code", "text", form.code, "autocomplete=\"off\" maxlength=\"20\"");
+    html += field("Code, optional", "code", "text", kept ? form.code : pendingCode, "autocomplete=\"off\" maxlength=\"20\"");
     html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
     html += "<div id=\"form-error\" role=\"alert\"></div>";
     html += "<div class=\"nsl-actions\">";

@@ -58,6 +58,46 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
+.nsl-coupon {
+  flex: 1 0 100%;
+  order: -2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  position: relative;
+  background: #d4af37;
+  color: #16140c;
+  padding: 0.5rem 2.4rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.nsl-coupon a {
+  color: #16140c;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+}
+
+.nsl-coupon a:hover { color: #000; }
+
+.nsl-coupon-x {
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: #16140c;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+}
+
 .nsl-paynote {
   flex: 1 0 100%;
   order: -1;
