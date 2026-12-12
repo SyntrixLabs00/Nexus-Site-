@@ -34,6 +34,14 @@
     events.sort(function (a,b) { return new Date(b.recorded_at) - new Date(a.recorded_at); });
     return events.length ? events[0] : null;
   }
+  function currentOptInCount() {
+    var latest = new Map();
+    snapshot.consents.forEach(function (event) {
+      var prior = latest.get(event.customer_id);
+      if (!prior || new Date(event.recorded_at) > new Date(prior.recorded_at)) latest.set(event.customer_id, event);
+    });
+    return Array.from(latest.values()).filter(function (event) { return event.opted_in === true; }).length;
+  }
   function customerRows() {
     var tbody = $("customer-rows");
     tbody.replaceChildren();
@@ -113,7 +121,7 @@
       $("stat-customers").textContent=data.users.length;
       $("stat-orders").textContent=data.orders.length;
       $("stat-rewards").textContent=data.rewards.length;
-      $("stat-optins").textContent=data.consents.filter(function(x){return x.opted_in;}).length;
+      $("stat-optins").textContent=currentOptInCount();
       customerRows();
       message("admin-message","Protected records loaded. This dashboard is currently read-only.","success");
     } catch(e) {
