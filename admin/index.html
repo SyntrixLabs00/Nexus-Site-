@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — Nexus Sequence Labs</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="Private Nexus Sequence Labs administration.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<header class="home-test">
+  <a class="brand" href="/"><img src="/mark.png" alt=""><span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span></a>
+  <nav aria-label="Admin navigation"><a href="/">View website</a><a href="/account/">Customer account</a></nav>
+</header>
+<main class="nsl-admin-wrap">
+  <div class="nsl-admin-heading">
+    <div class="nsl-account-kicker">Nexus Sequence Labs · Internal</div>
+    <h1>Administration</h1>
+    <p>Private customer overview and account activity.</p>
+  </div>
+
+  <section id="admin-login" class="nsl-admin-panel">
+    <h2>Administrator sign in</h2>
+    <p class="nsl-admin-muted">Use your existing Nexus customer account. Access is granted only to accounts with administrator permission.</p>
+    <form id="admin-login-form">
+      <label for="admin-email">Email address</label>
+      <input id="admin-email" type="email" autocomplete="username" required>
+      <label for="admin-password">Password</label>
+      <input id="admin-password" type="password" autocomplete="current-password" required>
+      <button class="nsl-admin-button" type="submit">Sign in securely</button>
+    </form>
+    <div id="admin-login-message" class="nsl-admin-message" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="admin-dashboard" class="nsl-admin-hidden" aria-label="Administrator dashboard">
+    <div class="nsl-admin-toolbar">
+      <div><div class="nsl-account-kicker">Authorized session</div><p id="admin-identity"></p></div>
+      <button id="admin-signout" class="nsl-admin-button secondary" type="button">Sign out</button>
+    </div>
+    <div id="admin-message" class="nsl-admin-message" role="status" aria-live="polite"></div>
+    <div class="nsl-admin-stats">
+      <article class="nsl-admin-stat"><span>Registered customers</span><strong id="stat-customers">—</strong></article>
+      <article class="nsl-admin-stat"><span>Orders recorded</span><strong id="stat-orders">—</strong></article>
+      <article class="nsl-admin-stat"><span>Reward records</span><strong id="stat-rewards">—</strong></article>
+      <article class="nsl-admin-stat"><span>Marketing opt-ins</span><strong id="stat-optins">—</strong></article>
+    </div>
+    <section class="nsl-admin-panel">
+      <div class="nsl-admin-list-head">
+        <div><h2>Customers</h2><p class="nsl-admin-muted">Latest customer records. Search by name or email.</p></div>
+        <input id="customer-search" type="search" placeholder="Search customers…" aria-label="Search customers">
+      </div>
+      <div class="nsl-admin-table-wrap">
+        <table class="nsl-admin-table">
+          <thead><tr><th>Customer</th><th>Registered</th><th>Email status</th><th>Orders</th><th>Marketing</th></tr></thead>
+          <tbody id="customer-rows"><tr><td colspan="5">Loading customer records…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="nsl-admin-muted nsl-admin-footnote">Customer records are confidential. This dashboard is read-only; it does not create orders, issue rewards, or change marketing consent.</p>
+    </section>
+    <section id="customer-detail" class="nsl-admin-panel nsl-admin-hidden">
+      <div class="nsl-admin-list-head"><div><div class="nsl-account-kicker">Customer record</div><h2 id="detail-name">Customer details</h2><p id="detail-email" class="nsl-admin-muted"></p></div><button id="close-detail" class="nsl-admin-button secondary" type="button">Close</button></div>
+      <div class="nsl-admin-detail-grid">
+        <div><h3>Account</h3><dl id="detail-account"></dl></div>
+        <div><h3>Marketing consent history</h3><div id="detail-consent" class="nsl-admin-muted">No consent events recorded.</div></div>
+      </div>
+      <h3>Order history</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody id="detail-orders"></tbody></table></div>
+      <h3 class="nsl-admin-subhead">Rewards activity</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>Type</th><th>Value</th><th>Status</th><th>Issued</th></tr></thead><tbody id="detail-rewards"></tbody></table></div>
+    </section>
+  </section>
+  <p class="nsl-admin-security">Administrative access is restricted and verified by the server. Do not share customer information or leave this page open on a shared device.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/supabase-config.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
