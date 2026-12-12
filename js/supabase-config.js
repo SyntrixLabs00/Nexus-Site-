@@ -4,5 +4,5 @@
 
 window.NEXUS_SUPABASE_CONFIG = {
   url: "https://ofcunbqzqtqdsklzarrl.supabase.co",
-  publishableKey: "PASTE_SUPABASE_PUBLISHABLE_KEY_HERE"
+  publishableKey: "sb_publishable_aOD85z1kys__7ex_fCZ8WQ_-YuwMmYI"
 };
