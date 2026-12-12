@@ -75,4 +75,15 @@
   paint();
   document.addEventListener("click", function () { setTimeout(paint, 0); });
   window.addEventListener("storage", paint);
+  
+  // Add a customer account link consistently across site pages.
+  if (!nav.querySelector('a[href="/account/"]')) {
+    var accountLink = document.createElement("a");
+    accountLink.href = "/account/";
+    accountLink.textContent = "Account";
+    if (window.location.pathname.indexOf("/account") === 0) {
+      accountLink.setAttribute("aria-current", "page");
+    }
+    nav.appendChild(accountLink);
+  }
 })();
