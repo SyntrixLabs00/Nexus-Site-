@@ -1,0 +1,41 @@
+.nsl-admin-wrap{max-width:1180px;margin:0 auto;padding:3rem 1.2rem 4rem}
+.nsl-admin-heading{text-align:center;margin:0 auto 2rem}
+.nsl-admin-heading h1{color:#f5d76e;font-size:clamp(1.9rem,4vw,2.6rem);margin:.35rem 0}
+.nsl-admin-heading p,.nsl-admin-muted{color:#aeb2ba}
+.nsl-admin-panel{background:#0b0b0b;border:1px solid rgba(212,175,55,.28);padding:1.35rem;margin:1rem 0}
+.nsl-admin-panel h2{color:#f5d76e;font-size:1.2rem;margin:0 0 .65rem}
+#admin-login{max-width:520px;margin:0 auto}
+#admin-login-form label{display:block;color:#ddd;font-size:.9rem;margin:.9rem 0 .35rem}
+#admin-login-form input,.nsl-admin-list-head input{width:100%;padding:.75rem .85rem;background:#050505;border:1px solid #49412a;color:#f5f5f5;font:inherit;border-radius:2px}
+.nsl-admin-button{border:1px solid #d4af37;background:#d4af37;color:#111;padding:.7rem 1rem;margin-top:1rem;cursor:pointer;font:inherit;font-weight:700}
+.nsl-admin-button.secondary{background:#15130c;color:#f5d76e}
+.nsl-admin-message{display:none;margin:1rem 0;padding:.8rem 1rem;border-left:3px solid #d4af37;background:#14120b;color:#eee;white-space:pre-wrap}
+.nsl-admin-message[data-kind=error]{border-color:#bd6565;background:#190d0d}
+.nsl-admin-message[data-kind=success]{border-color:#77a77a}
+.nsl-admin-hidden{display:none!important}
+.nsl-admin-toolbar,.nsl-admin-list-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nsl-admin-toolbar{margin:0 0 1rem}
+.nsl-admin-toolbar p{color:#eee}
+.nsl-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.nsl-admin-stat{background:#0b0b0b;border:1px solid rgba(212,175,55,.24);padding:1rem}
+.nsl-admin-stat span{display:block;color:#aeb2ba;font-size:.82rem}
+.nsl-admin-stat strong{display:block;color:#f5d76e;font-size:1.8rem;margin-top:.25rem;font-variant-numeric:tabular-nums}
+.nsl-admin-list-head{margin-bottom:1rem}
+.nsl-admin-list-head input{max-width:300px}
+.nsl-admin-table-wrap{overflow-x:auto}
+.nsl-admin-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.nsl-admin-table th,.nsl-admin-table td{text-align:left;padding:.75rem .55rem;border-bottom:1px solid #29251a;color:#d0d0d0;white-space:nowrap}
+.nsl-admin-table th{color:#d9bd63;font-weight:650}
+.nsl-admin-table tbody tr[data-customer-id]{cursor:pointer}
+.nsl-admin-table tbody tr[data-customer-id]:hover{background:#17140b}
+.nsl-admin-table button{border:0;background:none;color:#f5d76e;text-decoration:underline;cursor:pointer;font:inherit}
+.nsl-admin-footnote{font-size:.82rem;margin-top:1rem}
+.nsl-admin-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.nsl-admin-panel h3{color:#d9bd63;font-size:1rem;margin:1.2rem 0 .55rem}
+.nsl-admin-panel dl{display:grid;grid-template-columns:max-content 1fr;gap:.35rem .8rem;color:#ccc;font-size:.9rem}
+.nsl-admin-panel dt{color:#999}
+.nsl-admin-panel dd{overflow-wrap:anywhere}
+.nsl-admin-subhead{margin-top:1.5rem!important}
+.nsl-admin-security{color:#858585;font-size:.8rem;text-align:center;margin:1.5rem auto 0;max-width:720px}
+@media(max-width:760px){.nsl-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nsl-admin-detail-grid{grid-template-columns:1fr}.nsl-admin-wrap{padding-top:2rem}}
+@media(max-width:430px){.nsl-admin-stats{grid-template-columns:1fr 1fr}.nsl-admin-stat{padding:.75rem}.nsl-admin-stat strong{font-size:1.45rem}}
