@@ -44,9 +44,10 @@ async function adminData(request, env) {
   }
 
   const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY;
+  // Supabase's new sb_secret_ keys are opaque API keys, not JWTs.
+  // Send them only in the apikey header; do not use them as Bearer tokens.
   const headers = {
     "apikey": serviceKey,
-    "authorization": "Bearer " + serviceKey,
     "accept": "application/json"
   };
   async function get(path) {
