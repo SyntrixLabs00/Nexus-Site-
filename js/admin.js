@@ -1,0 +1,139 @@
+(function () {
+  "use strict";
+  var config = window.NEXUS_SUPABASE_CONFIG;
+  var $ = function (id) { return document.getElementById(id); };
+  var login = $("admin-login"), dashboard = $("admin-dashboard"), detail = $("customer-detail");
+  if (!config || !window.supabase) {
+    message("admin-login-message", "Account services are temporarily unavailable.", "error");
+    return;
+  }
+  var client = window.supabase.createClient(config.url, config.publishableKey);
+  var snapshot = null;
+
+  function message(id, text, kind) {
+    var el = $(id); if (!el) return;
+    el.textContent = text || "";
+    el.dataset.kind = kind || "info";
+    el.style.display = text ? "block" : "none";
+  }
+  function cell(row, value) {
+    var td = document.createElement("td");
+    td.textContent = value == null || value === "" ? "—" : String(value);
+    row.appendChild(td);
+    return td;
+  }
+  function date(value) {
+    return value ? new Date(value).toLocaleDateString() : "—";
+  }
+  function money(value, currency) {
+    var n = Number(value);
+    return Number.isFinite(n) ? n.toFixed(2) + " " + (currency || "USD") : "—";
+  }
+  function consentFor(customerId) {
+    var events = snapshot.consents.filter(function (e) { return e.customer_id === customerId; });
+    events.sort(function (a,b) { return new Date(b.recorded_at) - new Date(a.recorded_at); });
+    return events.length ? events[0] : null;
+  }
+  function customerRows() {
+    var tbody = $("customer-rows");
+    tbody.replaceChildren();
+    var q = $("customer-search").value.trim().toLowerCase();
+    var users = snapshot.users.filter(function (u) {
+      var p = snapshot.profiles.find(function (x) { return x.id === u.id; }) || {};
+      return ((p.full_name || u.user_metadata && u.user_metadata.full_name || "") + " " + (u.email || "")).toLowerCase().includes(q);
+    });
+    if (!users.length) {
+      var empty = document.createElement("tr"); cell(empty, "No matching customers."); empty.firstChild.colSpan = 5; tbody.appendChild(empty); return;
+    }
+    users.forEach(function (u) {
+      var p = snapshot.profiles.find(function (x) { return x.id === u.id; }) || {};
+      var name = p.full_name || u.user_metadata && u.user_metadata.full_name || "Unnamed customer";
+      var consent = consentFor(u.id);
+      var tr = document.createElement("tr"); tr.dataset.customerId = u.id; tr.tabIndex = 0; tr.setAttribute("role","button"); tr.setAttribute("aria-label","View customer " + name);
+      cell(tr, name + " · " + (u.email || "No email"));
+      cell(tr, date(p.created_at || u.created_at));
+      cell(tr, u.email_confirmed_at ? "Confirmed" : "Pending");
+      cell(tr, snapshot.orders.filter(function (o) { return o.customer_id === u.id; }).length);
+      cell(tr, consent ? (consent.opted_in ? "Opted in" : "Not opted in") : "No record");
+      tr.addEventListener("click", function () { showCustomer(u.id); });
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCustomer(u.id); } });
+      tbody.appendChild(tr);
+    });
+  }
+  function addDefinition(dl, label, value) {
+    var dt=document.createElement("dt"), dd=document.createElement("dd");
+    dt.textContent=label; dd.textContent=value == null || value === "" ? "—" : String(value);
+    dl.append(dt,dd);
+  }
+  function showCustomer(id) {
+    var u = snapshot.users.find(function (x) { return x.id === id; });
+    var p = snapshot.profiles.find(function (x) { return x.id === id; }) || {};
+    if (!u) return;
+    $("detail-name").textContent = p.full_name || u.user_metadata && u.user_metadata.full_name || "Customer";
+    $("detail-email").textContent = u.email || "";
+    var dl=$("detail-account"); dl.replaceChildren();
+    addDefinition(dl,"Customer ID",u.id);
+    addDefinition(dl,"Registered",date(p.created_at || u.created_at));
+    addDefinition(dl,"Email confirmed",u.email_confirmed_at ? date(u.email_confirmed_at) : "No");
+    addDefinition(dl,"Profile last updated",date(p.updated_at));
+    var consentBox=$("detail-consent"); consentBox.replaceChildren();
+    var events=snapshot.consents.filter(function(e){return e.customer_id===id;}).sort(function(a,b){return new Date(b.recorded_at)-new Date(a.recorded_at);});
+    if (!events.length) consentBox.textContent="No consent events recorded.";
+    events.forEach(function(e){
+      var line=document.createElement("p");
+      line.textContent=(e.opted_in ? "Opted in" : "Opted out")+" · "+date(e.recorded_at)+" · "+e.consent_source+" · "+e.consent_text_version;
+      consentBox.appendChild(line);
+    });
+    var orders=$("detail-orders"); orders.replaceChildren();
+    var ownOrders=snapshot.orders.filter(function(o){return o.customer_id===id;});
+    if(!ownOrders.length){var r=document.createElement("tr");cell(r,"No order records.");r.firstChild.colSpan=4;orders.appendChild(r);}
+    ownOrders.forEach(function(o){var r=document.createElement("tr");cell(r,o.order_number);cell(r,date(o.created_at));cell(r,money(o.order_total,o.currency));cell(r,o.order_status);orders.appendChild(r);});
+    var rewards=$("detail-rewards"); rewards.replaceChildren();
+    var ownRewards=snapshot.rewards.filter(function(x){return x.customer_id===id;});
+    if(!ownRewards.length){var r2=document.createElement("tr");cell(r2,"No reward records.");r2.firstChild.colSpan=4;rewards.appendChild(r2);}
+    ownRewards.forEach(function(x){var r=document.createElement("tr");cell(r,x.reward_type);cell(r,money(x.reward_value,""));cell(r,x.reward_status);cell(r,date(x.issued_at));rewards.appendChild(r);});
+    detail.classList.remove("nsl-admin-hidden");
+    detail.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  async function loadAdmin(session) {
+    login.classList.add("nsl-admin-hidden");
+    dashboard.classList.remove("nsl-admin-hidden");
+    $("admin-identity").textContent = session.user.email || "Authorized administrator";
+    message("admin-message","Loading protected customer records…","info");
+    try {
+      var response=await fetch("/api/admin/data",{method:"GET",headers:{Authorization:"Bearer "+session.access_token},cache:"no-store"});
+      var data=await response.json().catch(function(){return {};});
+      if(!response.ok){
+        dashboard.classList.add("nsl-admin-hidden");
+        login.classList.remove("nsl-admin-hidden");
+        message("admin-login-message",response.status===403 ? "This account is signed in but does not have administrator permission yet." : (data.error || "Unable to verify administrator access."),"error");
+        return;
+      }
+      snapshot=data;
+      $("stat-customers").textContent=data.users.length;
+      $("stat-orders").textContent=data.orders.length;
+      $("stat-rewards").textContent=data.rewards.length;
+      $("stat-optins").textContent=data.consents.filter(function(x){return x.opted_in;}).length;
+      customerRows();
+      message("admin-message","Protected records loaded. This dashboard is currently read-only.","success");
+    } catch(e) {
+      message("admin-message","Could not load customer records. Please refresh and try again.","error");
+    }
+  }
+  $("admin-login-form").addEventListener("submit",async function(e){
+    e.preventDefault();
+    var button=this.querySelector("button"); button.disabled=true;
+    message("admin-login-message","Verifying sign-in…","info");
+    var result=await client.auth.signInWithPassword({email:$("admin-email").value.trim(),password:$("admin-password").value});
+    button.disabled=false;
+    if(result.error){message("admin-login-message","Sign-in failed. Check your email and password.","error");return;}
+    await loadAdmin(result.data.session);
+  });
+  $("admin-signout").addEventListener("click",async function(){
+    await client.auth.signOut(); snapshot=null; dashboard.classList.add("nsl-admin-hidden"); detail.classList.add("nsl-admin-hidden"); login.classList.remove("nsl-admin-hidden"); $("admin-password").value=""; message("admin-login-message","You have been signed out.","success");
+  });
+  $("customer-search").addEventListener("input",function(){if(snapshot)customerRows();});
+  $("close-detail").addEventListener("click",function(){detail.classList.add("nsl-admin-hidden");});
+  client.auth.getSession().then(function(r){if(r.data.session)loadAdmin(r.data.session);});
+  client.auth.onAuthStateChange(function(event,session){if(event==="SIGNED_OUT"){snapshot=null;dashboard.classList.add("nsl-admin-hidden");login.classList.remove("nsl-admin-hidden");}});
+})();
