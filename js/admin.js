@@ -158,9 +158,6 @@
         body.appendChild(tr);
       });
     }
-    fill("admin-order-rows", snapshot.orders.map(function (o) {
-      return [o.order_number, orderCustomer(o), o.items_summary, o.shipping_address, date(o.created_at), money(o.order_total,o.currency), o.order_status];
-    }), "No order records yet.", 7);
     var orderBody = $("admin-order-rows"); 
     orderBody.replaceChildren();
     if (!snapshot.orders.length) {
