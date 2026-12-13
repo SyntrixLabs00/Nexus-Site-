@@ -1,4 +1,5 @@
 import { onRequestGet as checkoutGet, onRequestPost as checkoutPost } from "./functions/api/checkout.js";
+import { onRequestPost as btcpayWebhookPost } from "./functions/api/btcpay-webhook.js";
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -89,6 +90,10 @@ async function adminData(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/btcpay/webhook") {
+      if (request.method !== "POST") return json({ error: "Method not allowed." }, 405);
+      return btcpayWebhookPost({ request, env });
+    }
     if (url.pathname === "/api/checkout") {
       const context = { request, env };
       if (request.method === "GET") return checkoutGet(context);
