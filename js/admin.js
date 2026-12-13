@@ -61,7 +61,7 @@
       cell(tr, name + " · " + (u.email || "No email"));
       cell(tr, date(p.created_at || u.created_at));
       cell(tr, u.email_confirmed_at ? "Confirmed" : "Pending");
-      cell(tr, snapshot.orders.filter(function (o) { return o.customer_id === u.id; }).length);
+      cell(tr, ordersForCustomer(u.id).length);
       cell(tr, consent ? (consent.opted_in ? "Opted in" : "Not opted in") : "No record");
       tr.addEventListener("click", function () { showCustomer(u.id); });
       tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCustomer(u.id); } });
@@ -93,9 +93,9 @@
       consentBox.appendChild(line);
     });
     var orders=$("detail-orders"); orders.replaceChildren();
-    var ownOrders=snapshot.orders.filter(function(o){return o.customer_id===id;});
-    if(!ownOrders.length){var r=document.createElement("tr");cell(r,"No order records.");r.firstChild.colSpan=4;orders.appendChild(r);}
-    ownOrders.forEach(function(o){var r=document.createElement("tr");cell(r,o.order_number);cell(r,date(o.created_at));cell(r,money(o.order_total,o.currency));cell(r,o.order_status);orders.appendChild(r);});
+    var ownOrders=ordersForCustomer(id);
+    if(!ownOrders.length){var r=document.createElement("tr");cell(r,"No order records.");r.firstChild.colSpan=6;orders.appendChild(r);}
+    ownOrders.forEach(function(o){var r=document.createElement("tr");cell(r,o.order_number);cell(r,date(o.created_at));cell(r,o.items_summary);cell(r,o.shipping_address);cell(r,money(o.order_total,o.currency));cell(r,o.order_status);orders.appendChild(r);});
     var rewards=$("detail-rewards"); rewards.replaceChildren();
     var ownRewards=snapshot.rewards.filter(function(x){return x.customer_id===id;});
     if(!ownRewards.length){var r2=document.createElement("tr");cell(r2,"No reward records.");r2.firstChild.colSpan=4;rewards.appendChild(r2);}
@@ -107,6 +107,17 @@
   function customerEmail(id) {
     var user = snapshot.users.find(function (u) { return u.id === id; });
     return user && user.email ? user.email : "Unknown customer";
+  }
+  function ordersForCustomer(id) {
+    var user = snapshot.users.find(function (u) { return u.id === id; });
+    var email = user && user.email ? user.email.toLowerCase() : "";
+    return snapshot.orders.filter(function (o) {
+      return o.customer_id === id || (email && String(o.buyer_email || "").toLowerCase() === email);
+    });
+  }
+  function orderCustomer(order) {
+    if (order.customer_id) return customerEmail(order.customer_id);
+    return (order.buyer_name || "Guest checkout") + (order.buyer_email ? " · " + order.buyer_email : "");
   }
   function renderGlobalRecords() {
     function fill(id, rows, emptyText, span) {
@@ -122,8 +133,8 @@
       });
     }
     fill("admin-order-rows", snapshot.orders.map(function (o) {
-      return [o.order_number, customerEmail(o.customer_id), date(o.created_at), money(o.order_total,o.currency), o.order_status];
-    }), "No order records yet.", 5);
+      return [o.order_number, orderCustomer(o), o.items_summary, o.shipping_address, date(o.created_at), money(o.order_total,o.currency), o.order_status];
+    }), "No order records yet.", 7);
     fill("admin-reward-rows", snapshot.rewards.map(function (r) {
       return [customerEmail(r.customer_id), r.reward_type, money(r.reward_value,""), r.reward_status, date(r.issued_at), date(r.expires_at)];
     }), "No reward records yet.", 6);
