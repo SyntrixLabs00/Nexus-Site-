@@ -106,6 +106,7 @@ export async function onRequestPost(context) {
     amount: dollars(priced.total),
     currency: "USD",
     metadata: {
+      environment: "development",
       orderId: orderId,
       itemDesc: itemDesc.slice(0, 400),
       productSubtotal: dollars(priced.sub),
