@@ -85,6 +85,19 @@
             <div class="nsl-admin-detail-block"><h3>Customer and shipping</h3><dl id="order-detail-customer"></dl></div>
           </div>
           <div class="nsl-admin-detail-block"><h3>Payment reference</h3><dl id="order-detail-payment"></dl></div>
+          <div class="nsl-admin-detail-block nsl-admin-fulfillment">
+            <div class="nsl-admin-subsection-head"><div><h3>Fulfillment management</h3><p class="nsl-admin-muted">Shipping and handling progress is separate from payment settlement.</p></div><span class="nsl-admin-status-chip" id="order-fulfillment-current">Not started</span></div>
+            <div class="nsl-admin-form-grid">
+              <label>Fulfillment status
+                <select id="fulfillment-status"><option value="not_started">Not started</option><option value="processing">Processing</option><option value="shipped">Shipped</option><option value="completed">Completed</option><option value="on_hold">On hold</option></select>
+              </label>
+              <label>Shipping carrier<input id="fulfillment-carrier" type="text" maxlength="120" placeholder="USPS, UPS, FedEx…"></label>
+              <label>Tracking number<input id="fulfillment-tracking" type="text" maxlength="160" placeholder="Tracking number"></label>
+              <label class="nsl-admin-notes-field">Internal notes<textarea id="fulfillment-notes" maxlength="3000" rows="3" placeholder="Internal-only order notes"></textarea></label>
+            </div>
+            <div class="nsl-admin-fulfillment-actions"><button id="save-fulfillment" class="nsl-admin-button" type="button">Save fulfillment changes</button><span id="fulfillment-message" class="nsl-admin-muted" role="status" aria-live="polite"></span></div>
+            <div class="nsl-admin-history"><h3>Fulfillment activity history</h3><div id="fulfillment-history" class="nsl-admin-muted">No changes recorded.</div></div>
+          </div>
         </section>
         <section id="admin-rewards" class="nsl-admin-panel nsl-admin-data-panel">
           <div class="nsl-admin-list-head"><div><span class="nsl-admin-eyebrow">CUSTOMER REWARDS</span><h2>Rewards activity</h2><p class="nsl-admin-muted">Issued, redeemed, expired, and cancelled reward records.</p></div></div>
@@ -101,7 +114,7 @@
           <h3 class="nsl-admin-subhead">Rewards activity</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>TYPE</th><th>VALUE</th><th>STATUS</th><th>ISSUED</th></tr></thead><tbody id="detail-rewards"></tbody></table></div>
           
         </section>
-        <p class="nsl-admin-readonly">This workspace is currently read-only. Orders, rewards, and marketing preferences cannot be edited here.</p>
+        <p class="nsl-admin-readonly">Payment status is controlled by verified BTCPay settlement events. Fulfillment controls do not alter payment status.</p>
       </section>
       <footer class="nsl-admin-footer"><span>© NEXUS SEQUENCE LABS</span><span>RESEARCH WITHOUT THE NOISE.</span></footer>
     </div>
