@@ -77,29 +77,65 @@
   </section>
 
   <section id="nsl-dashboard" class="nsl-account-dashboard nsl-account-hidden" aria-label="Customer dashboard">
-    <div class="nsl-account-top">
-      <div><div class="nsl-account-kicker">Account overview</div><h2 id="nsl-welcome">Welcome</h2><p id="nsl-account-email"></p></div>
-      <button type="button" id="nsl-signout" class="nsl-account-button">Sign out</button>
-    </div>
-    <div id="nsl-dashboard-message" class="nsl-account-message" role="status" aria-live="polite"></div>
-    <div class="nsl-account-grid">
-      <section class="nsl-account-section">
-        <h2>Profile information</h2>
-        <form id="nsl-profile-form" class="nsl-account-form">
-          <label for="nsl-profile-name">Full name</label>
-          <input id="nsl-profile-name" type="text" maxlength="120" required>
-          <button type="submit" class="nsl-account-button">Save profile</button>
-        </form>
-      </section>
-      <section class="nsl-account-section">
-        <h2>Order history</h2><div id="nsl-orders-list" class="nsl-account-empty">Loading order history…</div>
-      </section>
-      <section class="nsl-account-section">
-        <h2>Rewards</h2><div id="nsl-rewards-list" class="nsl-account-empty">No rewards activity is available yet. Program details have not been finalized.</div>
-      </section>
-      <section class="nsl-account-section">
-        <h2>Account information</h2><p>Your account is for customer records and order history. Promotional emails are separate and require your explicit consent.</p>
-      </section>
+    <aside class="nsl-customer-sidebar" aria-label="Customer account navigation">
+      <a class="nsl-customer-brand" href="/" aria-label="Nexus Sequence Labs home">
+        <img src="/mark.png" alt="">
+        <span><strong>NEXUS</strong><small>SEQUENCE LABS</small></span>
+      </a>
+      <div class="nsl-customer-side-label">MY ACCOUNT</div>
+      <a class="nsl-customer-nav is-active" href="#account-overview"><span aria-hidden="true">▦</span> Overview</a>
+      <a class="nsl-customer-nav" href="#account-profile"><span aria-hidden="true">♙</span> Profile</a>
+      <a class="nsl-customer-nav" href="#account-orders"><span aria-hidden="true">▤</span> Order history</a>
+      <a class="nsl-customer-nav" href="#account-rewards"><span aria-hidden="true">◇</span> Rewards</a>
+      <a class="nsl-customer-nav" href="#account-preferences"><span aria-hidden="true">✉</span> Marketing preferences</a>
+      <div class="nsl-customer-sidebar-bottom">
+        <div class="nsl-customer-secure"><span></span><div><strong>ACCOUNT ACCESS</strong><small>Private customer area</small></div></div>
+        <a href="/shop/">Continue shopping</a>
+        <button type="button" id="nsl-signout" class="nsl-account-button">Sign out <span aria-hidden="true">↗</span></button>
+      </div>
+    </aside>
+    <div class="nsl-customer-main">
+      <header class="nsl-customer-topbar">
+        <div><span class="nsl-customer-eyebrow">NEXUS SEQUENCE LABS / CUSTOMER</span><div class="nsl-customer-top-title">My account</div></div>
+        <div class="nsl-customer-top-meta"><span class="nsl-customer-live-dot"></span> SECURE ACCOUNT <span class="nsl-customer-top-divider"></span><span id="nsl-account-email"></span></div>
+      </header>
+      <div class="nsl-customer-content">
+        <div id="account-overview" class="nsl-customer-welcome">
+          <div><div class="nsl-customer-eyebrow">ACCOUNT OVERVIEW</div><h2 id="nsl-welcome">Welcome</h2><p class="nsl-customer-muted">Your account details, order history, and preferences in one place.</p></div>
+        </div>
+        <div id="nsl-dashboard-message" class="nsl-account-message" role="status" aria-live="polite"></div>
+        <div class="nsl-customer-section-heading"><div><span class="nsl-customer-eyebrow">ACCOUNT SUMMARY</span><h3>Your account</h3></div><span class="nsl-customer-updated">CUSTOMER PORTAL</span></div>
+        <div class="nsl-customer-summary">
+          <article class="nsl-customer-stat"><div class="nsl-customer-stat-top"><span>ACCOUNT STATUS</span><i>●</i></div><strong>Active</strong><small>Signed-in customer account</small></article>
+          <article class="nsl-customer-stat"><div class="nsl-customer-stat-top"><span>ORDER HISTORY</span><i>▤</i></div><strong>Available</strong><small>Review your recorded orders</small></article>
+          <article class="nsl-customer-stat"><div class="nsl-customer-stat-top"><span>REWARDS</span><i>◇</i></div><strong>Coming soon</strong><small>Program details not finalized</small></article>
+        </div>
+        <div class="nsl-customer-panels">
+          <section id="account-profile" class="nsl-customer-panel">
+            <div class="nsl-customer-panel-heading"><div><span class="nsl-customer-eyebrow">PERSONAL DETAILS</span><h3>Profile information</h3><p class="nsl-customer-muted">Keep your account name up to date.</p></div></div>
+            <form id="nsl-profile-form" class="nsl-account-form">
+              <label for="nsl-profile-name">Full name</label>
+              <input id="nsl-profile-name" type="text" maxlength="120" required>
+              <button type="submit" class="nsl-account-button primary">Save profile</button>
+            </form>
+          </section>
+          <section id="account-orders" class="nsl-customer-panel nsl-customer-panel-wide">
+            <div class="nsl-customer-panel-heading"><div><span class="nsl-customer-eyebrow">PURCHASE RECORDS</span><h3>Order history</h3><p class="nsl-customer-muted">Orders associated with your customer account.</p></div></div>
+            <div id="nsl-orders-list" class="nsl-account-empty">Loading order history…</div>
+          </section>
+          <section id="account-rewards" class="nsl-customer-panel">
+            <div class="nsl-customer-panel-heading"><div><span class="nsl-customer-eyebrow">CUSTOMER BENEFITS</span><h3>Rewards</h3></div></div>
+            <div id="nsl-rewards-list" class="nsl-account-empty">No rewards activity is available yet. Program details have not been finalized.</div>
+          </section>
+          <section id="account-preferences" class="nsl-customer-panel">
+            <div class="nsl-customer-panel-heading"><div><span class="nsl-customer-eyebrow">COMMUNICATION SETTINGS</span><h3>Marketing preferences</h3></div></div>
+            <p class="nsl-customer-muted">Promotional emails are optional and require your explicit consent. Creating an account does not subscribe you to marketing messages.</p>
+            <div class="nsl-customer-preference-note"><span aria-hidden="true">ⓘ</span> Your account is not subscribed by default.</div>
+          </section>
+        </div>
+        <p class="nsl-customer-readonly">For laboratory research use only. Not for human or veterinary use.</p>
+        <footer class="nsl-customer-footer"><span>© NEXUS SEQUENCE LABS</span><span>RESEARCH WITHOUT THE NOISE.</span></footer>
+      </div>
     </div>
   </section>
   <p class="nsl-account-foot">For laboratory research use only. Not for human or veterinary use. Account registration does not constitute an order or payment.</p>
