@@ -146,23 +146,28 @@
   });
 
   var accountNavLinks = Array.prototype.slice.call(document.querySelectorAll(".nsl-customer-nav"));
-  function activateAccountNav() {
-    var target = window.location.hash || "#account-overview";
+  var accountViews = Array.prototype.slice.call(document.querySelectorAll(".nsl-customer-view"));
+  function activateAccountView(target) {
+    var id = target && document.getElementById(target.replace(/^#/, ""));
+    if (!id || !id.classList.contains("nsl-customer-view")) id = document.getElementById("account-overview");
+    accountViews.forEach(function (view) { view.classList.toggle("is-active", view === id); });
     accountNavLinks.forEach(function (link) {
-      var active = link.getAttribute("href") === target;
+      var active = link.getAttribute("href") === "#" + id.id;
       link.classList.toggle("is-active", active);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
   }
   accountNavLinks.forEach(function (link) {
-    link.addEventListener("click", function () {
-      accountNavLinks.forEach(function (item) { item.classList.remove("is-active"); });
-      link.classList.add("is-active");
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      var target = link.getAttribute("href");
+      if (window.location.hash !== target) window.history.replaceState(null, "", target);
+      activateAccountView(target);
     });
   });
-  window.addEventListener("hashchange", activateAccountNav);
-  activateAccountNav();
+  window.addEventListener("hashchange", function () { activateAccountView(window.location.hash); });
+  activateAccountView(window.location.hash || "#account-overview");
 
   client.auth.onAuthStateChange(function (event, session) {
     if (event === "PASSWORD_RECOVERY") { recoveryMode=true; showAuth(); switchMode("reset"); }
