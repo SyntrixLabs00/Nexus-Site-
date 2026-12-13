@@ -103,6 +103,36 @@
     detail.classList.remove("nsl-admin-hidden");
     detail.scrollIntoView({behavior:"smooth",block:"start"});
   }
+
+  function customerEmail(id) {
+    var user = snapshot.users.find(function (u) { return u.id === id; });
+    return user && user.email ? user.email : "Unknown customer";
+  }
+  function renderGlobalRecords() {
+    function fill(id, rows, emptyText, span) {
+      var body = $(id); body.replaceChildren();
+      if (!rows.length) {
+        var tr = document.createElement("tr"), td = document.createElement("td");
+        td.colSpan = span; td.textContent = emptyText; tr.appendChild(td); body.appendChild(tr); return;
+      }
+      rows.forEach(function (values) {
+        var tr = document.createElement("tr");
+        values.forEach(function (value) { cell(tr, value); });
+        body.appendChild(tr);
+      });
+    }
+    fill("admin-order-rows", snapshot.orders.map(function (o) {
+      return [o.order_number, customerEmail(o.customer_id), date(o.created_at), money(o.order_total,o.currency), o.order_status];
+    }), "No order records yet.", 5);
+    fill("admin-reward-rows", snapshot.rewards.map(function (r) {
+      return [customerEmail(r.customer_id), r.reward_type, money(r.reward_value,""), r.reward_status, date(r.issued_at), date(r.expires_at)];
+    }), "No reward records yet.", 6);
+    fill("admin-marketing-rows", snapshot.consents.slice().sort(function(a,b) {
+      return new Date(b.recorded_at)-new Date(a.recorded_at);
+    }).map(function (e) {
+      return [customerEmail(e.customer_id), e.opted_in ? "Opted in" : "Opted out", date(e.recorded_at), e.consent_source, e.consent_text_version];
+    }), "No marketing consent records yet. Customers are not subscribed by default.", 5);
+  }
   async function loadAdmin(session) {
     login.classList.add("nsl-admin-hidden");
     dashboard.classList.remove("nsl-admin-hidden");
@@ -123,6 +153,7 @@
       $("stat-rewards").textContent=data.rewards.length;
       $("stat-optins").textContent=currentOptInCount();
       customerRows();
+      renderGlobalRecords();
       message("admin-message","Protected records loaded. This dashboard is currently read-only.","success");
     } catch(e) {
       message("admin-message","Could not load customer records. Please refresh and try again.","error");
@@ -139,6 +170,13 @@
   });
   $("admin-signout").addEventListener("click",async function(){
     await client.auth.signOut(); snapshot=null; dashboard.classList.add("nsl-admin-hidden"); detail.classList.add("nsl-admin-hidden"); login.classList.remove("nsl-admin-hidden"); $("admin-password").value=""; message("admin-login-message","You have been signed out.","success");
+  });
+
+  document.querySelectorAll(".nsl-admin-nav").forEach(function (link) {
+    link.addEventListener("click", function () {
+      document.querySelectorAll(".nsl-admin-nav").forEach(function (item) { item.classList.remove("is-active"); });
+      link.classList.add("is-active");
+    });
   });
   $("customer-search").addEventListener("input",function(){if(snapshot)customerRows();});
   $("close-detail").addEventListener("click",function(){detail.classList.add("nsl-admin-hidden");});
