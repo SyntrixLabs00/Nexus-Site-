@@ -63,6 +63,9 @@ export async function onRequestPost(context) {
     return json({ error: "store_mismatch" }, 403);
   }
 
+  const metadata = event.metadata && typeof event.metadata === "object" ? event.metadata : {};
+  if (metadata.environment !== "development") return json({ ok: true, ignored: true }, 200);
+
   const statuses = {
     InvoiceReceivedPayment: "pending",
     InvoicePaymentSettled: "pending",
@@ -74,7 +77,6 @@ export async function onRequestPost(context) {
   const status = statuses[event.type];
   if (!status) return json({ ok: true, ignored: true }, 200);
 
-  const metadata = event.metadata && typeof event.metadata === "object" ? event.metadata : {};
   const orderNumber = clean(metadata.orderId, 80);
   const buyerEmail = clean(metadata.buyerEmail, 254).toLowerCase();
   const buyerName = clean(metadata.buyerName, 120);
