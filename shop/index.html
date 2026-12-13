@@ -582,7 +582,7 @@
     if (checkoutOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-crypto\">Continue to secure checkout</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Contact for assistance</button>";
     else html += "<button class=\"nsl-go\" type=\"submit\">Contact for assistance</button>";
     html += "<button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
-    html += "<p class=\"nsl-fine\">Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href=\"mailto:admin@nexussequencelabs.com\">Email</a> for more information or order help.</p>";
+    html += "<p class=\"nsl-fine\">Bitcoin and Monero must match the exact invoice amount. Payment does not bypass order review; an order is accepted only when Nexus confirms it. <a href=\"/payment/\">Payment policy</a> · <a href=\"mailto:admin@nexussequencelabs.com\">Help</a>.</p>";
     html += "<p class=\"nsl-fine\">The item list stays in this browser until you clear it. Your name and address are sent only when you pay or email. <a href=\"/privacy/\">Privacy policy</a></p>";
     html += "</form>";
     box.innerHTML = html;
