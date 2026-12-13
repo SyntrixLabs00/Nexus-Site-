@@ -101,3 +101,24 @@
 .nsl-admin-table tbody tr.nsl-admin-order-row td:first-child{color:#e5d39c;font-weight:600}
 .nsl-admin-order-row td:first-child:after{content:"  ↗";color:#a88d4d;font-size:10px}
 #admin-order-detail{margin-top:22px;scroll-margin-top:24px}
+
+
+/* Fulfillment controls and audit timeline */
+.nsl-admin-fulfillment{margin-top:18px}
+.nsl-admin-subsection-head{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.nsl-admin-subsection-head p{margin:5px 0 0}
+.nsl-admin-status-chip{display:inline-flex;padding:7px 10px;border:1px solid rgba(212,175,55,.3);border-radius:3px;color:#dfc77f;font-size:10px;white-space:nowrap}
+.nsl-admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.nsl-admin-form-grid label{display:flex;flex-direction:column;gap:7px;color:#c8c2b4;font-size:10px;letter-spacing:.04em}
+.nsl-admin-form-grid input,.nsl-admin-form-grid select,.nsl-admin-form-grid textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:#101010;color:#eee;font:inherit;font-size:11px}
+.nsl-admin-form-grid select{color:#e4d29a}
+.nsl-admin-form-grid textarea{resize:vertical;line-height:1.5}
+.nsl-admin-notes-field{grid-column:1/-1}
+.nsl-admin-fulfillment-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:17px}
+.nsl-admin-fulfillment-actions .nsl-admin-muted{font-size:10px}
+.nsl-admin-history{margin-top:23px;padding-top:15px;border-top:1px solid rgba(255,255,255,.08)}
+.nsl-admin-history>div{font-size:10px}
+.nsl-admin-history article{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.nsl-admin-history article strong{color:#d8c17f;font-size:10px;font-weight:600}
+.nsl-admin-history article p{margin:6px 0 0;padding:0;border:0;color:#aaa;overflow-wrap:anywhere}
+@media(max-width:560px){.nsl-admin-form-grid{grid-template-columns:1fr}.nsl-admin-notes-field{grid-column:auto}.nsl-admin-subsection-head{align-items:flex-start;flex-direction:column}}
