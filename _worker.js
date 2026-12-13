@@ -24,7 +24,49 @@ async function supabaseJson(url, key, bearer) {
   return response.json();
 }
 
-async function adminData(request, env) {
+
+async function verifiedAdmin(request, env) {
+  const auth = request.headers.get("authorization") || "";
+  const match = auth.match(new RegExp("^Bearer\\\\s+(.+)$", "i"));
+  if (!match) return { error: json({ error: "Sign-in required." }, 401) };
+  if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY || !env.SUPABASE_SERVICE_ROLE_KEY) return { error: json({ error: "Admin service is not configured yet." }, 503) };
+  const base = env.SUPABASE_URL.replace(/\\/$/, "");
+  let user;
+  try { user = await supabaseJson(base + "/auth/v1/user", env.SUPABASE_PUBLISHABLE_KEY, match[1]); }
+  catch (e) { return { error: json({ error: "Your session could not be verified. Please sign in again." }, 401) }; }
+  if (!user || !user.id || !user.app_metadata || user.app_metadata.role !== "admin") return { error: json({ error: "Administrator permission required." }, 403) };
+  return { base, serviceKey: env.SUPABASE_SERVICE_ROLE_KEY, user };
+}
+
+async function adminFulfillment(request, env) {
+  const auth = await verifiedAdmin(request, env);
+  if (auth.error) return auth.error;
+  const headers = { apikey: auth.serviceKey, "content-type": "application/json", accept: "application/json" };
+  if (request.method === "GET") {
+    const id = new URL(request.url).searchParams.get("id") || "";
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ error: "A valid order ID is required." }, 400);
+    const r = await fetch(auth.base + "/rest/v1/order_fulfillment_events?select=id,event_type,old_values,new_values,created_at,admin_user_id&order_id=eq." + encodeURIComponent(id) + "&order=created_at.desc&limit=50", { headers });
+    if (!r.ok) return json({ error: "Fulfillment history could not be loaded." }, 502);
+    return json({ events: await r.json() });
+  }
+  if (request.method === "POST") {
+    let body;
+    try { body = await request.json(); } catch (e) { return json({ error: "Invalid request body." }, 400); }
+    const id = String(body.order_id || ""), status = String(body.fulfillment_status || "");
+    const allowed = ["not_started", "processing", "shipped", "completed", "on_hold"];
+    if (!/^[0-9a-f-]{36}$/i.test(id) || !allowed.includes(status)) return json({ error: "Invalid order or fulfillment status." }, 400);
+    const carrier = String(body.shipping_carrier || ""), tracking = String(body.tracking_number || ""), notes = String(body.internal_notes || "");
+    if (carrier.length > 120 || tracking.length > 160 || notes.length > 3000) return json({ error: "One or more fields exceed the allowed length." }, 400);
+    const r = await fetch(auth.base + "/rest/v1/rpc/update_order_fulfillment", {
+      method: "POST", headers,
+      body: JSON.stringify({ p_order_id: id, p_admin_user_id: auth.user.id, p_fulfillment_status: status, p_shipping_carrier: carrier, p_tracking_number: tracking, p_internal_notes: notes })
+    });
+    if (!r.ok) return json({ error: "Fulfillment changes could not be saved. Confirm the DEV database migration has been applied." }, 502);
+    return json({ order: await r.json() });
+  }
+  return json({ error: "Method not allowed." }, 405);
+}
+\nasync function adminData(request, env) {
   if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
   const auth = request.headers.get("authorization") || "";
   const match = auth.match(/^Bearer\s+(.+)$/i);
@@ -63,7 +105,7 @@ async function adminData(request, env) {
     const results = await Promise.all([
       get("/auth/v1/admin/users?page=1&per_page=100"),
       get("/rest/v1/customer_profiles?select=id,full_name,created_at,updated_at&order=created_at.desc&limit=100"),
-      get("/rest/v1/customer_orders?select=id,customer_id,order_number,order_total,currency,order_status,created_at,buyer_email,buyer_name,items_summary,shipping_address,btcpay_invoice_id&order=created_at.desc&limit=500"),
+      get("/rest/v1/customer_orders?select=id,customer_id,order_number,order_total,currency,order_status,fulfillment_status,shipping_carrier,tracking_number,internal_notes,updated_at,created_at,buyer_email,buyer_name,items_summary,shipping_address,btcpay_invoice_id&order=created_at.desc&limit=500"),
       get("/rest/v1/customer_rewards?select=id,customer_id,reward_type,reward_value,reward_status,issued_at,expires_at&order=issued_at.desc&limit=500"),
       get("/rest/v1/marketing_consent_events?select=id,customer_id,opted_in,consent_source,consent_text_version,recorded_at&order=recorded_at.desc&limit=1000")
     ]);
@@ -100,7 +142,7 @@ export default {
       if (request.method === "POST") return checkoutPost(context);
       return json({ error: "Method not allowed." }, 405);
     }
-    if (url.pathname === "/api/admin/data") return adminData(request, env);
+    if (url.pathname === "/api/admin/data") return adminData(request, env);\n    if (url.pathname === "/api/admin/order-fulfillment") return adminFulfillment(request, env);
     if (url.pathname.startsWith("/api/admin/")) return json({ error: "Not found." }, 404);
     return env.ASSETS.fetch(request);
   }
