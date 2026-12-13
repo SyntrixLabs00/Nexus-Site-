@@ -299,7 +299,7 @@
     var fromUrl = new URLSearchParams(location.search).get("code") || "";
     if (fromUrl.trim().toUpperCase() === "FIRST10" && Date.now() <= CODE_ENDS) pendingCode = "FIRST10";
   } catch (e) {}
-  var checkoutOn = false;
+  var checkoutOn = true;
   var cart = {};
   var savedOk = true;
   var statusText = "";
@@ -558,7 +558,7 @@
     var off = discountCents(t.sub, formCode(kept)) / 100;
     if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
     var due = t.total - off;
-    html += "<div class=\"nsl-money total\"><span>" + (checkoutOn ? "Pay this" : "Total") + "</span><span>" + money(due) + "</span></div>";
+    html += "<div class=\"nsl-money total\"><span>Order total</span><span>" + money(due) + "</span></div>";
     html += "<p class=\"nsl-why\">Free shipping on product subtotals over $150.</p>";
     html += "<p class=\"nsl-fine\">Displayed totals do not include tax.</p>";
     if (t.free) {
@@ -579,8 +579,7 @@
     html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
     html += "<div id=\"form-error\" role=\"alert\"></div>";
     html += "<div class=\"nsl-actions\">";
-    if (checkoutOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-crypto\">Continue to secure checkout</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Contact for assistance</button>";
-    else html += "<button class=\"nsl-go\" type=\"submit\">Contact for assistance</button>";
+    html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-crypto\">Continue to secure checkout</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Contact for assistance</button>";
     html += "<button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
     html += "<p class=\"nsl-fine\">Bitcoin and Monero must match the exact invoice amount. Payment does not bypass order review; an order is accepted only when Nexus confirms it. <a href=\"/payment/\">Payment policy</a> · <a href=\"mailto:admin@nexussequencelabs.com\">Help</a>.</p>";
     html += "<p class=\"nsl-fine\">The item list stays in this browser until you clear it. Your name and address are sent only when you pay or email. <a href=\"/privacy/\">Privacy policy</a></p>";
@@ -601,8 +600,7 @@
     };
     document.getElementById("order-form").onsubmit = function (ev) {
       ev.preventDefault();
-      if (checkoutOn) sendCryptoCheckout(ev.target);
-      else sendEmail(ev.target);
+      sendCryptoCheckout(ev.target);
     };
     var emailBtn = document.getElementById("email-instead");
     if (emailBtn) emailBtn.onclick = function () { sendEmail(document.getElementById("order-form")); };
