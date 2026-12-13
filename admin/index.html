@@ -19,9 +19,9 @@
     <div class="nsl-admin-side-label">WORKSPACE</div>
     <a class="nsl-admin-nav is-active" href="#overview"><span aria-hidden="true">▦</span> Overview</a>
     <a class="nsl-admin-nav" href="#customers"><span aria-hidden="true">♙</span> Customers</a>
-    <a class="nsl-admin-nav" href="#orders"><span aria-hidden="true">▤</span> Orders</a>
-    <a class="nsl-admin-nav" href="#rewards"><span aria-hidden="true">◇</span> Rewards</a>
-    <a class="nsl-admin-nav" href="#marketing"><span aria-hidden="true">✉</span> Marketing consent</a>
+    <a class="nsl-admin-nav" href="#admin-orders"><span aria-hidden="true">▤</span> Orders</a>
+    <a class="nsl-admin-nav" href="#admin-rewards"><span aria-hidden="true">◇</span> Rewards</a>
+    <a class="nsl-admin-nav" href="#admin-marketing"><span aria-hidden="true">✉</span> Marketing consent</a>
     <div class="nsl-admin-sidebar-bottom">
       <div class="nsl-admin-secure"><span></span><div><strong>PRIVATE WORKSPACE</strong><small>Authorized access only</small></div></div>
       <a href="/">← Return to website</a>
@@ -73,12 +73,25 @@
           <div class="nsl-admin-table-note"><span>CONFIDENTIAL CUSTOMER DATA</span><span>SELECT A CUSTOMER TO VIEW DETAILS</span></div>
         </section>
 
+
+        <section id="admin-orders" class="nsl-admin-panel nsl-admin-data-panel">
+          <div class="nsl-admin-list-head"><div><span class="nsl-admin-eyebrow">ORDER MANAGEMENT</span><h2>All orders</h2><p class="nsl-admin-muted">Read-only order records across customer accounts.</p></div></div>
+          <div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="admin-order-rows"><tr><td colspan="5">Order records will appear here.</td></tr></tbody></table></div>
+        </section>
+        <section id="admin-rewards" class="nsl-admin-panel nsl-admin-data-panel">
+          <div class="nsl-admin-list-head"><div><span class="nsl-admin-eyebrow">CUSTOMER REWARDS</span><h2>Rewards activity</h2><p class="nsl-admin-muted">Issued, redeemed, expired, and cancelled reward records.</p></div></div>
+          <div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>CUSTOMER</th><th>TYPE</th><th>VALUE</th><th>STATUS</th><th>ISSUED</th><th>EXPIRES</th></tr></thead><tbody id="admin-reward-rows"><tr><td colspan="6">Reward records will appear here.</td></tr></tbody></table></div>
+        </section>
+        <section id="admin-marketing" class="nsl-admin-panel nsl-admin-data-panel">
+          <div class="nsl-admin-list-head"><div><span class="nsl-admin-eyebrow">MARKETING PERMISSIONS</span><h2>Consent history</h2><p class="nsl-admin-muted">Customer promotional-email preferences. Registration alone does not opt customers in.</p></div></div>
+          <div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>CUSTOMER</th><th>PREFERENCE</th><th>RECORDED</th><th>SOURCE</th><th>TEXT VERSION</th></tr></thead><tbody id="admin-marketing-rows"><tr><td colspan="5">Consent records will appear here.</td></tr></tbody></table></div>
+        </section>
         <section id="customer-detail" class="nsl-admin-panel nsl-admin-detail nsl-admin-hidden">
           <div class="nsl-admin-list-head"><div><span class="nsl-admin-eyebrow">CUSTOMER RECORD</span><h2 id="detail-name">Customer details</h2><p id="detail-email" class="nsl-admin-muted"></p></div><button id="close-detail" class="nsl-admin-button secondary" type="button">Close record</button></div>
           <div class="nsl-admin-detail-grid"><div class="nsl-admin-detail-block"><h3>Account information</h3><dl id="detail-account"></dl></div><div class="nsl-admin-detail-block"><h3>Marketing consent history</h3><div id="detail-consent" class="nsl-admin-muted">No consent events recorded.</div></div></div>
-          <h3 id="orders">Order history</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>ORDER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="detail-orders"></tbody></table></div>
-          <h3 id="rewards" class="nsl-admin-subhead">Rewards activity</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>TYPE</th><th>VALUE</th><th>STATUS</th><th>ISSUED</th></tr></thead><tbody id="detail-rewards"></tbody></table></div>
-          <div id="marketing" class="nsl-admin-anchor"></div>
+          <h3>Order history</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>ORDER</th><th>DATE</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="detail-orders"></tbody></table></div>
+          <h3 class="nsl-admin-subhead">Rewards activity</h3><div class="nsl-admin-table-wrap"><table class="nsl-admin-table"><thead><tr><th>TYPE</th><th>VALUE</th><th>STATUS</th><th>ISSUED</th></tr></thead><tbody id="detail-rewards"></tbody></table></div>
+          
         </section>
         <p class="nsl-admin-readonly">This workspace is currently read-only. Orders, rewards, and marketing preferences cannot be edited here.</p>
       </section>
