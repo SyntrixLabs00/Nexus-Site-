@@ -10,9 +10,9 @@ export const CATALOG = {
 };
 
 export const CODE_ENDS = Date.parse("2026-12-16T04:59:59.000Z");
-const SHIP = 1200;
-const HAND = 500;
-const FREE_OVER = 25000;
+const SHIP = 1000;
+const HAND = 0;
+const FREE_OVER = 15000;
 
 export function dollars(cents) {
   return (cents / 100).toFixed(2);
