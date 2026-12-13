@@ -63,7 +63,7 @@ async function adminData(request, env) {
     const results = await Promise.all([
       get("/auth/v1/admin/users?page=1&per_page=100"),
       get("/rest/v1/customer_profiles?select=id,full_name,created_at,updated_at&order=created_at.desc&limit=100"),
-      get("/rest/v1/customer_orders?select=id,customer_id,order_number,order_total,currency,order_status,created_at&order=created_at.desc&limit=500"),
+      get("/rest/v1/customer_orders?select=id,customer_id,order_number,order_total,currency,order_status,created_at,buyer_email,buyer_name,items_summary,shipping_address,btcpay_invoice_id&order=created_at.desc&limit=500"),
       get("/rest/v1/customer_rewards?select=id,customer_id,reward_type,reward_value,reward_status,issued_at,expires_at&order=issued_at.desc&limit=500"),
       get("/rest/v1/marketing_consent_events?select=id,customer_id,opted_in,consent_source,consent_text_version,recorded_at&order=recorded_at.desc&limit=1000")
     ]);
