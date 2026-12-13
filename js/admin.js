@@ -104,6 +104,32 @@
     detail.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
+  function showOrder(id) {
+    var o = snapshot.orders.find(function(x){ return x.id === id; });
+    if (!o) return;
+    $("order-detail-number").textContent = o.order_number || "Order details";
+    $("order-detail-summary").textContent = (o.items_summary || "Order items unavailable") + " · " + money(o.order_total,o.currency);
+    var info = $("order-detail-info"); info.replaceChildren();
+    addDefinition(info,"Order number",o.order_number);
+    addDefinition(info,"Created",o.created_at ? new Date(o.created_at).toLocaleString() : "—");
+    addDefinition(info,"Last updated",o.updated_at ? new Date(o.updated_at).toLocaleString() : "—");
+    addDefinition(info,"Items",o.items_summary);
+    addDefinition(info,"Subtotal / total",money(o.order_total,o.currency));
+    addDefinition(info,"Currency",o.currency);
+    addDefinition(info,"Order status",o.order_status);
+    addDefinition(info,"Order record ID",o.id);
+    var customer = $("order-detail-customer"); customer.replaceChildren();
+    addDefinition(customer,"Customer name",o.buyer_name || "—");
+    addDefinition(customer,"Customer email",o.buyer_email || (o.customer_id ? customerEmail(o.customer_id) : "—"));
+    addDefinition(customer,"Customer account ID",o.customer_id || "Guest checkout");
+    addDefinition(customer,"Shipping address",o.shipping_address);
+    var payment = $("order-detail-payment"); payment.replaceChildren();
+    addDefinition(payment,"BTCPay invoice ID",o.btcpay_invoice_id);
+    addDefinition(payment,"Payment status",o.order_status);
+    $("admin-order-detail").classList.remove("nsl-admin-hidden");
+    $("admin-order-detail").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
   function customerEmail(id) {
     var user = snapshot.users.find(function (u) { return u.id === id; });
     return user && user.email ? user.email : "Unknown customer";
@@ -135,6 +161,23 @@
     fill("admin-order-rows", snapshot.orders.map(function (o) {
       return [o.order_number, orderCustomer(o), o.items_summary, o.shipping_address, date(o.created_at), money(o.order_total,o.currency), o.order_status];
     }), "No order records yet.", 7);
+    var orderBody = $("admin-order-rows"); 
+    orderBody.replaceChildren();
+    if (!snapshot.orders.length) {
+      var emptyOrder = document.createElement("tr"), emptyCell = document.createElement("td");
+      emptyCell.colSpan = 7; emptyCell.textContent = "No order records yet."; emptyOrder.appendChild(emptyCell); orderBody.appendChild(emptyOrder);
+    } else {
+      snapshot.orders.forEach(function (o) {
+        var tr = document.createElement("tr");
+        tr.tabIndex = 0; tr.setAttribute("role", "button");
+        tr.setAttribute("aria-label", "Open order " + (o.order_number || ""));
+        tr.className = "nsl-admin-order-row";
+        [o.order_number, orderCustomer(o), o.items_summary, o.shipping_address, date(o.created_at), money(o.order_total,o.currency), o.order_status].forEach(function(v){ cell(tr,v); });
+        tr.addEventListener("click", function(){ showOrder(o.id); });
+        tr.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); showOrder(o.id); } });
+        orderBody.appendChild(tr);
+      });
+    }
     fill("admin-reward-rows", snapshot.rewards.map(function (r) {
       return [customerEmail(r.customer_id), r.reward_type, money(r.reward_value,""), r.reward_status, date(r.issued_at), date(r.expires_at)];
     }), "No reward records yet.", 6);
@@ -221,6 +264,7 @@
   activateAdminSection(window.location.hash.slice(1) || "overview");
   $("customer-search").addEventListener("input",function(){if(snapshot)customerRows();});
   $("close-detail").addEventListener("click",function(){detail.classList.add("nsl-admin-hidden");});
+  $("close-order-detail").addEventListener("click",function(){$("admin-order-detail").classList.add("nsl-admin-hidden");});
   client.auth.getSession().then(function(r){if(r.data.session)loadAdmin(r.data.session);});
   client.auth.onAuthStateChange(function(event,session){if(event==="SIGNED_OUT"){snapshot=null;dashboard.classList.add("nsl-admin-hidden");login.classList.remove("nsl-admin-hidden");}});
 })();
