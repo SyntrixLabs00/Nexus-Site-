@@ -102,3 +102,25 @@
 .nsl-customer-view>.nsl-customer-panel{max-width:900px}
 .nsl-customer-view .nsl-account-form{max-width:560px}
 .nsl-customer-view .nsl-account-form input{width:100%;box-sizing:border-box}
+
+/* Expandable customer order history */
+.nsl-customer-order-list{display:grid;gap:10px}
+.nsl-customer-order{border:1px solid rgba(212,175,55,.18);border-radius:5px;background:rgba(255,255,255,.018);overflow:hidden}
+.nsl-customer-order>summary{display:flex;align-items:center;gap:18px;padding:15px 17px;cursor:pointer;list-style:none}
+.nsl-customer-order>summary::-webkit-details-marker{display:none}
+.nsl-customer-order>summary:after{content:"+";color:#c6a653;font-size:18px;margin-left:4px}
+.nsl-customer-order[open]>summary:after{content:"−"}
+.nsl-customer-order-summary-main{display:grid;gap:5px;min-width:0;flex:1}
+.nsl-customer-order-summary-main strong{color:#e8dfc5;font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.nsl-customer-order-summary-main small{color:#858585;font-size:10px}
+.nsl-customer-order-total{color:#e3c66e;font-size:12px;white-space:nowrap}
+.nsl-customer-order-toggle{color:#a99254;font-size:10px;white-space:nowrap}
+.nsl-customer-order-panel{padding:17px;border-top:1px solid rgba(212,175,55,.13);background:rgba(0,0,0,.2)}
+.nsl-customer-order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin-bottom:14px}
+.nsl-customer-order-detail{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:11px}
+.nsl-customer-order-detail-label{color:#888;flex:0 0 38%}
+.nsl-customer-order-detail-value{color:#ddd;text-align:right;overflow-wrap:anywhere}
+.nsl-customer-order-panel h4{margin:16px 0 7px;color:#c5a957;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.nsl-customer-order-copy{margin:0;color:#d0d0d0;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.nsl-customer-order-note{margin:15px 0 0;padding:11px 13px;border-left:2px solid #a88d4d;background:rgba(212,175,55,.045);color:#bdb39a;font-size:11px;line-height:1.6}
+@media(max-width:600px){.nsl-customer-order>summary{gap:9px;padding:13px 11px}.nsl-customer-order-toggle{font-size:9px}.nsl-customer-order-grid{grid-template-columns:1fr;gap:5px}.nsl-customer-order-panel{padding:13px}}
