@@ -39,7 +39,7 @@ function allowed(request) {
   let host = "";
   try { host = new URL(origin).hostname; } catch (e) { return false; }
   if (host === "nexussequencelabs.com" || host === "www.nexussequencelabs.com") return true;
-  return host.endsWith(".pages.dev") && host.toLowerCase().indexOf("nexus") !== -1;
+  return (host.endsWith(".pages.dev") || host.endsWith(".workers.dev")) && host.toLowerCase().indexOf("nexus") !== -1;
 }
 
 function stateCode(value) {
@@ -117,7 +117,7 @@ export async function onRequestPost(context) {
       buyerCountry: "US"
     },
     checkout: {
-      redirectURL: "https://nexussequencelabs.com/shop/received/",
+      redirectURL: new URL(context.request.url).origin + "/shop/received/",
       expirationMinutes: 60,
       paymentMethods: ["BTC-CHAIN", "XMR-CHAIN"]
     }
