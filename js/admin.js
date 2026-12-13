@@ -172,12 +172,42 @@
     await client.auth.signOut(); snapshot=null; dashboard.classList.add("nsl-admin-hidden"); detail.classList.add("nsl-admin-hidden"); login.classList.remove("nsl-admin-hidden"); $("admin-password").value=""; message("admin-login-message","You have been signed out.","success");
   });
 
-  document.querySelectorAll(".nsl-admin-nav").forEach(function (link) {
+  var adminNavLinks = Array.prototype.slice.call(document.querySelectorAll(".nsl-admin-nav"));
+  var overviewSections = [
+    $("overview"),
+    document.querySelector(".nsl-admin-section-heading"),
+    document.querySelector(".nsl-admin-stats"),
+    $("customers")
+  ];
+  var dataSections = ["admin-orders", "admin-rewards", "admin-marketing"].map(function (id) { return $(id); });
+
+  function activateAdminSection(targetId) {
+    var isDataSection = dataSections.some(function (section) { return section.id === targetId; });
+    overviewSections.forEach(function (section) {
+      if (section) section.classList.toggle("nsl-admin-hidden", isDataSection);
+    });
+    dataSections.forEach(function (section) {
+      section.classList.toggle("nsl-admin-hidden", section.id !== targetId);
+    });
+    if (isDataSection) detail.classList.add("nsl-admin-hidden");
+    adminNavLinks.forEach(function (link) {
+      var active = link.getAttribute("href") === "#" + targetId;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  adminNavLinks.forEach(function (link) {
     link.addEventListener("click", function () {
-      document.querySelectorAll(".nsl-admin-nav").forEach(function (item) { item.classList.remove("is-active"); });
-      link.classList.add("is-active");
+      activateAdminSection(link.getAttribute("href").slice(1));
     });
   });
+  window.addEventListener("hashchange", function () {
+    var targetId = window.location.hash.slice(1);
+    if (targetId) activateAdminSection(targetId);
+  });
+  activateAdminSection(window.location.hash.slice(1) || "overview");
   $("customer-search").addEventListener("input",function(){if(snapshot)customerRows();});
   $("close-detail").addEventListener("click",function(){detail.classList.add("nsl-admin-hidden");});
   client.auth.getSession().then(function(r){if(r.data.session)loadAdmin(r.data.session);});
