@@ -1,1 +1,10 @@
 _worker.js
+.git/
+**/.git/
+.wrangler/
+**/.wrangler/
+.dev.vars*
+.env*
+wrangler.json
+wrangler.jsonc
+wrangler.toml
