@@ -66,7 +66,8 @@ async function adminFulfillment(request, env) {
   }
   return json({ error: "Method not allowed." }, 405);
 }
-\nasync function adminData(request, env) {
+
+async function adminData(request, env) {
   if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
   const auth = request.headers.get("authorization") || "";
   const match = auth.match(/^Bearer\s+(.+)$/i);
@@ -142,7 +143,8 @@ export default {
       if (request.method === "POST") return checkoutPost(context);
       return json({ error: "Method not allowed." }, 405);
     }
-    if (url.pathname === "/api/admin/data") return adminData(request, env);\n    if (url.pathname === "/api/admin/order-fulfillment") return adminFulfillment(request, env);
+    if (url.pathname === "/api/admin/data") return adminData(request, env);
+    if (url.pathname === "/api/admin/order-fulfillment") return adminFulfillment(request, env);
     if (url.pathname.startsWith("/api/admin/")) return json({ error: "Not found." }, 404);
     return env.ASSETS.fetch(request);
   }
