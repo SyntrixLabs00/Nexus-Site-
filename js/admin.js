@@ -9,6 +9,8 @@
   }
   var client = window.supabase.createClient(config.url, config.publishableKey);
   var snapshot = null;
+  var currentSession = null;
+  var currentOrderId = null;
 
   function message(id, text, kind) {
     var el = $(id); if (!el) return;
@@ -126,6 +128,13 @@
     var payment = $("order-detail-payment"); payment.replaceChildren();
     addDefinition(payment,"BTCPay invoice ID",o.btcpay_invoice_id);
     addDefinition(payment,"Payment status",o.order_status);
+    currentOrderId = o.id;
+    $("fulfillment-status").value = o.fulfillment_status || "not_started";
+    $("fulfillment-carrier").value = o.shipping_carrier || "";
+    $("fulfillment-tracking").value = o.tracking_number || "";
+    $("fulfillment-notes").value = o.internal_notes || "";
+    $("order-fulfillment-current").textContent = $("fulfillment-status").selectedOptions[0].textContent;
+    loadFulfillmentHistory(o.id);
     $("admin-order-detail").classList.remove("nsl-admin-hidden");
     $("admin-order-detail").scrollIntoView({behavior:"smooth",block:"start"});
   }
