@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Shop — Nexus Sequence Labs</title>
+  <title>Research Compounds in Stock | Nexus Sequence Labs</title>
   <link rel="canonical" href="https://nexussequencelabs.com/shop/">
-  <meta name="description" content="Research compounds currently in stock at Nexus Sequence Labs. A request opens an email. This page does not take payment. United States shipping only.">
+  <meta name="description" content="Research compounds currently in stock at Nexus Sequence Labs. Bitcoin or Monero, exact invoice amount. United States shipping only. Research use only.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
-    .nsl-note { color:#aaa; margin:0 0 1.25rem; }
+    .nsl-note { color:#aaa; margin:0 0 1rem; font-size:1rem; line-height:1.55; }
     .nsl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; }
     .nsl-card { background:#111; border:1px solid rgba(212,175,55,.28); padding:1.15rem; border-radius:6px; display:flex; flex-direction:column; }
     .nsl-card img { width:100%; height:150px; object-fit:contain; margin-bottom:.75rem; background:#000; }
@@ -59,6 +59,21 @@
     }
     .nsl-coa { display:block; margin-top:.75rem; font-size:.85rem; letter-spacing:.03em; text-transform:uppercase; }
   </style>
+
+  <!-- nsl-seo -->
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="/mark.png">
+  <meta property="og:site_name" content="Nexus Sequence Labs">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research Compounds in Stock | Nexus Sequence Labs">
+  <meta property="og:description" content="Research compounds currently in stock at Nexus Sequence Labs. Bitcoin or Monero, exact invoice amount. United States shipping only. Research use only.">
+  <meta property="og:url" content="https://nexussequencelabs.com/shop/">
+  <meta property="og:image" content="https://nexussequencelabs.com/mark.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Research Compounds in Stock | Nexus Sequence Labs">
+  <meta name="twitter:description" content="Research compounds currently in stock at Nexus Sequence Labs. Bitcoin or Monero, exact invoice amount. United States shipping only. Research use only.">
+  <meta name="twitter:image" content="https://nexussequencelabs.com/mark.png">
 </head>
 <body>
 <script src="/js/age-gate.js"></script>
@@ -86,11 +101,34 @@
 </header>
 <main>
   <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem 1rem;">
-    <h1 class="page-title">Shop</h1>
-    <p class="nsl-note">Research use only. United States shipping only. Shipping is $12 and handling is $5. Both are $0 when the product total is over $250. This page does not take payment.</p>
-<p class="nsl-note">Cap colors and labels may vary from the images shown. The compound, amount, and lot on the certificate identify the material and purity.</p>
+  <p class="nsl-note" style="margin-bottom:.5rem; letter-spacing:.12em; text-transform:uppercase;">
+    Nexus Sequence Labs
+  </p>
+
+  <h1 class="page-title">Shop</h1>
+
+  <h2 style="color:#d4af37; margin:.25rem 0 1rem; font-size:1rem; font-weight:650; text-transform:none; letter-spacing:0; border:0; padding:0; line-height:1.55;">
+    Available Research Compounds
+  </h2>
+
+  <p class="nsl-note">
+    Explore our currently available selection of laboratory research compounds. Each listing provides product identification, listed quantity, and access to compound-specific information and available batch documentation.
+  </p>
+
+  <p class="nsl-note">
+    Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href="mailto:admin@nexussequencelabs.com">Email</a> for more information or order help.
+  </p>
+
+  <p class="nsl-note">
+    <strong style="color:#d4af37;">Shipping &amp; handling:</strong> $10 flat rate. Free on product subtotals over $150.
+  </p>
+
+  <p class="nsl-note" style="margin-bottom:1.5rem;">
+    <strong style="color:#d4af37;">Documentation:</strong> Packaging colors and labels may vary from the images shown. Refer to the applicable product identification and batch-specific Certificate of Analysis for the analytical information reported for that lot.
+  </p>
+
     <div class="nsl-cart" id="cart-box">
-      <h3>Request</h3>
+      <h3>Cart</h3>
       <p id="cart-status" class="nsl-status" aria-live="polite"></p>
       <div id="cart-lines"></div>
       <div id="mail-result"></div>
@@ -215,7 +253,7 @@
 
   <div class="nsl-bar" id="cart-bar">
     <span id="bar-text">Cart empty</span>
-    <button type="button" class="nsl-go" id="bar-jump">View request</button>
+    <button type="button" class="nsl-go" id="bar-jump">View cart</button>
   </div>
 
   
@@ -251,11 +289,18 @@
 
 <script>
 (function () {
-  var SHIPPING = 12;
-  var HANDLING = 5;
-  var FREE_OVER = 250;
+  var SHIPPING = 10;
+  var HANDLING = 0;
+  var FREE_OVER = 150;
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
   var KEY = "nsl-cart";
+  var CODE_ENDS = Date.parse("2026-12-16T04:59:59.000Z");
+  var pendingCode = "";
+  try {
+    var fromUrl = new URLSearchParams(location.search).get("code") || "";
+    if (fromUrl.trim().toUpperCase() === "FIRST10" && Date.now() <= CODE_ENDS) pendingCode = "FIRST10";
+  } catch (e) {}
+  var checkoutOn = false;
   var cart = {};
   var savedOk = true;
   var statusText = "";
@@ -277,6 +322,19 @@
   };
 
   function money(n) { return "$" + n.toFixed(2); }
+  function discountCents(sub, code) {
+    if (String(code || "").trim().toUpperCase() !== "FIRST10") return 0;
+    if (Date.now() > CODE_ENDS) return 0;
+    return Math.round(Math.round(sub * 100) * 10 / 100);
+  }
+  function safeCheckout(url) {
+    try {
+      var u = new URL(url);
+      return u.protocol === "https:" && u.hostname === "btcpay.nexussequencelabs.com";
+    } catch (e) {
+      return false;
+    }
+  }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       if (c === "&") return "&" + "amp;";
@@ -354,7 +412,8 @@
     if (!f) return null;
     return {
       name: f.name.value, email: f.email.value, addr: f.addr.value,
-      city: f.city.value, state: f.state.value, zip: f.zip.value, ruo: f.ruo.checked
+      city: f.city.value, state: f.state.value, zip: f.zip.value,
+      code: f.code ? f.code.value : "", ruo: f.ruo.checked
     };
   }
   function field(label, name, type, value, extra) {
@@ -397,8 +456,7 @@
     });
     lines.push("");
     lines.push("Products (" + t.vials + " vials): " + money(t.sub));
-    lines.push("Shipping: " + money(t.ship) + (t.free ? " (product total is over $250)" : " (flat $12.00, United States)"));
-    lines.push("Handling: " + money(t.hand) + (t.free ? " (product total is over $250)" : " (flat $5.00)"));
+    lines.push("Shipping & handling: " + money(t.ship + t.hand) + (t.free ? " (free on product subtotal over $150)" : " (flat $10.00, United States)"));
     lines.push("Inquiry total: " + money(t.total));
     lines.push("Tax is not included.");
     lines.push("");
@@ -497,14 +555,16 @@
       html += "<button type=\"button\" class=\"nsl-remove\" data-remove=\"" + esc(id) + "\">Remove</button></div></div>";
     });
     html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Handling</span><span>" + money(t.hand) + "</span></div>";
-    html += "<div class=\"nsl-money total\"><span>Inquiry total</span><span>" + money(t.total) + "</span></div>";
-    html += "<p class=\"nsl-why\">Shipping is a flat $12.00 and handling is a flat $5.00 when the product total is $250.00 or less. Both are $0.00 when the product total is over $250.00. That cutoff uses the product total only. Tax is not calculated here. <a href=\"/shipping/\">Shipping policy</a></p>";
+    html += "<div class=\"nsl-money\"><span>Shipping &amp; handling</span><span>" + money(t.ship + t.hand) + "</span></div>";
+    var off = discountCents(t.sub, formCode(kept)) / 100;
+    if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
+    var due = t.total - off;
+    html += "<div class=\"nsl-money total\"><span>" + (checkoutOn ? "Pay this" : "Total") + "</span><span>" + money(due) + "</span></div>";
+    html += "<p class=\"nsl-why\">Free shipping on product subtotals over $150.</p>";
     if (t.free) {
-      html += "<p class=\"nsl-push\">Shipping and handling are $0.00 on this request because the product total is over $250.00.</p>";
+      html += "<p class=\"nsl-push\">Free shipping on this order.</p>";
     } else {
-      html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more in product to make shipping and handling $0.00.</p>";
+      html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more for free shipping.</p>";
     }
     if (!savedOk) html += "<p class=\"nsl-error\">This browser could not save the request. It will be lost if you leave this page.</p>";
     var form = kept || {};
@@ -515,14 +575,18 @@
     html += field("Street address", "addr", "text", form.addr, "autocomplete=\"street-address\" maxlength=\"120\" required");
     html += "<div class=\"nsl-two\">" + field("City", "city", "text", form.city, "autocomplete=\"address-level2\" maxlength=\"60\" required") + field("State", "state", "text", form.state, "autocomplete=\"address-level1\" maxlength=\"30\" required") + "</div>";
     html += field("ZIP code", "zip", "text", form.zip, "autocomplete=\"postal-code\" inputmode=\"numeric\" maxlength=\"10\" required");
+    html += field("Code, optional", "code", "text", kept ? form.code : pendingCode, "autocomplete=\"off\" maxlength=\"20\"");
     html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
     html += "<div id=\"form-error\" role=\"alert\"></div>";
-    html += "<div class=\"nsl-actions\"><button class=\"nsl-go\" type=\"submit\">Email this inquiry</button><button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear request</button></div>";
-    html += "<p class=\"nsl-fine\">Emailing this inquiry does not take payment and does not mean the order is accepted. Nexus Sequence Labs accepts an order only in a separate written reply. <a href=\"/payment/\">Payment policy</a></p>";
-    html += "<p class=\"nsl-fine\">Your name, email, and address are not saved on this website. They are placed only in the email you choose to send. The item list stays in this browser until you clear it. <a href=\"/privacy/\">Privacy policy</a></p>";
+    html += "<div class=\"nsl-actions\">";
+    if (checkoutOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-crypto\">Continue to secure checkout</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Contact for assistance</button>";
+    else html += "<button class=\"nsl-go\" type=\"submit\">Contact for assistance</button>";
+    html += "<button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
+    html += "<p class=\"nsl-fine\">Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href=\"mailto:admin@nexussequencelabs.com\">Email</a> for more information or order help.</p>";
+    html += "<p class=\"nsl-fine\">The item list stays in this browser until you clear it. Your name and address are sent only when you pay or email. <a href=\"/privacy/\">Privacy policy</a></p>";
     html += "</form>";
     box.innerHTML = html;
-    bar.textContent = t.vials + (t.vials === 1 ? " vial · " : " vials · ") + money(t.total) + " inquiry total";
+    bar.textContent = t.vials + (t.vials === 1 ? " vial · " : " vials · ") + money(due);
     var live = statusText;
     if (!savedOk) live = (live ? live + " " : "") + "This browser could not save the request.";
     status.textContent = live;
@@ -537,40 +601,103 @@
     };
     document.getElementById("order-form").onsubmit = function (ev) {
       ev.preventDefault();
-      var f = ev.target;
-      var now = totals();
-      var found = problems(f);
-      var error = document.getElementById("form-error");
-      ["name", "email", "addr", "city", "state", "zip"].forEach(function (name) {
-        f[name].removeAttribute("aria-invalid");
-      });
-      if (!now.ids.length) {
-        error.innerHTML = "<p class=\"nsl-error\">Add at least one compound before sending an inquiry.</p>";
-        return;
-      }
-      if (found.length) {
-        error.innerHTML = "<p class=\"nsl-error\">" + esc(found[0][1]) + "</p>";
-        var input = f[found[0][0]];
-        if (input && input.focus) {
-          if (input.setAttribute) input.setAttribute("aria-invalid", "true");
-          input.focus();
-        }
-        return;
-      }
-      error.innerHTML = "";
-      var body = inquiryText(now, f);
-      var href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research inquiry") + "&body=" + encodeURIComponent(body);
-      var tooLong = href.length > 1800;
-      if (!tooLong) {
-        var link = document.createElement("a");
-        link.href = href;
-        link.style.display = "none";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-      }
-      showDraft(body, href, tooLong);
+      if (checkoutOn) sendCryptoCheckout(ev.target);
+      else sendEmail(ev.target);
     };
+    var emailBtn = document.getElementById("email-instead");
+    if (emailBtn) emailBtn.onclick = function () { sendEmail(document.getElementById("order-form")); };
+  }
+  function formCode(form) {
+    return form && form.code ? form.code : "";
+  }
+  function ready(f) {
+    var now = totals();
+    var found = problems(f);
+    var error = document.getElementById("form-error");
+    ["name", "email", "addr", "city", "state", "zip"].forEach(function (name) {
+      f[name].removeAttribute("aria-invalid");
+    });
+    if (!now.ids.length) {
+      error.innerHTML = "<p class=\"nsl-error\">Add at least one compound first.</p>";
+      return null;
+    }
+    if (found.length) {
+      error.innerHTML = "<p class=\"nsl-error\">" + esc(found[0][1]) + "</p>";
+      var input = f[found[0][0]];
+      if (input && input.focus) {
+        if (input.setAttribute) input.setAttribute("aria-invalid", "true");
+        input.focus();
+      }
+      return null;
+    }
+    error.innerHTML = "";
+    return now;
+  }
+  function sendEmail(f) {
+    var now = ready(f);
+    if (!now) return;
+    var body = inquiryText(now, f);
+    var href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research inquiry") + "&body=" + encodeURIComponent(body);
+    var tooLong = href.length > 1800;
+    if (!tooLong) {
+      var link = document.createElement("a");
+      link.href = href;
+      link.style.display = "none";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+    showDraft(body, href, tooLong);
+  }
+  function payError(code) {
+    if (code === "bad_address") return "Check the name, email, and U.S. address. Nothing has been paid.";
+    if (code === "bad_code") return "That code is not active. Nothing has been paid.";
+    if (code === "bad_cart") return "The cart could not be priced. Refresh the page. Nothing has been paid.";
+    if (code === "not_configured") return "Crypto checkout is not available right now. Contact us for assistance. Nothing has been paid.";
+    return "Crypto checkout did not open. Nothing has been paid. Contact us for assistance.";
+  }
+  function sendCryptoCheckout(f) {
+    var now = ready(f);
+    if (!now) return;
+    var btn = document.getElementById("pay-crypto");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Opening secure checkout...";
+    }
+    var items = now.ids.map(function (id) { return { id: id, qty: cart[id].qty }; });
+    fetch("/api/checkout", {
+      method: "POST",
+      headers: { "content-type": "application/json", "accept": "application/json" },
+      body: JSON.stringify({
+        items: items,
+        code: f.code.value,
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        addr: f.addr.value.trim(),
+        city: f.city.value.trim(),
+        state: f.state.value.trim(),
+        zip: f.zip.value.trim()
+      })
+    }).then(function (r) {
+      return r.json().then(function (d) { return { status: r.status, data: d || {} }; }, function () { return { status: r.status, data: {} }; });
+    }).then(function (res) {
+      if (res.status === 200 && safeCheckout(res.data.checkoutLink)) {
+        window.location.href = res.data.checkoutLink;
+        return;
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Continue to secure checkout";
+      }
+      if (res.data.error === "not_configured") checkoutOn = false;
+      document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(payError(res.data.error)) + "</p>";
+    }).catch(function () {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Continue to secure checkout";
+      }
+      document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(payError("")) + "</p>";
+    });
   }
   function setQty(id, qty) {
     if (!cart[id]) return;
@@ -627,6 +754,10 @@
     render();
   });
   document.getElementById("cart-lines").addEventListener("change", function (ev) {
+    if (ev.target.name === "code") {
+      render();
+      return;
+    }
     var id = ev.target.getAttribute("data-cart-qty");
     if (!id || !cart[id]) return;
     var name = cart[id].name;
@@ -650,6 +781,16 @@
     statusText = "Request updated from another tab.";
     render();
   });
+  fetch("/api/checkout", { headers: { "accept": "application/json" } }).then(function (r) {
+    return r.json();
+  }).then(function (d) {
+    var next = !!(d && d.enabled);
+    if (next === checkoutOn) return;
+    checkoutOn = next;
+    var form = document.getElementById("order-form");
+    if (form && form.contains(document.activeElement)) return;
+    render();
+  }).catch(function () {});
   load();
   render();
 })();
