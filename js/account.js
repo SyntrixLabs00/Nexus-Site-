@@ -61,72 +61,120 @@
     } else {
       var list = document.createElement("div");
       list.className = "nsl-customer-order-list";
-      function addDetail(parent, label, value) {
+      function node(tag, className, value) {
+        var el = document.createElement(tag);
+        if (className) el.className = className;
+        if (value !== undefined && value !== null) el.textContent = String(value);
+        return el;
+      }
+      function detail(parent, label, value) {
         if (value === null || value === undefined || String(value).trim() === "") return;
-        var row = document.createElement("div");
-        row.className = "nsl-customer-order-detail";
-        var name = document.createElement("span"); name.className = "nsl-customer-order-detail-label"; name.textContent = label;
-        var content = document.createElement("span"); content.className = "nsl-customer-order-detail-value"; content.textContent = String(value);
-        row.append(name, content); parent.appendChild(row);
+        var row = node("div", "nsl-customer-order-detail");
+        row.append(node("span", "nsl-customer-order-detail-label", label), node("span", "nsl-customer-order-detail-value", value));
+        parent.appendChild(row);
       }
-      function paymentLabel(status) {
-        var labels = { pending: "Awaiting payment", paid: "Payment received", processing: "Payment received", shipped: "Payment received", completed: "Payment received", cancelled: "Cancelled — payment was not completed", refunded: "Refunded" };
-        return labels[String(status || "").toLowerCase()] || "Status: " + String(status || "Unavailable");
+      function paymentText(status) {
+        var labels = { pending: "Awaiting payment", paid: "Payment received", processing: "Payment received", shipped: "Payment received", completed: "Payment received", cancelled: "Payment not completed", refunded: "Refunded" };
+        return labels[String(status || "").toLowerCase()] || "Status unavailable";
       }
-      function fulfillmentLabel(status) {
+      function fulfillmentText(status) {
         var labels = { not_started: "Not yet started", processing: "Processing", shipped: "Shipped", completed: "Completed", on_hold: "On hold" };
         return labels[String(status || "not_started").toLowerCase()] || "Not yet started";
       }
+      function addTimeline(parent, orderStatus, fulfillmentStatus) {
+        var cancelled = String(orderStatus || "").toLowerCase() === "cancelled";
+        var paid = ["paid", "processing", "shipped", "completed"].indexOf(String(orderStatus || "").toLowerCase()) !== -1;
+        var fulfillment = String(fulfillmentStatus || "not_started").toLowerCase();
+        var shipped = fulfillment === "shipped" || fulfillment === "completed";
+        var completed = fulfillment === "completed";
+        var timeline = node("div", "nsl-order-timeline" + (cancelled ? " is-cancelled" : ""));
+        timeline.appendChild(node("h4", "nsl-order-section-title", cancelled ? "Order outcome" : "Order progress"));
+        if (cancelled) {
+          var stop = node("div", "nsl-order-cancelled-step");
+          stop.append(node("span", "nsl-order-step-mark", "×"), node("span", "", "Order cancelled"));
+          timeline.appendChild(stop);
+          timeline.appendChild(node("p", "nsl-order-timeline-note", "Payment was not completed, so this order will not be fulfilled or shipped."));
+        } else {
+          var steps = [
+            { label: "Order placed", done: true },
+            { label: "Payment confirmed", done: paid },
+            { label: "Processing", done: ["processing", "shipped", "completed"].indexOf(fulfillment) !== -1 },
+            { label: "Shipped", done: shipped },
+            { label: "Completed", done: completed }
+          ];
+          var track = node("div", "nsl-order-steps");
+          steps.forEach(function (step, index) {
+            var item = node("div", "nsl-order-step" + (step.done ? " is-done" : ""));
+            item.append(node("span", "nsl-order-step-dot", step.done ? "✓" : String(index + 1)), node("span", "nsl-order-step-label", step.label));
+            track.appendChild(item);
+          });
+          timeline.appendChild(track);
+        }
+        parent.appendChild(timeline);
+      }
       orders.data.forEach(function (o) {
-        var card = document.createElement("details");
-        card.className = "nsl-customer-order";
-        var summary = document.createElement("summary");
-        var main = document.createElement("span"); main.className = "nsl-customer-order-summary-main";
-        var number = document.createElement("strong"); number.textContent = o.order_number || "Order";
-        var date = document.createElement("small"); date.textContent = o.created_at ? new Date(o.created_at).toLocaleDateString() : "Date unavailable";
-        main.append(number, date);
-        var total = document.createElement("strong"); total.className = "nsl-customer-order-total";
-        total.textContent = Number(o.order_total || 0).toFixed(2) + " " + (o.currency || "USD");
-        var toggle = document.createElement("span"); toggle.className = "nsl-customer-order-toggle"; toggle.textContent = "View details";
-        summary.append(main, total, toggle);
+        var status = String(o.order_status || "pending").toLowerCase();
+        var cancelled = status === "cancelled";
+        var card = node("details", "nsl-customer-order" + (cancelled ? " is-cancelled" : ""));
+        var summary = node("summary", "nsl-customer-order-summary");
+        var identity = node("span", "nsl-customer-order-identity");
+        identity.append(node("span", "nsl-order-kicker", "ORDER REFERENCE"), node("strong", "nsl-customer-order-number", o.order_number || "Order"));
+        identity.appendChild(node("small", "nsl-customer-order-date", o.created_at ? "Placed " + new Date(o.created_at).toLocaleDateString() : "Date unavailable"));
+        var amount = node("span", "nsl-customer-order-amount");
+        amount.append(node("small", "", "ORDER TOTAL"), node("strong", "", Number(o.order_total || 0).toFixed(2) + " " + (o.currency || "USD")));
+        var state = node("span", "nsl-order-state " + (cancelled ? "state-cancelled" : status === "paid" ? "state-paid" : "state-pending"), cancelled ? "Cancelled" : status === "paid" ? "Paid" : status === "refunded" ? "Refunded" : "Pending");
+        var action = node("span", "nsl-customer-order-toggle", "View order");
+        summary.append(identity, amount, state, action);
         card.appendChild(summary);
-        var panel = document.createElement("div"); panel.className = "nsl-customer-order-panel";
-        var grid = document.createElement("div"); grid.className = "nsl-customer-order-grid";
-        addDetail(grid, "Order number", o.order_number);
-        addDetail(grid, "Order date", o.created_at ? new Date(o.created_at).toLocaleString() : "");
-        addDetail(grid, "Payment status", paymentLabel(o.order_status));
-        addDetail(grid, "Fulfillment status", fulfillmentLabel(o.fulfillment_status));
-        addDetail(grid, "Order total", Number(o.order_total || 0).toFixed(2) + " " + (o.currency || "USD"));
-        panel.appendChild(grid);
+
+        var panel = node("div", "nsl-customer-order-panel");
+        var top = node("div", "nsl-order-panel-heading");
+        top.append(node("span", "nsl-order-kicker", "ORDER DETAILS"), node("span", "nsl-order-panel-reference", o.order_number || ""));
+        panel.appendChild(top);
+        addTimeline(panel, status, o.fulfillment_status);
+
+        var columns = node("div", "nsl-order-detail-columns");
+        var purchase = node("section", "nsl-order-detail-card");
+        purchase.appendChild(node("h4", "nsl-order-section-title", "Purchase summary"));
+        detail(purchase, "Order number", o.order_number);
+        detail(purchase, "Date placed", o.created_at ? new Date(o.created_at).toLocaleString() : "");
+        detail(purchase, "Payment status", paymentText(status));
+        detail(purchase, "Order total", Number(o.order_total || 0).toFixed(2) + " " + (o.currency || "USD"));
         if (o.items_summary) {
-          var itemsHeading = document.createElement("h4"); itemsHeading.textContent = "Items ordered"; panel.appendChild(itemsHeading);
-          var items = document.createElement("p"); items.className = "nsl-customer-order-copy"; items.textContent = o.items_summary; panel.appendChild(items);
+          purchase.appendChild(node("h5", "nsl-order-subheading", "Items ordered"));
+          purchase.appendChild(node("p", "nsl-customer-order-copy", o.items_summary));
         }
-        if (o.shipping_address) {
-          var shippingHeading = document.createElement("h4"); shippingHeading.textContent = "Shipping address"; panel.appendChild(shippingHeading);
-          var address = document.createElement("p"); address.className = "nsl-customer-order-copy"; address.textContent = o.shipping_address; panel.appendChild(address);
-        }
+        columns.appendChild(purchase);
+
+        var delivery = node("section", "nsl-order-detail-card");
+        delivery.appendChild(node("h4", "nsl-order-section-title", "Delivery"));
+        detail(delivery, "Fulfillment", fulfillmentText(o.fulfillment_status));
+        if (o.shipping_address) delivery.appendChild(node("p", "nsl-customer-order-copy nsl-order-address", o.shipping_address));
+        else delivery.appendChild(node("p", "nsl-order-muted", "Shipping information will appear here when available."));
         if (o.shipping_carrier || o.tracking_number) {
-          var shippingStatus = document.createElement("h4"); shippingStatus.textContent = "Shipment tracking"; panel.appendChild(shippingStatus);
-          addDetail(panel, "Carrier", o.shipping_carrier);
-          addDetail(panel, "Tracking number", o.tracking_number);
+          delivery.appendChild(node("h5", "nsl-order-subheading", "Tracking information"));
+          detail(delivery, "Carrier", o.shipping_carrier);
+          detail(delivery, "Tracking number", o.tracking_number);
         }
-        var note = document.createElement("p"); note.className = "nsl-customer-order-note";
-        note.textContent = String(o.order_status || "").toLowerCase() === "cancelled"
-          ? "This order was cancelled because payment was not completed. No shipment will be sent for this order."
-          : String(o.order_status || "").toLowerCase() === "pending"
-            ? "This order is awaiting payment confirmation. Order processing begins after payment is confirmed."
-            : "Order information reflects the latest status recorded by Nexus Sequence Labs.";
+        columns.appendChild(delivery);
+        panel.appendChild(columns);
+
+        var note = node("p", "nsl-customer-order-note");
+        note.textContent = cancelled
+          ? "This invoice expired or was invalidated before payment was completed. No shipment will be sent for this order."
+          : status === "pending"
+            ? "Your order is awaiting payment confirmation. Fulfillment begins after payment is confirmed."
+            : "This information reflects the latest order and fulfillment status recorded by Nexus Sequence Labs.";
         panel.appendChild(note);
         card.appendChild(panel);
         card.addEventListener("toggle", function () {
-          toggle.textContent = card.open ? "Hide details" : "View details";
+          action.textContent = card.open ? "Close details" : "View order";
         });
         list.appendChild(card);
       });
       orderBox.replaceChildren(list);
     }
-    var rewards = await client.from("customer_rewards").select("reward_type,reward_value,reward_status,issued_at,expires_at").order("issued_at", { ascending: false }).limit(25);
+        var rewards = await client.from("customer_rewards").select("reward_type,reward_value,reward_status,issued_at,expires_at").order("issued_at", { ascending: false }).limit(25);
     var rewardBox = $("nsl-rewards-list");
     if (rewards.error) {
       rewardBox.textContent = "Rewards information is temporarily unavailable.";
