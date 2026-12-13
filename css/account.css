@@ -93,3 +93,12 @@
 .nsl-customer-footer{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:15px;border-top:1px solid rgba(212,175,55,.13);color:#686868;font-size:8px;letter-spacing:.14em}
 @media(max-width:1050px){.nsl-account-dashboard{grid-template-columns:205px minmax(0,1fr)}.nsl-customer-sidebar{padding-inline:12px}.nsl-customer-content{padding-top:30px}}
 @media(max-width:760px){.nsl-account-dashboard{display:block}.nsl-customer-sidebar{padding:14px 16px;border-right:0;border-bottom:1px solid rgba(212,175,55,.18)}.nsl-customer-brand{padding:0 3px 12px}.nsl-customer-brand img{width:30px;height:30px}.nsl-customer-side-label,.nsl-customer-sidebar-bottom .nsl-customer-secure{display:none}.nsl-customer-nav{display:inline-flex;padding:8px 10px;margin:9px 2px 0 0;font-size:10px}.nsl-customer-sidebar-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 2px 0}.nsl-customer-sidebar-bottom .nsl-account-button{width:auto}.nsl-customer-topbar{align-items:flex-start;flex-direction:column;gap:8px}.nsl-customer-content{padding:25px 15px}.nsl-customer-summary{grid-template-columns:1fr}.nsl-customer-panels{grid-template-columns:1fr}.nsl-customer-panel-wide{grid-column:auto}.nsl-customer-panel{padding:16px}.nsl-account-data{min-width:560px}.nsl-customer-panel-wide{overflow:hidden}}
+
+/* Each customer navigation item opens one clean, independent workspace view. */
+.nsl-customer-view{display:none;min-width:0}
+.nsl-customer-view.is-active{display:block}
+.nsl-customer-view-heading{margin:4px 0 22px}
+.nsl-customer-view-heading h2{font-size:clamp(23px,2.5vw,30px);font-weight:500;letter-spacing:-.03em;color:#f1eee6;margin:7px 0 5px}
+.nsl-customer-view>.nsl-customer-panel{max-width:900px}
+.nsl-customer-view .nsl-account-form{max-width:560px}
+.nsl-customer-view .nsl-account-form input{width:100%;box-sizing:border-box}
