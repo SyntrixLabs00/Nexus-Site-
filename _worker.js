@@ -1,3 +1,5 @@
+import { onRequestGet as checkoutGet, onRequestPost as checkoutPost } from "./functions/api/checkout.js";
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store, no-cache, must-revalidate, private",
@@ -24,13 +26,13 @@ async function supabaseJson(url, key, bearer) {
 async function adminData(request, env) {
   if (request.method !== "GET") return json({ error: "Method not allowed." }, 405);
   const auth = request.headers.get("authorization") || "";
-  const match = auth.match(/^Bearer\s+(.+)$/i);
+  const match = auth.match(/^Bearer\\s+(.+)$/i);
   if (!match) return json({ error: "Sign-in required." }, 401);
   if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY || !env.SUPABASE_SERVICE_ROLE_KEY) {
     return json({ error: "Admin service is not configured yet." }, 503);
   }
 
-  const base = env.SUPABASE_URL.replace(/\/$/, "");
+  const base = env.SUPABASE_URL.replace(/\\/$/, "");
   let user;
   try {
     user = await supabaseJson(base + "/auth/v1/user", env.SUPABASE_PUBLISHABLE_KEY, match[1]);
@@ -87,6 +89,12 @@ async function adminData(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/checkout") {
+      const context = { request, env };
+      if (request.method === "GET") return checkoutGet(context);
+      if (request.method === "POST") return checkoutPost(context);
+      return json({ error: "Method not allowed." }, 405);
+    }
     if (url.pathname === "/api/admin/data") return adminData(request, env);
     if (url.pathname.startsWith("/api/admin/")) return json({ error: "Not found." }, 404);
     return env.ASSETS.fetch(request);
