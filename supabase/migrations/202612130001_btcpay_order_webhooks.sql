@@ -59,7 +59,7 @@ begin
     raise exception 'Invalid buyer email';
   end if;
 
-  insert into public.customer_orders (
+  insert into public.customer_orders as existing (
     customer_id, order_number, order_total, currency, order_status,
     buyer_email, buyer_name, shipping_address, items_summary, btcpay_invoice_id
   ) values (
@@ -70,7 +70,7 @@ begin
     order_total = excluded.order_total,
     currency = excluded.currency,
     order_status = case
-      when public.customer_orders.order_status = 'paid' then 'paid'
+      when existing.order_status = 'paid' then 'paid'
       else excluded.order_status
     end,
     buyer_email = excluded.buyer_email,
