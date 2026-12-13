@@ -27,10 +27,10 @@ async function supabaseJson(url, key, bearer) {
 
 async function verifiedAdmin(request, env) {
   const auth = request.headers.get("authorization") || "";
-  const match = auth.match(/^Bearer\\s+(.+)$/i);
+  const match = auth.match(/^Bearer\s+(.+)$/i);
   if (!match) return { error: json({ error: "Sign-in required." }, 401) };
   if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY || !env.SUPABASE_SERVICE_ROLE_KEY) return { error: json({ error: "Admin service is not configured yet." }, 503) };
-  const base = env.SUPABASE_URL.replace(/\\/$/, "");
+  const base = env.SUPABASE_URL.replace(/\/$/, "");
   let user;
   try { user = await supabaseJson(base + "/auth/v1/user", env.SUPABASE_PUBLISHABLE_KEY, match[1]); }
   catch (e) { return { error: json({ error: "Your session could not be verified. Please sign in again." }, 401) }; }
