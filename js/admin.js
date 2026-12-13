@@ -214,11 +214,87 @@
       $("stat-optins").textContent=currentOptInCount();
       customerRows();
       renderGlobalRecords();
-      message("admin-message","Protected records loaded. This dashboard is currently read-only.","success");
+      message("admin-message","Protected records loaded. Order fulfillment can be managed from each order record.","success");
     } catch(e) {
       message("admin-message","Could not load customer records. Please refresh and try again.","error");
     }
   }
+
+  function fulfillmentLabel(value) {
+    return ({not_started:"Not started",processing:"Processing",shipped:"Shipped",completed:"Completed",on_hold:"On hold"})[value] || value || "Not started";
+  }
+  async function loadFulfillmentHistory(orderId) {
+    var box = $("fulfillment-history");
+    box.textContent = "Loading activity…";
+    try {
+      var sessionResult = await client.auth.getSession();
+      var session = sessionResult.data && sessionResult.data.session;
+      if (!session) throw new Error("Sign in again to view activity.");
+      var response = await fetch("/api/admin/order-fulfillment?id=" + encodeURIComponent(orderId), {
+        headers: { Authorization: "Bearer " + session.access_token }, cache: "no-store"
+      });
+      var data = await response.json().catch(function(){ return {}; });
+      if (!response.ok) throw new Error(data.error || "History unavailable.");
+      if (currentOrderId !== orderId) return;
+      box.replaceChildren();
+      if (!data.events || !data.events.length) { box.textContent = "No changes recorded."; return; }
+      data.events.forEach(function(event) {
+        var article = document.createElement("article");
+        var heading = document.createElement("strong");
+        heading.textContent = new Date(event.created_at).toLocaleString() + " · Fulfillment updated";
+        article.appendChild(heading);
+        var oldValues = event.old_values || {}, newValues = event.new_values || {};
+        ["fulfillment_status","shipping_carrier","tracking_number","internal_notes"].forEach(function(key) {
+          if ((oldValues[key] || "") === (newValues[key] || "")) return;
+          var line = document.createElement("p");
+          var label = ({fulfillment_status:"Status",shipping_carrier:"Carrier",tracking_number:"Tracking",internal_notes:"Internal note"})[key];
+          var before = key === "fulfillment_status" ? fulfillmentLabel(oldValues[key]) : (oldValues[key] || "—");
+          var after = key === "fulfillment_status" ? fulfillmentLabel(newValues[key]) : (newValues[key] || "—");
+          line.textContent = label + ": " + before + " → " + after;
+          article.appendChild(line);
+        });
+        box.appendChild(article);
+      });
+    } catch (error) {
+      box.textContent = error.message || "History unavailable.";
+    }
+  }
+  async function saveFulfillment() {
+    if (!currentOrderId) return;
+    var button = $("save-fulfillment");
+    button.disabled = true;
+    message("fulfillment-message","Saving fulfillment changes…","info");
+    try {
+      var sessionResult = await client.auth.getSession();
+      var session = sessionResult.data && sessionResult.data.session;
+      if (!session) throw new Error("Your session expired. Sign in again.");
+      var response = await fetch("/api/admin/order-fulfillment", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + session.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          order_id: currentOrderId,
+          fulfillment_status: $("fulfillment-status").value,
+          shipping_carrier: $("fulfillment-carrier").value.trim(),
+          tracking_number: $("fulfillment-tracking").value.trim(),
+          internal_notes: $("fulfillment-notes").value
+        })
+      });
+      var data = await response.json().catch(function(){ return {}; });
+      if (!response.ok) throw new Error(data.error || "Fulfillment could not be saved.");
+      var order = data.order;
+      var existing = snapshot.orders.find(function(item){ return item.id === currentOrderId; });
+      if (existing) Object.assign(existing, order);
+      $("order-fulfillment-current").textContent = fulfillmentLabel(order.fulfillment_status);
+      message("fulfillment-message","Fulfillment changes saved.","success");
+      await loadFulfillmentHistory(currentOrderId);
+      renderGlobalRecords();
+    } catch (error) {
+      message("fulfillment-message",error.message || "Fulfillment could not be saved.","error");
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   $("admin-login-form").addEventListener("submit",async function(e){
     e.preventDefault();
     var button=this.querySelector("button"); button.disabled=true;
@@ -270,7 +346,9 @@
   activateAdminSection(window.location.hash.slice(1) || "overview");
   $("customer-search").addEventListener("input",function(){if(snapshot)customerRows();});
   $("close-detail").addEventListener("click",function(){detail.classList.add("nsl-admin-hidden");});
-  $("close-order-detail").addEventListener("click",function(){$("admin-order-detail").classList.add("nsl-admin-hidden");});
+  $("close-order-detail").addEventListener("click",function(){currentOrderId=null;$("admin-order-detail").classList.add("nsl-admin-hidden");});
+  $("save-fulfillment").addEventListener("click",saveFulfillment);
+  $("fulfillment-status").addEventListener("change",function(){$("order-fulfillment-current").textContent=fulfillmentLabel(this.value);});
   client.auth.getSession().then(function(r){if(r.data.session)loadAdmin(r.data.session);});
   client.auth.onAuthStateChange(function(event,session){if(event==="SIGNED_OUT"){snapshot=null;dashboard.classList.add("nsl-admin-hidden");login.classList.remove("nsl-admin-hidden");}});
 })();
