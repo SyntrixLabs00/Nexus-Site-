@@ -688,7 +688,11 @@
         btn.textContent = "Continue to secure checkout";
       }
       if (res.data.error === "not_configured") checkoutOn = false;
-      document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(payError(res.data.error)) + "</p>";
+      var message = payError(res.data.error);
+      if (res.data.error === "btcpay_rejected") message = "BTCPay rejected the invoice (HTTP " + Number(res.data.status || 0) + "): " + String(res.data.detail || "No detail returned.");
+      if (res.data.error === "checkout_exception") message = "Checkout connection error: " + String(res.data.detail || "Unknown network error.");
+      if (res.data.error === "invalid_btcpay_response") message = "BTCPay responded, but did not return a usable checkout link.";
+      document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(message) + " Nothing has been paid.</p>";
     }).catch(function () {
       if (btn) {
         btn.disabled = false;
