@@ -139,20 +139,27 @@ export async function onRequestPost(context) {
       signal: AbortSignal.timeout(12000)
     });
     if (!response.ok) {
-      const detail = await response.text().catch(function () { return ""; });
-      console.error("BTCPay invoice request failed", response.status, detail.slice(0, 1200));
-      return json({ error: "checkout_failed" }, 502);
+      const raw = await response.text().catch(function () { return ""; });
+      console.error("BTCPay invoice request failed", response.status, raw.slice(0, 1200));
+      let detail = "BTCPay rejected the invoice request.";
+      try {
+        const parsed = JSON.parse(raw);
+        detail = String(parsed.message || parsed.error || parsed.detail || detail);
+      } catch (e) {}
+      detail = detail.replace(/[<>\r\n]/g, " ").replace(/(?:token|authorization|api[_ -]?key)\s*[:=]?\s*\S+/ig, "[redacted]").slice(0, 220);
+      return json({ error: "btcpay_rejected", status: response.status, detail: detail }, 502);
     }
     result = await response.json();
   } catch (e) {
-    console.error("BTCPay invoice request exception", e && e.message ? e.message : "unknown");
-    return json({ error: "checkout_failed" }, 502);
+    const message = String(e && e.message ? e.message : "unknown").replace(/[<>\r\n]/g, " ").slice(0, 180);
+    console.error("BTCPay invoice request exception", message);
+    return json({ error: "checkout_exception", detail: message }, 502);
   }
 
   const link = checkoutLink(result && result.checkoutLink);
   if (!link) {
     console.error("BTCPay invoice response missing valid checkoutLink", JSON.stringify(result || {}).slice(0, 1200));
-    return json({ error: "checkout_failed" }, 502);
+    return json({ error: "invalid_btcpay_response" }, 502);
   }
   return json({ checkoutLink: link, total: dollars(priced.total) }, 200);
 }
