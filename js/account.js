@@ -145,6 +145,25 @@
     else { showAuth(); switchMode("signin"); showMessage("nsl-auth-message", "You have been signed out.", "success"); }
   });
 
+  var accountNavLinks = Array.prototype.slice.call(document.querySelectorAll(".nsl-customer-nav"));
+  function activateAccountNav() {
+    var target = window.location.hash || "#account-overview";
+    accountNavLinks.forEach(function (link) {
+      var active = link.getAttribute("href") === target;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  accountNavLinks.forEach(function (link) {
+    link.addEventListener("click", function () {
+      accountNavLinks.forEach(function (item) { item.classList.remove("is-active"); });
+      link.classList.add("is-active");
+    });
+  });
+  window.addEventListener("hashchange", activateAccountNav);
+  activateAccountNav();
+
   client.auth.onAuthStateChange(function (event, session) {
     if (event === "PASSWORD_RECOVERY") { recoveryMode=true; showAuth(); switchMode("reset"); }
     else if (session && session.user) showDashboard(session.user);
