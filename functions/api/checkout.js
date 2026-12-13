@@ -108,6 +108,10 @@ export async function onRequestPost(context) {
     metadata: {
       orderId: orderId,
       itemDesc: itemDesc.slice(0, 400),
+      productSubtotal: dollars(priced.sub),
+      discount: dollars(priced.discount),
+      shippingAndHandling: dollars(priced.ship + priced.hand),
+      orderTotal: dollars(priced.total),
       buyerName: who.name,
       buyerEmail: who.email,
       buyerAddress1: who.addr,
