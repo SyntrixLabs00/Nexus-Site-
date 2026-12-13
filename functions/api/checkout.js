@@ -123,7 +123,6 @@ export async function onRequestPost(context) {
     checkout: {
       redirectURL: new URL(context.request.url).origin + "/shop/received/",
       expirationMinutes: 60,
-      paymentMethods: ["BTC-CHAIN", "XMR-CHAIN"]
     }
   };
 
@@ -139,13 +138,21 @@ export async function onRequestPost(context) {
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(12000)
     });
-    if (!response.ok) return json({ error: "checkout_failed" }, 502);
+    if (!response.ok) {
+      const detail = await response.text().catch(function () { return ""; });
+      console.error("BTCPay invoice request failed", response.status, detail.slice(0, 1200));
+      return json({ error: "checkout_failed" }, 502);
+    }
     result = await response.json();
   } catch (e) {
+    console.error("BTCPay invoice request exception", e && e.message ? e.message : "unknown");
     return json({ error: "checkout_failed" }, 502);
   }
 
   const link = checkoutLink(result && result.checkoutLink);
-  if (!link) return json({ error: "checkout_failed" }, 502);
+  if (!link) {
+    console.error("BTCPay invoice response missing valid checkoutLink", JSON.stringify(result || {}).slice(0, 1200));
+    return json({ error: "checkout_failed" }, 502);
+  }
   return json({ checkoutLink: link, total: dollars(priced.total) }, 200);
 }
