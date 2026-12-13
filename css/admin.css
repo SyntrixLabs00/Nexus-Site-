@@ -94,3 +94,10 @@
 /* Dedicated read-only data sections for admin navigation */
 .nsl-admin-data-panel{margin-top:22px;scroll-margin-top:24px}
 .nsl-admin-data-panel:target{border-color:rgba(212,175,55,.42);box-shadow:0 0 0 1px rgba(212,175,55,.08)}
+
+/* Clickable order rows and expanded read-only order records */
+.nsl-admin-table tbody tr.nsl-admin-order-row{cursor:pointer;transition:background .15s}
+.nsl-admin-table tbody tr.nsl-admin-order-row:hover,.nsl-admin-table tbody tr.nsl-admin-order-row:focus{background:rgba(212,175,55,.07);outline:1px solid rgba(212,175,55,.22);outline-offset:-1px}
+.nsl-admin-table tbody tr.nsl-admin-order-row td:first-child{color:#e5d39c;font-weight:600}
+.nsl-admin-order-row td:first-child:after{content:"  ↗";color:#a88d4d;font-size:10px}
+#admin-order-detail{margin-top:22px;scroll-margin-top:24px}
