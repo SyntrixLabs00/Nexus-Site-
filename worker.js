@@ -1,17 +1,50 @@
 import { onRequestGet, onRequestPost } from "./functions/api/checkout.js";
 import { onRequestPost as onBtcpayWebhook } from "./functions/api/btcpay-webhook.js";
 
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    }
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // Preview uses its own Supabase project and never creates or processes live BTCPay invoices.
+    if (env.NSL_ENV === "preview" && url.pathname === "/js/supabase-config.js") {
+      if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) {
+        return new Response("Preview Supabase configuration is incomplete", {
+          status: 503,
+          headers: { "cache-control": "no-store" }
+        });
+      }
+      const config = {
+        url: String(env.SUPABASE_URL).replace(/\/$/, ""),
+        publishableKey: String(env.SUPABASE_PUBLISHABLE_KEY)
+      };
+      return new Response("window.NEXUS_SUPABASE_CONFIG = " + JSON.stringify(config) + ";", {
+        headers: {
+          "content-type": "application/javascript; charset=utf-8",
+          "cache-control": "no-store"
+        }
+      });
+    }
+
     if (url.pathname === "/api/checkout") {
-      if (request.method === "GET") return onRequestGet({ request: request, env: env });
-      if (request.method === "POST") return onRequestPost({ request: request, env: env });
+      if (env.NSL_ENV === "preview") return json({ error: "preview_checkout_disabled" }, 503);
+      if (request.method === "GET") return onRequestGet({ request, env });
+      if (request.method === "POST") return onRequestPost({ request, env });
       return new Response("Method not allowed", { status: 405 });
     }
     if (url.pathname === "/api/btcpay/webhook") {
+      if (env.NSL_ENV === "preview") return new Response("Preview webhook disabled", { status: 503 });
       if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
-      return onBtcpayWebhook({ request: request, env: env });
+      return onBtcpayWebhook({ request, env });
     }
     return env.ASSETS.fetch(request);
   }
