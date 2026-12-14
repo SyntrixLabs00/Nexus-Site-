@@ -49,11 +49,18 @@
   }
   async function loadAccountData(user) {
     showMessage("nsl-dashboard-message", "", "");
-    var profile = await client.from("customer_profiles").select("full_name").eq("id", user.id).maybeSingle();
+    var profile = await client.from("customer_profiles").select("full_name,first_name,last_name,phone,organization").eq("id", user.id).maybeSingle();
     if (profile.error) {
       showMessage("nsl-dashboard-message", "We couldn't load your profile right now. Please refresh or contact support.", "error");
     } else {
-      $("nsl-profile-name").value = (profile.data && profile.data.full_name) || (user.user_metadata && user.user_metadata.full_name) || "";
+      var saved = profile.data || {};
+      var metadataName = (user.user_metadata && user.user_metadata.full_name) || saved.full_name || "";
+      var nameParts = String(metadataName).trim().split(/\\s+/);
+      $("nsl-profile-first-name").value = saved.first_name || nameParts.shift() || "";
+      $("nsl-profile-last-name").value = saved.last_name || nameParts.join(" ");
+      $("nsl-profile-phone").value = saved.phone || "";
+      $("nsl-profile-organization").value = saved.organization || "";
+      $("nsl-profile-email").value = user.email || "";
     }
     var orders = await client.from("customer_orders")
       .select("order_number,order_total,currency,order_status,created_at,buyer_name,buyer_email,items_summary,shipping_address,fulfillment_status,shipping_carrier,tracking_number")
@@ -263,16 +270,23 @@
 
   $("nsl-profile-form").addEventListener("submit", async function (e) {
     e.preventDefault();
-    var name=$("nsl-profile-name").value.trim();
-    if (!name) { showMessage("nsl-dashboard-message", "Please enter your name.", "error"); return; }
+    var firstName=$("nsl-profile-first-name").value.trim();
+    var lastName=$("nsl-profile-last-name").value.trim();
+    var phone=$("nsl-profile-phone").value.trim();
+    var organization=$("nsl-profile-organization").value.trim();
+    if (!firstName || !lastName) { showMessage("nsl-dashboard-message", "Please enter both your first and last name.", "error"); return; }
     var session=await client.auth.getUser();
     if (!session.data.user) { showAuth(); return; }
-    var r=await client.from("customer_profiles").update({ full_name:name, updated_at:new Date().toISOString() }).eq("id",session.data.user.id);
+    var name=firstName+" "+lastName;
+    var r=await client.from("customer_profiles").upsert({
+      id:session.data.user.id, full_name:name, first_name:firstName, last_name:lastName,
+      phone:phone || null, organization:organization || null, updated_at:new Date().toISOString()
+    }, { onConflict:"id" }).select("id").single();
     if (r.error) showMessage("nsl-dashboard-message", "Your profile could not be saved. Please try again.", "error");
     else {
-      await client.auth.updateUser({ data:{ full_name:name } });
-      $("nsl-welcome").textContent="Welcome, "+name;
-      showMessage("nsl-dashboard-message", "Profile updated.", "success");
+      var authUpdate=await client.auth.updateUser({ data:{ full_name:name } });
+      $("nsl-welcome").textContent="Welcome, "+firstName;
+      showMessage("nsl-dashboard-message", authUpdate.error ? "Profile saved. Your sign-in display name could not be refreshed yet." : "Profile updated.", authUpdate.error ? "info" : "success");
     }
   });
 
