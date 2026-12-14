@@ -184,3 +184,25 @@
 .nsl-order-state.state-refunded{color:#c5a6d8;border-color:rgba(160,125,190,.34);background:rgba(120,80,150,.1)}
 .nsl-order-cancelled-step.is-refunded{color:#c5a6d8}
 .nsl-order-cancelled-step.is-refunded .nsl-order-step-mark{border-color:rgba(160,125,190,.45);background:rgba(120,80,150,.1)}
+
+
+/* Expanded customer profile form */
+.nsl-profile-panel{max-width:900px!important;padding:clamp(19px,3vw,30px)!important;background:linear-gradient(145deg,rgba(20,19,16,.98),rgba(8,8,8,.98))!important;border-color:rgba(212,175,55,.22)!important;box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.nsl-profile-intro{display:flex;align-items:center;gap:14px;padding-bottom:21px;margin-bottom:23px;border-bottom:1px solid rgba(212,175,55,.13)}
+.nsl-profile-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(212,175,55,.3);border-radius:50%;color:#d6b85e;background:rgba(212,175,55,.06);font-size:19px}
+.nsl-profile-intro strong{color:#e9dfc4;font-size:13px;font-weight:600;letter-spacing:.03em}
+.nsl-profile-intro p{margin:5px 0 0;color:#858585;font-size:11px;line-height:1.6}
+.nsl-profile-form{max-width:none!important}
+.nsl-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.nsl-profile-field{display:grid;gap:8px;min-width:0}
+.nsl-profile-field label{color:#c8c2b4;font-size:10px!important;letter-spacing:.07em;text-transform:uppercase}
+.nsl-profile-field label span{margin-left:5px;color:#8d805d;font-size:8px;letter-spacing:.12em}
+.nsl-profile-field input{width:100%;box-sizing:border-box;padding:12px 13px!important;background:#080808!important;border:1px solid #35302a!important;border-radius:4px!important;color:#eee;font-size:12px!important;transition:border-color .2s ease}
+.nsl-profile-field input:focus{outline:none;border-color:#a88d4d!important;box-shadow:0 0 0 2px rgba(212,175,55,.08)}
+.nsl-profile-field input[readonly]{color:#8e8e8e;background:#111!important;cursor:not-allowed}
+.nsl-profile-field small{color:#777;font-size:9px}
+.nsl-profile-email{grid-column:1/-1;max-width:calc(50% - 10px)}
+.nsl-profile-actions{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:25px;padding-top:18px;border-top:1px solid rgba(212,175,55,.13)}
+.nsl-profile-actions p{max-width:430px;margin:0;color:#777;font-size:9px;line-height:1.7}
+.nsl-profile-actions .nsl-account-button{margin:0!important;min-width:155px}
+@media(max-width:600px){.nsl-profile-fields{grid-template-columns:1fr;gap:15px}.nsl-profile-email{grid-column:auto;max-width:none}.nsl-profile-actions{align-items:stretch;flex-direction:column}.nsl-profile-actions .nsl-account-button{width:100%!important}}
