@@ -180,3 +180,7 @@
 .nsl-customer-order.is-cancelled .nsl-order-kicker{color:#b17f77}
 @media(max-width:700px){.nsl-customer-order>summary{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:17px}.nsl-customer-order-amount{grid-column:2;grid-row:1;text-align:right}.nsl-order-state{grid-column:1;grid-row:2;justify-self:start}.nsl-customer-order-toggle{grid-column:2;grid-row:2;text-align:right}.nsl-customer-order>summary:after{display:none}.nsl-customer-order-panel{padding:16px}.nsl-order-detail-columns{grid-template-columns:1fr}.nsl-order-steps{gap:3px}.nsl-order-step-label{font-size:8px}.nsl-order-step:not(:last-child):after{left:calc(50% + 12px);right:calc(-50% + 12px)}}
 @media(max-width:390px){.nsl-order-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px}.nsl-order-step:nth-child(3):after{display:none}}
+
+.nsl-order-state.state-refunded{color:#c5a6d8;border-color:rgba(160,125,190,.34);background:rgba(120,80,150,.1)}
+.nsl-order-cancelled-step.is-refunded{color:#c5a6d8}
+.nsl-order-cancelled-step.is-refunded .nsl-order-step-mark{border-color:rgba(160,125,190,.45);background:rgba(120,80,150,.1)}
