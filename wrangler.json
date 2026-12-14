@@ -13,7 +13,7 @@
     "vars": {
       "NSL_ENV": "preview",
       "SUPABASE_URL": "https://agutonkautjpsoxdbcku.supabase.co",
-      "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_aOD85z1kys__7exfCZ8WQ_-YuwMmYI",
+      "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_aOD85z1kys__7ex_fCZ8WQ_-YuwMmYI",
       "BTCPAY_XMR_ENABLED": "false"
     }
   }
