@@ -787,8 +787,10 @@
     return r.json();
   }).then(function (d) {
     var next = !!(d && d.enabled);
-    if (next === bitcoinOn) return;
+    var nextMonero = !!(d && d.moneroEnabled);
+    if (next === bitcoinOn && nextMonero === moneroOn) return;
     bitcoinOn = next;
+    moneroOn = nextMonero;
     var form = document.getElementById("order-form");
     if (form && form.contains(document.activeElement)) return;
     render();
