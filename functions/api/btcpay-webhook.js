@@ -31,7 +31,6 @@ export async function onRequestPost(context) {
   const env = context.env;
   const raw = await context.request.text();
   const signature = context.request.headers.get("BTCPay-Sig") ||
-    context.request.headers.get("btcpay-sig") ||
     context.request.headers.get("x-btcpay-sig") || "";
   if (!await validSignature(raw, String(env.BTCPAY_WEBHOOK_SECRET || ""), signature)) {
     return response(401, "Invalid signature");
@@ -42,18 +41,14 @@ export async function onRequestPost(context) {
   const eventType = String(event && event.type || "");
   const invoiceId = String(event && event.invoiceId || "").trim();
   const storeId = String(event && event.storeId || "").trim();
+  const supportedEvents = [
+    "InvoiceProcessing", "InvoiceReceivedPayment", "InvoicePaymentSettled",
+    "InvoiceSettled", "InvoiceExpired", "InvoiceInvalid"
+  ];
   if (!invoiceId || !storeId || storeId !== String(env.BTCPAY_STORE_ID || "").trim()) {
     return response(400, "Invalid invoice event");
   }
-
-  let orderStatus = "";
-  if (eventType === "InvoiceSettled" || eventType === "InvoicePaidAfterExpiration") {
-    orderStatus = "paid";
-  } else if (eventType === "InvoiceExpired" || eventType === "InvoiceInvalid") {
-    orderStatus = "cancelled";
-  } else {
-    return response(200, "Event ignored");
-  }
+  if (!supportedEvents.includes(eventType)) return response(200, "Event ignored");
 
   let invoiceResponse;
   try {
@@ -75,6 +70,17 @@ export async function onRequestPost(context) {
 
   let invoice;
   try { invoice = await invoiceResponse.json(); } catch (e) { return response(502, "Invalid invoice response"); }
+  if (String(invoice && invoice.id || "") !== invoiceId) return response(400, "Invoice mismatch");
+
+  const invoiceStatus = String(invoice && invoice.status || "").toLowerCase();
+  const additionalStatus = String(invoice && invoice.additionalStatus || "").toLowerCase();
+  let orderStatus = "pending";
+  if (invoiceStatus === "settled" || additionalStatus === "paidlate" || additionalStatus === "paidover") {
+    orderStatus = "paid";
+  } else if (invoiceStatus === "invalid" || (invoiceStatus === "expired" && additionalStatus !== "paidpartial")) {
+    orderStatus = "cancelled";
+  }
+
   const metadata = invoice && invoice.metadata || {};
   const orderNumber = String(metadata.orderId || "").trim();
   const email = String(metadata.buyerEmail || "").trim();
@@ -92,7 +98,7 @@ export async function onRequestPost(context) {
     return response(400, "Invoice metadata incomplete");
   }
 
-  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\\/$/, "");
+  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\/$/, "");
   const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!supabaseUrl || !serviceKey) return response(503, "Order database unavailable");
 
