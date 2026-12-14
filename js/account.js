@@ -214,15 +214,12 @@
       });
       orderBox.replaceChildren(list);
     }
-        var rewards = await client.from("customer_rewards").select("reward_type,reward_value,reward_status,issued_at,expires_at").order("issued_at", { ascending: false }).limit(25);
+    // Rewards are intentionally not queried until the production ownership column
+    // and row-level security policies have been verified. This avoids exposing
+    // another customer's rewards if the table is not correctly scoped.
     var rewardBox = $("nsl-rewards-list");
-    if (rewards.error) {
-      rewardBox.textContent = "Rewards information is temporarily unavailable.";
-    } else if (rewards.data && rewards.data.length) {
-      var list=document.createElement("ul");
-      rewards.data.forEach(function (r) { var li=document.createElement("li"); li.style.color="#ccc"; li.textContent=r.reward_type+": "+Number(r.reward_value).toFixed(2)+" ("+r.reward_status+")"; list.appendChild(li); });
-      rewardBox.replaceChildren(list);
-    }
+    if (rewardBox) rewardBox.textContent = "Rewards information will appear here when available.";
+
   }
 
   $("nsl-tab-signin").addEventListener("click", function () { switchMode("signin"); });
