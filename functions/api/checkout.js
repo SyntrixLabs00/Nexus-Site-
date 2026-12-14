@@ -33,6 +33,16 @@ function configured(env) {
   return !!(env.BTCPAY_STORE_ID && env.BTCPAY_API_KEY);
 }
 
+function paymentEnvironment(request, env) {
+  const configuredEnvironment = String(env.NSL_ENV || "").trim().toLowerCase();
+  if (configuredEnvironment === "development" || configuredEnvironment === "production") return configuredEnvironment;
+  if (configuredEnvironment) return "";
+  const host = new URL(request.url).hostname.toLowerCase();
+  if (host === "nexussequencelabs.com" || host === "www.nexussequencelabs.com") return "production";
+  if (host.endsWith(".workers.dev") && host.includes("nexus-development")) return "development";
+  return "";
+}
+
 function allowed(request) {
   const origin = request.headers.get("origin") || "";
   if (!origin) return true;
@@ -84,6 +94,8 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   if (!allowed(context.request)) return json({ error: "checkout_failed" }, 403);
   if (!configured(context.env)) return json({ error: "not_configured" }, 503);
+  const environment = paymentEnvironment(context.request, context.env);
+  if (!environment) return json({ error: "environment_not_configured" }, 503);
 
   let body;
   try { body = await context.request.json(); } catch (e) { return json({ error: "bad_cart" }, 400); }
@@ -106,7 +118,7 @@ export async function onRequestPost(context) {
     amount: dollars(priced.total),
     currency: "USD",
     metadata: {
-      environment: "development",
+      environment: environment,
       orderId: orderId,
       itemDesc: itemDesc.slice(0, 400),
       productSubtotal: dollars(priced.sub),
