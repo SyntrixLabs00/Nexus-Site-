@@ -4,7 +4,15 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*"
+    ]
   },
-  "previews": {}
+  "previews": {
+    "vars": {
+      "NSL_ENV": "preview",
+      "SUPABASE_URL": "https://agutonkautjpsoxdbcku.supabase.co",
+      "BTCPAY_XMR_ENABLED": "false"
+    }
+  }
 }
