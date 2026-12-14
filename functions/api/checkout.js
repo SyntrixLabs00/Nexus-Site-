@@ -33,6 +33,12 @@ function configured(env) {
   return !!(env.BTCPAY_STORE_ID && env.BTCPAY_API_KEY);
 }
 
+// Enable only after the Monero plugin, node, wallet, and store payment method
+// are configured and confirmed healthy in BTCPay Server.
+function moneroConfigured(env) {
+  return String(env.BTCPAY_XMR_ENABLED || "").toLowerCase() === "true";
+}
+
 function allowed(request) {
   const origin = request.headers.get("origin") || "";
   if (!origin) return true;
@@ -78,7 +84,7 @@ function checkoutLink(url) {
 }
 
 export async function onRequestGet(context) {
-  return json({ enabled: configured(context.env) }, 200);
+  return json({ enabled: configured(context.env), moneroEnabled: configured(context.env) && moneroConfigured(context.env) }, 200);
 }
 
 export async function onRequestPost(context) {
@@ -119,7 +125,7 @@ export async function onRequestPost(context) {
     checkout: {
       redirectURL: "https://nexussequencelabs.com/shop/received/",
       expirationMinutes: 60,
-      paymentMethods: ["BTC-CHAIN"]
+      paymentMethods: moneroConfigured(context.env) ? ["BTC-CHAIN", "XMR-CHAIN"] : ["BTC-CHAIN"]
     }
   };
 

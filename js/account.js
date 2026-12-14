@@ -42,7 +42,7 @@
       dashboard.dataset.userId = user.id;
       // Defer database requests until after the auth-state callback completes.
       window.setTimeout(function () {
-        if (dashboard.dataset.userId === user.id) loadAccountData(user);
+        if (dashboard.dataset.userId === user.id) loadAccountData(user).catch(function () { showMessage("nsl-dashboard-message", "Account information could not be loaded. Please refresh or contact support.", "error"); });
       }, 0);
     }
   }
@@ -341,6 +341,12 @@
   window.addEventListener("hashchange", function () { activateAccountView(window.location.hash); });
   activateAccountView(window.location.hash || "#account-overview");
 
+  window.addEventListener("unhandledrejection", function () {
+    document.querySelectorAll(".nsl-account-form button").forEach(function (button) { button.disabled = false; });
+    showMessage("nsl-auth-message", "The account service did not respond. Please try again.", "error");
+    showMessage("nsl-dashboard-message", "The account service did not respond. Please try again.", "error");
+  });
+
   client.auth.onAuthStateChange(function (event, session) {
     if (event === "PASSWORD_RECOVERY") { recoveryMode=true; showAuth(); switchMode("reset"); }
     else if (session && session.user) showDashboard(session.user);
@@ -349,5 +355,7 @@
   client.auth.getSession().then(function (r) {
     if (r.data.session && r.data.session.user) showDashboard(r.data.session.user);
     else if (!recoveryMode) showAuth();
+  }).catch(function () {
+    showMessage("nsl-auth-message", "We could not check your sign-in status. Refresh the page and try again.", "error");
   });
 })();

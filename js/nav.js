@@ -43,13 +43,13 @@
     function line(hidden, mode) {
       var p = document.createElement("p");
       if (hidden) p.setAttribute("aria-hidden", "true");
-      if (mode === "bitcoin") {
-        p.appendChild(document.createTextNode("Pay with Bitcoin on "));
+      if (mode === "bitcoin" || mode === "monero") {
+        p.appendChild(document.createTextNode("Pay through the secure crypto checkout in "));
         var shop = document.createElement("a");
         shop.href = "/shop/";
         shop.textContent = "the shop";
         p.appendChild(shop);
-        p.appendChild(document.createTextNode(". Pay only the invoice that page opens. Monero is not automatic."));
+        p.appendChild(document.createTextNode(mode === "monero" ? ". The invoice offers Bitcoin and Monero." : ". Bitcoin checkout is active. Monero checkout is not enabled yet; contact us before attempting an XMR payment."));
       } else {
         p.appendChild(document.createTextNode("Payment is not automatic yet. "));
         var emailShop = document.createElement("a");
@@ -69,7 +69,7 @@
     fetch("/api/checkout", { headers: { "accept": "application/json" } }).then(function (r) {
       return r.json();
     }).then(function (d) {
-      if (d && d.enabled) fill("bitcoin");
+      if (d && d.enabled) fill(d.moneroEnabled ? "monero" : "bitcoin");
     }).catch(function () {});
     note.appendChild(track);
     header.insertBefore(note, header.firstChild);
@@ -93,24 +93,59 @@
   var nav = header.querySelector("nav");
   if (!nav) return;
 
+  // Keep customer access available from every public page and the account page.
+  if (!nav.querySelector('a[href="/account/"]')) {
+    var accountLink = document.createElement("a");
+    accountLink.href = "/account/";
+    accountLink.textContent = "Account";
+    if (location.pathname === "/account" || location.pathname === "/account/") accountLink.setAttribute("aria-current", "page");
+    nav.appendChild(accountLink);
+  }
+  var footer = document.querySelector("footer");
+  if (footer && !footer.querySelector('a[href="/account/"]')) {
+    var helpHeading = Array.prototype.find.call(footer.querySelectorAll("h4"), function (el) { return el.textContent.trim() === "Help"; });
+    if (helpHeading) { var accountFooter = document.createElement("a"); accountFooter.href = "/account/"; accountFooter.textContent = "Customer Account"; helpHeading.parentNode.appendChild(document.createElement("br")); helpHeading.parentNode.appendChild(accountFooter); }
+  }
+  if (!document.querySelector(".nsl-skip-link")) {
+    var skip = document.createElement("a"); skip.className = "nsl-skip-link"; skip.href = "#main-content"; skip.textContent = "Skip to main content";
+    header.parentNode.insertBefore(skip, header);
+    var main = document.querySelector("main"); if (main && !main.id) main.id = "main-content";
+  }
+
   var toggle = header.querySelector(".nsl-nav-toggle");
   var cart = header.querySelector(".nsl-cartlink");
 
   if (toggle) {
+    var burger = header.querySelector(".nsl-burger");
+    if (burger) {
+      burger.setAttribute("role", "button");
+      burger.setAttribute("tabindex", "0");
+      burger.setAttribute("aria-controls", "site-nav");
+      burger.setAttribute("aria-expanded", toggle.checked ? "true" : "false");
+      burger.setAttribute("aria-label", toggle.checked ? "Close menu" : "Open menu");
+      toggle.tabIndex = -1;
+      toggle.setAttribute("aria-hidden", "true");
+      burger.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle.checked = !toggle.checked; toggle.dispatchEvent(new Event("change", { bubbles: true })); }
+      });
+    }
     toggle.addEventListener("change", function () {
       header.classList.toggle("nav-open", toggle.checked);
+      if (burger) { burger.setAttribute("aria-expanded", toggle.checked ? "true" : "false"); burger.setAttribute("aria-label", toggle.checked ? "Close menu" : "Open menu"); }
     });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) {
         toggle.checked = false;
+        toggle.dispatchEvent(new Event("change", { bubbles: true }));
         header.classList.remove("nav-open");
       }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && toggle.checked) {
         toggle.checked = false;
+        toggle.dispatchEvent(new Event("change", { bubbles: true }));
         header.classList.remove("nav-open");
-        toggle.focus();
+        if (burger) burger.focus();
       }
     });
   }
