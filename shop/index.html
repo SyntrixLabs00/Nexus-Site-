@@ -116,11 +116,11 @@
   </p>
 
   <p class="nsl-note">
-    Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href="mailto:admin@nexussequencelabs.com">Email</a> for more information or order help.
+    Bitcoin checkout is available. Monero checkout is supported when enabled on our payment server; it is not currently available for automatic payment. Do not send Monero to a Bitcoin invoice. <a href="/payment/">Payment details</a>.
   </p>
 
   <p class="nsl-note">
-    <strong style="color:#d4af37;">Shipping:</strong> Free shipping on orders over $250.
+    <strong style="color:#d4af37;">Shipping:</strong> $12 shipping + $5 handling. Both are waived on product subtotals over $250.
   </p>
 
   <p class="nsl-note" style="margin-bottom:1.5rem;">
@@ -300,7 +300,7 @@
     var fromUrl = new URLSearchParams(location.search).get("code") || "";
     if (fromUrl.trim().toUpperCase() === "FIRST10" && Date.now() <= CODE_ENDS) pendingCode = "FIRST10";
   } catch (e) {}
-  var bitcoinOn = false;
+  var bitcoinOn = false;\n  var moneroOn = false;
   var cart = {};
   var savedOk = true;
   var statusText = "";
@@ -581,10 +581,10 @@
     html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
     html += "<div id=\"form-error\" role=\"alert\"></div>";
     html += "<div class=\"nsl-actions\">";
-    if (bitcoinOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-bitcoin\">Pay with Bitcoin</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Email for help</button>";
+    if (bitcoinOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-bitcoin\">Continue to crypto checkout</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Email for help</button>";
     else html += "<button class=\"nsl-go\" type=\"submit\">Email for help</button>";
     html += "<button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
-    html += "<p class=\"nsl-fine\">Bitcoin and Monero must be paid in the exact amount. Orders that do not match are declined. <a href=\"mailto:admin@nexussequencelabs.com\">Email</a> for more information or order help.</p>";
+    html += "<p class=\"nsl-fine\">" + (moneroOn ? "The secure invoice offers Bitcoin and Monero. Pay only through the invoice opened by this checkout." : "Bitcoin checkout is available. Monero is not enabled for automatic checkout yet. Never send XMR to a Bitcoin invoice.") + " <a href=\"/payment/\">Payment policy</a>.</p>";
     html += "<p class=\"nsl-fine\">The item list stays in this browser until you clear it. Your name and address are sent only when you pay or email. <a href=\"/privacy/\">Privacy policy</a></p>";
     html += "</form>";
     box.innerHTML = html;
@@ -655,8 +655,8 @@
     if (code === "bad_address") return "Check the name, email, and U.S. address. Nothing has been paid.";
     if (code === "bad_code") return "That code is not active. Nothing has been paid.";
     if (code === "bad_cart") return "The cart could not be priced. Refresh the page. Nothing has been paid.";
-    if (code === "not_configured") return "Bitcoin checkout is not turned on yet. Use email instead. Nothing has been paid.";
-    return "Bitcoin checkout did not open. Nothing has been paid. Use email instead.";
+    if (code === "not_configured") return "Crypto checkout is not configured. Use email instead. Nothing has been paid.";
+    return "Crypto checkout did not open. Nothing has been paid. Use email instead.";
   }
   function sendBitcoin(f) {
     var now = ready(f);
@@ -664,7 +664,7 @@
     var btn = document.getElementById("pay-bitcoin");
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "Opening Bitcoin checkout...";
+      btn.textContent = "Opening secure checkout...";
     }
     var items = now.ids.map(function (id) { return { id: id, qty: cart[id].qty }; });
     fetch("/api/checkout", {
@@ -689,7 +689,7 @@
       }
       if (btn) {
         btn.disabled = false;
-        btn.textContent = "Pay with Bitcoin";
+        btn.textContent = "Continue to crypto checkout";
       }
       if (res.data.error === "not_configured") bitcoinOn = false;
       document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(payError(res.data.error)) + "</p>";
