@@ -43,8 +43,8 @@
     function line(hidden, mode) {
       var p = document.createElement("p");
       if (hidden) p.setAttribute("aria-hidden", "true");
-      if (mode === "bitcoin") {
-        p.appendChild(document.createTextNode("Pay with Bitcoin on "));
+      if (mode === "bitcoin" || mode === "monero") {
+        p.appendChild(document.createTextNode("Pay through the secure crypto checkout in "));
         var shop = document.createElement("a");
         shop.href = "/shop/";
         shop.textContent = "the shop";
@@ -98,7 +98,7 @@
     var accountLink = document.createElement("a");
     accountLink.href = "/account/";
     accountLink.textContent = "Account";
-    if (location.pathname.replace(/\\/$/, "") === "/account") accountLink.setAttribute("aria-current", "page");
+    if (location.pathname === "/account" || location.pathname === "/account/") accountLink.setAttribute("aria-current", "page");
     nav.appendChild(accountLink);
   }
   var footer = document.querySelector("footer");
@@ -143,7 +143,7 @@
       if (e.key === "Escape" && toggle.checked) {
         toggle.checked = false;
         header.classList.remove("nav-open");
-        toggle.focus();
+        if (burger) burger.focus();
       }
     });
   }
