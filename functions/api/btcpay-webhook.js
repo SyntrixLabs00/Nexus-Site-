@@ -53,8 +53,7 @@ export async function onRequestPost(context) {
   let invoiceResponse;
   try {
     invoiceResponse = await fetch(
-      BTCPAY + "/api/v1/stores/" + encodeURIComponent(storeId) +
-      "/invoices/" + encodeURIComponent(invoiceId),
+      BTCPAY + "/api/v1/invoices/" + encodeURIComponent(invoiceId),
       {
         headers: {
           "authorization": "token " + String(env.BTCPAY_API_KEY || "").trim(),
@@ -75,11 +74,12 @@ export async function onRequestPost(context) {
   const invoiceStatus = String(invoice && invoice.status || "").toLowerCase();
   const additionalStatus = String(invoice && invoice.additionalStatus || "").toLowerCase();
   let orderStatus = "pending";
-  if (invoiceStatus === "settled" || additionalStatus === "paidlate" || additionalStatus === "paidover") {
+  if (invoiceStatus === "settled") {
     orderStatus = "paid";
-  } else if (invoiceStatus === "invalid" || (invoiceStatus === "expired" && additionalStatus !== "paidpartial")) {
+  } else if (invoiceStatus === "expired" && (!additionalStatus || additionalStatus === "none")) {
     orderStatus = "cancelled";
   }
+  // Late, partial, overpaid, and invalid invoices remain pending for manual review.
 
   const metadata = invoice && invoice.metadata || {};
   const orderNumber = String(metadata.orderId || "").trim();
