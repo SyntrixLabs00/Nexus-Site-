@@ -1,12 +1,12 @@
 (function () {
   "use strict";
+  var $ = function (id) { return document.getElementById(id); };
   var config = window.NEXUS_SUPABASE_CONFIG;
   if (!config || !config.url || !config.publishableKey || !window.supabase) {
     showMessage("nsl-auth-message", "Account services are temporarily unavailable. Please try again later.", "error");
     return;
   }
   var client = window.supabase.createClient(config.url, config.publishableKey);
-  var $ = function (id) { return document.getElementById(id); };
   var authPanel = $("nsl-auth-panel"), dashboard = $("nsl-dashboard");
   var signinForm = $("nsl-signin-form"), signupForm = $("nsl-signup-form"), resetForm = $("nsl-reset-form");
   var recoveryMode = false;
