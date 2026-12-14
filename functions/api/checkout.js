@@ -152,7 +152,7 @@ export async function onRequestPost(context) {
   if (!link || !invoiceId || invoiceId.length > 120) return json({ error: "checkout_failed" }, 502);
 
   const shippingAddress = [who.addr, who.city, who.state + " " + who.zip, "US"].join(", ");
-  const supabaseUrl = String(context.env.SUPABASE_URL || "").replace(/\\/$/, "");
+  const supabaseUrl = String(context.env.SUPABASE_URL || "").replace(/\/$/, "");
   const serviceKey = String(context.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!supabaseUrl || !serviceKey) return json({ error: "order_record_failed" }, 503);
 
