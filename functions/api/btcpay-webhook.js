@@ -29,6 +29,16 @@ async function validSignature(raw, signature, secret) {
   return equalConstantTime(String(signature).toLowerCase(), "sha256=" + hex);
 }
 
+function paymentEnvironment(request, env) {
+  const configuredEnvironment = String(env.NSL_ENV || "").trim().toLowerCase();
+  if (configuredEnvironment === "development" || configuredEnvironment === "production") return configuredEnvironment;
+  if (configuredEnvironment) return "";
+  const host = new URL(request.url).hostname.toLowerCase();
+  if (host === "nexussequencelabs.com" || host === "www.nexussequencelabs.com") return "production";
+  if (host.endsWith(".workers.dev") && host.includes("nexus-development")) return "development";
+  return "";
+}
+
 function clean(value, max) {
   const text = String(value == null ? "" : value).trim();
   return text.length <= max ? text : text.slice(0, max);
@@ -63,8 +73,10 @@ export async function onRequestPost(context) {
     return json({ error: "store_mismatch" }, 403);
   }
 
+  const environment = paymentEnvironment(context.request, env);
+  if (!environment) return json({ error: "environment_not_configured" }, 503);
   const metadata = event.metadata && typeof event.metadata === "object" ? event.metadata : {};
-  if (metadata.environment !== "development") return json({ ok: true, ignored: true }, 200);
+  if (metadata.environment !== environment) return json({ ok: true, ignored: true }, 200);
 
   const statuses = {
     InvoiceReceivedPayment: "pending",
