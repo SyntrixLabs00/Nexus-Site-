@@ -64,7 +64,8 @@
     }
     var orders = await client.from("customer_orders")
       .select("order_number,order_total,currency,order_status,created_at,buyer_name,buyer_email,items_summary,shipping_address,fulfillment_status,shipping_carrier,tracking_number")
-      .eq("buyer_email", user.email)
+      // Database RLS scopes this result to the signed-in customer by customer_id
+      // or authenticated email, preserving both linked and legacy orders.
       .order("created_at", { ascending: false }).limit(25);
     var orderBox = $("nsl-orders-list");
     if (orders.error) {
@@ -214,11 +215,30 @@
       });
       orderBox.replaceChildren(list);
     }
-    // Rewards are intentionally not queried until the production ownership column
-    // and row-level security policies have been verified. This avoids exposing
-    // another customer's rewards if the table is not correctly scoped.
+    // RLS limits rewards to the signed-in customer; this explicit ownership filter
+    // also keeps the browser request narrowly scoped.
+    var rewards = await client.from("customer_rewards")
+      .select("reward_type,reward_value,reward_status,issued_at,expires_at")
+      .eq("customer_id", user.id)
+      .order("issued_at", { ascending: false }).limit(25);
     var rewardBox = $("nsl-rewards-list");
-    if (rewardBox) rewardBox.textContent = "Rewards information will appear here when available.";
+    if (rewardBox) {
+      if (rewards.error) rewardBox.textContent = "Rewards information is temporarily unavailable.";
+      else if (!rewards.data || !rewards.data.length) rewardBox.textContent = "No rewards are currently associated with this account.";
+      else {
+        rewardBox.textContent = "";
+        rewards.data.forEach(function (reward) {
+          var item = document.createElement("div");
+          item.className = "nsl-reward-item";
+          var description = document.createElement("span");
+          description.textContent = String(reward.reward_type || "Reward") + (reward.reward_value ? " — " + reward.reward_value : "");
+          var status = document.createElement("span");
+          status.textContent = String(reward.reward_status || "Status unavailable");
+          item.append(description, status);
+          rewardBox.appendChild(item);
+        });
+      }
+    }
 
   }
 
