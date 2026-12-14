@@ -55,7 +55,7 @@
     } else {
       var saved = profile.data || {};
       var metadataName = (user.user_metadata && user.user_metadata.full_name) || saved.full_name || "";
-      var nameParts = String(metadataName).trim().split(/\\s+/);
+      var nameParts = String(metadataName).trim().split(/\s+/);
       $("nsl-profile-first-name").value = saved.first_name || nameParts.shift() || "";
       $("nsl-profile-last-name").value = saved.last_name || nameParts.join(" ");
       $("nsl-profile-phone").value = saved.phone || "";
