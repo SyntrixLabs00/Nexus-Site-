@@ -136,12 +136,14 @@
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) {
         toggle.checked = false;
+        toggle.dispatchEvent(new Event("change", { bubbles: true }));
         header.classList.remove("nav-open");
       }
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && toggle.checked) {
         toggle.checked = false;
+        toggle.dispatchEvent(new Event("change", { bubbles: true }));
         header.classList.remove("nav-open");
         if (burger) burger.focus();
       }
