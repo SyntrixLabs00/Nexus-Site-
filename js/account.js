@@ -64,6 +64,7 @@
     }
     var orders = await client.from("customer_orders")
       .select("order_number,order_total,currency,order_status,created_at,buyer_name,buyer_email,items_summary,shipping_address,fulfillment_status,shipping_carrier,tracking_number")
+      .eq("buyer_email", user.email)
       .order("created_at", { ascending: false }).limit(25);
     var orderBox = $("nsl-orders-list");
     if (orders.error) {
