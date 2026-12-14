@@ -103,8 +103,8 @@
   }
   var footer = document.querySelector("footer");
   if (footer && !footer.querySelector('a[href="/account/"]')) {
-    var help = Array.prototype.find.call(footer.querySelectorAll("div"), function (el) { return /Help/.test(el.textContent || ""); });
-    if (help) { var accountFooter = document.createElement("a"); accountFooter.href = "/account/"; accountFooter.textContent = "Customer Account"; help.appendChild(document.createElement("br")); help.appendChild(accountFooter); }
+    var helpHeading = Array.prototype.find.call(footer.querySelectorAll("h4"), function (el) { return el.textContent.trim() === "Help"; });
+    if (helpHeading) { var accountFooter = document.createElement("a"); accountFooter.href = "/account/"; accountFooter.textContent = "Customer Account"; helpHeading.parentNode.appendChild(document.createElement("br")); helpHeading.parentNode.appendChild(accountFooter); }
   }
   if (!document.querySelector(".nsl-skip-link")) {
     var skip = document.createElement("a"); skip.className = "nsl-skip-link"; skip.href = "#main-content"; skip.textContent = "Skip to main content";
