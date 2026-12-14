@@ -101,8 +101,20 @@
         </div>
       </section>
       <section id="account-profile" class="nsl-customer-view">
-        <div class="nsl-customer-view-heading"><span class="nsl-customer-eyebrow">PERSONAL DETAILS</span><h2>Profile information</h2><p class="nsl-customer-muted">Keep your account name up to date.</p></div>
-        <div class="nsl-customer-panel"><form id="nsl-profile-form" class="nsl-account-form"><label for="nsl-profile-name">Full name</label><input id="nsl-profile-name" type="text" maxlength="120" required><button type="submit" class="nsl-account-button primary">Save profile</button></form></div>
+        <div class="nsl-customer-view-heading"><span class="nsl-customer-eyebrow">PERSONAL DETAILS</span><h2>Profile information</h2><p class="nsl-customer-muted">Maintain the contact details associated with your customer account.</p></div>
+        <div class="nsl-customer-panel nsl-profile-panel">
+          <div class="nsl-profile-intro"><span class="nsl-profile-icon">♙</span><div><strong>Customer profile</strong><p>Your information is private to your account and helps us identify and support your orders.</p></div></div>
+          <form id="nsl-profile-form" class="nsl-account-form nsl-profile-form">
+            <div class="nsl-profile-fields">
+              <div class="nsl-profile-field"><label for="nsl-profile-first-name">First name</label><input id="nsl-profile-first-name" type="text" autocomplete="given-name" maxlength="60" required></div>
+              <div class="nsl-profile-field"><label for="nsl-profile-last-name">Last name</label><input id="nsl-profile-last-name" type="text" autocomplete="family-name" maxlength="60" required></div>
+              <div class="nsl-profile-field"><label for="nsl-profile-phone">Phone number <span>OPTIONAL</span></label><input id="nsl-profile-phone" type="tel" autocomplete="tel" maxlength="30" placeholder="For order-related contact"></div>
+              <div class="nsl-profile-field"><label for="nsl-profile-organization">Company / organization <span>OPTIONAL</span></label><input id="nsl-profile-organization" type="text" autocomplete="organization" maxlength="120" placeholder="Institution or organization"></div>
+              <div class="nsl-profile-field nsl-profile-email"><label for="nsl-profile-email">Account email</label><input id="nsl-profile-email" type="email" readonly aria-readonly="true"><small>Email is managed through your sign-in credentials.</small></div>
+            </div>
+            <div class="nsl-profile-actions"><p>Only the information needed for your customer account is requested. No marketing subscription is created by saving your profile.</p><button type="submit" class="nsl-account-button primary">Save profile</button></div>
+          </form>
+        </div>
       </section>
       <section id="account-orders" class="nsl-customer-view">
         <div class="nsl-customer-view-heading"><span class="nsl-customer-eyebrow">PURCHASE RECORDS</span><h2>Order history</h2><p class="nsl-customer-muted">Orders associated with your customer account.</p></div>
