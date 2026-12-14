@@ -36,7 +36,12 @@
     dashboard.classList.remove("nsl-account-hidden");
     $("nsl-welcome").textContent = "Welcome, " + ((user.user_metadata && user.user_metadata.full_name) || "Researcher");
     $("nsl-account-email").textContent = user.email || "";
-    loadAccountData(user);
+    // Auth callbacks and the initial session lookup can both fire for one login.
+    // Load account data once per signed-in user to avoid overlapping requests.
+    if (dashboard.dataset.userId !== user.id) {
+      dashboard.dataset.userId = user.id;
+      loadAccountData(user);
+    }
   }
   function showAuth() {
     dashboard.classList.add("nsl-account-hidden");
@@ -74,7 +79,27 @@
         parent.appendChild(row);
       }
       function paymentText(status) {
-        var labels = { pending: "Awaiting payment", paid: "Payment received", processing: "Payment received", shipped: "Payment received", completed: "Payment received", cancelled: "Payment not completed", refunded: "Refunded" };
+        var labels = {
+          pending: "Awaiting payment",
+          paid: "Payment received",
+          processing: "Payment received",
+          shipped: "Payment received",
+          completed: "Payment received",
+          cancelled: "Payment not completed",
+          refunded: "Refund recorded"
+        };
+        return labels[String(status || "").toLowerCase()] || "Status unavailable";
+      }
+      function orderStatusLabel(status) {
+        var labels = {
+          pending: "Pending",
+          paid: "Paid",
+          processing: "Processing",
+          shipped: "Shipped",
+          completed: "Completed",
+          cancelled: "Cancelled",
+          refunded: "Refunded"
+        };
         return labels[String(status || "").toLowerCase()] || "Status unavailable";
       }
       function fulfillmentText(status) {
@@ -82,18 +107,22 @@
         return labels[String(status || "not_started").toLowerCase()] || "Not yet started";
       }
       function addTimeline(parent, orderStatus, fulfillmentStatus) {
-        var cancelled = String(orderStatus || "").toLowerCase() === "cancelled";
-        var paid = ["paid", "processing", "shipped", "completed"].indexOf(String(orderStatus || "").toLowerCase()) !== -1;
+        var normalizedStatus = String(orderStatus || "").toLowerCase();
+        var cancelled = normalizedStatus === "cancelled";
+        var refunded = normalizedStatus === "refunded";
+        var paid = ["paid", "processing", "shipped", "completed"].indexOf(normalizedStatus) !== -1;
         var fulfillment = String(fulfillmentStatus || "not_started").toLowerCase();
         var shipped = fulfillment === "shipped" || fulfillment === "completed";
         var completed = fulfillment === "completed";
         var timeline = node("div", "nsl-order-timeline" + (cancelled ? " is-cancelled" : ""));
-        timeline.appendChild(node("h4", "nsl-order-section-title", cancelled ? "Order outcome" : "Order progress"));
-        if (cancelled) {
-          var stop = node("div", "nsl-order-cancelled-step");
-          stop.append(node("span", "nsl-order-step-mark", "×"), node("span", "", "Order cancelled"));
+        timeline.appendChild(node("h4", "nsl-order-section-title", (cancelled || refunded) ? "Order outcome" : "Order progress"));
+        if (cancelled || refunded) {
+          var stop = node("div", "nsl-order-cancelled-step" + (refunded ? " is-refunded" : ""));
+          stop.append(node("span", "nsl-order-step-mark", refunded ? "↺" : "×"), node("span", "", refunded ? "Refund recorded" : "Order cancelled"));
           timeline.appendChild(stop);
-          timeline.appendChild(node("p", "nsl-order-timeline-note", "Payment was not completed, so this order will not be fulfilled or shipped."));
+          timeline.appendChild(node("p", "nsl-order-timeline-note", refunded
+            ? "A refund has been recorded for this order. Contact support if you need assistance with its processing."
+            : "Payment was not completed, so this order will not be fulfilled or shipped."));
         } else {
           var steps = [
             { label: "Order placed", done: true },
@@ -122,7 +151,8 @@
         identity.appendChild(node("small", "nsl-customer-order-date", o.created_at ? "Placed " + new Date(o.created_at).toLocaleDateString() : "Date unavailable"));
         var amount = node("span", "nsl-customer-order-amount");
         amount.append(node("small", "", "ORDER TOTAL"), node("strong", "", Number(o.order_total || 0).toFixed(2) + " " + (o.currency || "USD")));
-        var state = node("span", "nsl-order-state " + (cancelled ? "state-cancelled" : status === "paid" ? "state-paid" : "state-pending"), cancelled ? "Cancelled" : status === "paid" ? "Paid" : status === "refunded" ? "Refunded" : "Pending");
+        var stateClass = cancelled ? "state-cancelled" : status === "refunded" ? "state-refunded" : ["paid", "processing", "shipped", "completed"].indexOf(status) !== -1 ? "state-paid" : "state-pending";
+        var state = node("span", "nsl-order-state " + stateClass, orderStatusLabel(status));
         var action = node("span", "nsl-customer-order-toggle", "View order");
         summary.append(identity, amount, state, action);
         card.appendChild(summary);
@@ -162,9 +192,11 @@
         var note = node("p", "nsl-customer-order-note");
         note.textContent = cancelled
           ? "This invoice expired or was invalidated before payment was completed. No shipment will be sent for this order."
-          : status === "pending"
-            ? "Your order is awaiting payment confirmation. Fulfillment begins after payment is confirmed."
-            : "This information reflects the latest order and fulfillment status recorded by Nexus Sequence Labs.";
+          : status === "refunded"
+            ? "A refund is recorded for this order. Please contact support if you have questions about its processing."
+            : status === "pending"
+              ? "Your order is awaiting payment confirmation. Fulfillment begins after payment is confirmed."
+              : "This information reflects the latest order and fulfillment status recorded by Nexus Sequence Labs.";
         panel.appendChild(note);
         card.appendChild(panel);
         card.addEventListener("toggle", function () {
@@ -247,7 +279,7 @@
   $("nsl-signout").addEventListener("click", async function () {
     var r=await client.auth.signOut();
     if (r.error) showMessage("nsl-dashboard-message", "Unable to sign out. Please try again.", "error");
-    else { showAuth(); switchMode("signin"); showMessage("nsl-auth-message", "You have been signed out.", "success"); }
+    else { dashboard.dataset.userId = ""; showAuth(); switchMode("signin"); showMessage("nsl-auth-message", "You have been signed out.", "success"); }
   });
 
   var accountNavLinks = Array.prototype.slice.call(document.querySelectorAll(".nsl-customer-nav"));
@@ -277,7 +309,7 @@
   client.auth.onAuthStateChange(function (event, session) {
     if (event === "PASSWORD_RECOVERY") { recoveryMode=true; showAuth(); switchMode("reset"); }
     else if (session && session.user) showDashboard(session.user);
-    else if (!recoveryMode) showAuth();
+    else if (!recoveryMode) { dashboard.dataset.userId = ""; showAuth(); }
   });
   client.auth.getSession().then(function (r) {
     if (r.data.session && r.data.session.user) showDashboard(r.data.session.user);
