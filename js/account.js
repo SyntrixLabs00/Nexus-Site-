@@ -40,7 +40,10 @@
     // Load account data once per signed-in user to avoid overlapping requests.
     if (dashboard.dataset.userId !== user.id) {
       dashboard.dataset.userId = user.id;
-      loadAccountData(user);
+      // Defer database requests until after the auth-state callback completes.
+      window.setTimeout(function () {
+        if (dashboard.dataset.userId === user.id) loadAccountData(user);
+      }, 0);
     }
   }
   function showAuth() {
