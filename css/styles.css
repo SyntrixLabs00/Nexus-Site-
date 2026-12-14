@@ -34,7 +34,8 @@ a:hover { color: var(--gold-bright); }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+.nsl-burger[role="button"]:focus-visible {
   outline: 2px solid var(--gold-bright);
   outline-offset: 3px;
 }
@@ -495,3 +496,23 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 760px) {
   .nsl-iconbtn.nsl-social { width: 34px; height: 34px; }
 }
+
+
+/* Accessibility refinements */
+.nsl-skip-link {
+  position: fixed;
+  z-index: 10001;
+  top: 0.75rem;
+  left: 0.75rem;
+  transform: translateY(-160%);
+  padding: 0.75rem 1rem;
+  background: #f5d76e;
+  color: #111;
+  font-weight: 700;
+  border: 2px solid #111;
+  border-radius: 3px;
+}
+.nsl-skip-link:focus { transform: translateY(0); color: #111; }
+.nsl-burger[role="button"] { cursor: pointer; }
+.nsl-fine, .nsl-status, .nsl-account-muted { color: #b8b8b8; }
+.policy h2 { scroll-margin-top: 7rem; }
