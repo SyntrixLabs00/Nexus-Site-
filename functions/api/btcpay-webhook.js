@@ -74,7 +74,7 @@ export async function onRequestPost(context) {
   const invoiceStatus = String(invoice && invoice.status || "").toLowerCase();
   const additionalStatus = String(invoice && invoice.additionalStatus || "").toLowerCase();
   let orderStatus = "pending";
-  if (invoiceStatus === "settled") {
+  if (invoiceStatus === "settled" && (!additionalStatus || additionalStatus === "none")) {
     orderStatus = "paid";
   } else if (invoiceStatus === "expired" && (!additionalStatus || additionalStatus === "none")) {
     orderStatus = "cancelled";
