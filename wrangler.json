@@ -1,10 +1,25 @@
+
 {
   "main": "worker.js",
   "compatibility_date": "2026-12-05",
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/api/*",
+      "/js/supabase-config.js"
+    ]
   },
-  "previews": {}
+  "vars": {
+    "BTCPAY_XMR_ENABLED": "true",
+    "SUPABASE_URL": "https://ofcunbqzqtqdsklzarrl.supabase.co"
+  },
+  "previews": {
+    "vars": {
+      "NSL_ENV": "preview",
+      "SUPABASE_URL": "https://agutonkautjpsoxdbcku.supabase.co",
+      "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_aOD85z1kys__7ex_fCZ8WQ_-YuwMmYI",
+      "BTCPAY_XMR_ENABLED": "false"
+    }
+  }
 }
