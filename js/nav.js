@@ -3,8 +3,8 @@
   if (!header) return;
 
   if (!document.getElementById("nsl-coupon")) {
-    var CODE = "FIRST10";
-    var ENDS = Date.parse("2026-12-16T04:59:59.000Z");
+    var CODE = "HOLIDAY10";
+    var ENDS = Date.parse("2026-12-26T04:59:59.000Z");
     var hidden = false;
     try { hidden = localStorage.getItem("nsl-coupon-hide") === CODE; } catch (e) {}
     if (!hidden && Date.now() <= ENDS) {
@@ -15,10 +15,10 @@
       msg.style.margin = "0";
       msg.appendChild(document.createTextNode("Code "));
       var codeLink = document.createElement("a");
-      codeLink.href = "/shop/?code=FIRST10";
+      codeLink.href = "/shop/?code=HOLIDAY10";
       codeLink.textContent = CODE;
       msg.appendChild(codeLink);
-      msg.appendChild(document.createTextNode(" takes 10% off through December 15."));
+      msg.appendChild(document.createTextNode(" takes 10% off through December 25."));
       bar.appendChild(msg);
       var close = document.createElement("button");
       close.type = "button";

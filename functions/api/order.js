@@ -9,7 +9,7 @@ export const CATALOG = {
   tesa: { name: "Tesamorelin", size: "10 mg", cents: 6500 }
 };
 
-export const CODE_ENDS = Date.parse("2026-12-16T04:59:59.000Z");
+export const CODE_ENDS = Date.parse("2026-12-26T04:59:59.000Z");
 const SHIP = 1000;
 const HAND = 0;
 const FREE_OVER = 15000;
@@ -40,7 +40,7 @@ export function quote(items, code, now) {
   const entered = String(code == null ? "" : code).trim();
   let discount = 0;
   if (entered) {
-    if (entered.toUpperCase() !== "FIRST10" || now.getTime() > CODE_ENDS) {
+    if (entered.toUpperCase() !== "HOLIDAY10" || now.getTime() > CODE_ENDS) {
       return { ok: false, error: "bad_code" };
     }
     discount = Math.round(sub * 10 / 100);
