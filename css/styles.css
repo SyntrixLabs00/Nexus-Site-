@@ -777,3 +777,68 @@ footer a:hover { color: var(--gold-bright); }
   scrollbar-color: #b99a4d #e5e1d7;
 }
 
+
+
+/* Final cross-page refinements: reference pages, research articles, and policy layouts */
+.page-title {
+  color:#f0eee8 !important;
+  font-size:clamp(2rem,4vw,3.15rem) !important;
+  font-weight:650 !important;
+  letter-spacing:-.045em !important;
+  line-height:1.08 !important;
+  text-transform:none !important;
+  border:0 !important;
+  padding-bottom:1rem !important;
+}
+.page-title::after {
+  content:"";
+  display:block;
+  width:42px;
+  height:2px;
+  margin-top:1rem;
+  background:linear-gradient(90deg,#c6a653,transparent);
+}
+.nsl-std-bleed-hero {
+  background:
+    radial-gradient(ellipse at 82% 5%,rgba(198,166,83,.14),transparent 44%),
+    linear-gradient(135deg,#111313,#080909 72%) !important;
+  border-bottom:1px solid rgba(198,166,83,.22);
+}
+.nsl-std-wrap { max-width:1180px !important; }
+.nsl-std-eyebrow,.nsl-lib-eyebrow { color:#d5bc76 !important; letter-spacing:.18em !important; }
+.nsl-std-lead,.nsl-lib-lead { color:#c4c6c8 !important; line-height:1.8 !important; }
+.nsl-std-card,.nsl-std-panel {
+  background:linear-gradient(145deg,#17191a,#0b0c0d) !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+  border-radius:12px !important;
+  box-shadow:0 16px 42px rgba(0,0,0,.17);
+}
+.nsl-std-card h2,.nsl-std-card h3,.nsl-std-panel h2,.nsl-std-panel h3 { color:#e7d18c !important; }
+.nsl-std-note,.nsl-lib-note {
+  background:#121414 !important;
+  border:1px solid rgba(198,166,83,.25) !important;
+  border-radius:10px !important;
+}
+.nsl-std-btn,.nsl-std-btn-ghost {
+  border-radius:7px !important;
+}
+.nsl-lib-hero {
+  background:radial-gradient(ellipse at 78% 10%,rgba(198,166,83,.13),transparent 45%),linear-gradient(135deg,#111313,#080909 70%) !important;
+  border-bottom:1px solid rgba(198,166,83,.22);
+}
+.nsl-lib h1 { color:#f0eee8 !important; font-size:clamp(2.1rem,4.4vw,3.5rem) !important; letter-spacing:-.05em !important; }
+.nsl-lib h2 { color:#e7d18c !important; }
+.nsl-lib .nsl-read { color:#c3c6ca !important; line-height:1.85 !important; }
+.nsl-lib .nsl-toc,.nsl-lib .nsl-sources,.nsl-lib .nsl-lib-band {
+  background:linear-gradient(145deg,#151718,#0b0c0d) !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+  border-radius:11px !important;
+}
+.coa-table { border-color:rgba(198,166,83,.2) !important; }
+.coa-table th { color:#e2c978 !important; background:#141515 !important; }
+.coa-table td { color:#c4c6c8 !important; border-color:rgba(255,255,255,.08) !important; }
+.coa-note { background:#121414 !important; border:1px solid rgba(198,166,83,.25) !important; border-radius:10px !important; }
+@media(max-width:760px) {
+  .nsl-std-wrap { padding-left:1rem !important; padding-right:1rem !important; }
+  .nsl-lib .nsl-read { font-size:.97rem !important; }
+}
