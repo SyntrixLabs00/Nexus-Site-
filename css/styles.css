@@ -1261,3 +1261,91 @@ main > section:has(#catalog) > .nsl-note:nth-of-type(2) strong {
   #catalog .nsl-card, .nsl-compound-card { transition: none !important; }
   #catalog .nsl-card:hover, .nsl-compound-card:hover { transform: none; }
 }
+
+
+/* PHASE 3 — Research library, compound detail, and COA presentation */
+.nsl-lib {
+  color:#e9e7e0;
+  background:radial-gradient(ellipse at 82% 3%,rgba(201,169,75,.07),transparent 38%),#08090a;
+}
+.nsl-lib .nsl-lib-hero {
+  border-bottom:1px solid rgba(201,169,75,.18);
+  background:radial-gradient(ellipse at 12% 0%,rgba(201,169,75,.10),transparent 48%),linear-gradient(135deg,#101213,#08090a 70%);
+}
+.nsl-lib .nsl-lib-hero > section,
+.nsl-lib > section,
+.nsl-lib .nsl-lib-band > section {
+  max-width:1120px;
+  margin:0 auto;
+  padding:clamp(2.7rem,6vw,4.8rem) clamp(1rem,3vw,2rem);
+}
+.nsl-lib .nsl-lib-eyebrow {
+  color:#c9a94b;
+  font-size:.72rem;
+  font-weight:750;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+.nsl-lib h1,.nsl-lib h2 {color:#f0eee8;letter-spacing:-.035em;line-height:1.12}
+.nsl-lib h1 {max-width:900px;font-size:clamp(2.35rem,5vw,4rem)}
+.nsl-lib h2 {font-size:clamp(1.55rem,3vw,2.15rem)}
+.nsl-lib .nsl-lib-lead {max-width:760px;color:#c1c4c5;font-size:1.05rem;line-height:1.8}
+.nsl-lib .nsl-lib-note {color:#d2bd7b;font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}
+.nsl-lib .nsl-lib-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.nsl-lib .nsl-lib-card {
+  min-width:0;padding:1.35rem!important;border:1px solid rgba(255,255,255,.085)!important;
+  border-top:2px solid rgba(201,169,75,.68)!important;border-radius:10px;
+  background:linear-gradient(145deg,#17191a,#0d0f10)!important;
+  box-shadow:0 14px 35px rgba(0,0,0,.16);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.nsl-lib .nsl-lib-card:hover {transform:translateY(-2px);border-color:rgba(201,169,75,.38)!important}
+.nsl-lib .nsl-lib-card h3 {color:#e5d29b;font-size:1.03rem;line-height:1.35;letter-spacing:-.015em}
+.nsl-lib .nsl-lib-card p {color:#b8bdc0;font-size:.94rem;line-height:1.7}
+.nsl-lib .nsl-lib-card a:not(.nsl-lib-btn) {color:#e5d29b}
+.nsl-lib .nsl-lib-btn {
+  display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;margin-top:.45rem;
+  padding:.65rem 1rem;border:1px solid #c9a94b;border-radius:5px;
+  background:linear-gradient(135deg,#dfc477,#b99643);color:#151515!important;
+  font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+}
+.nsl-lib .nsl-lib-band {border-block:1px solid rgba(201,169,75,.13);background:linear-gradient(110deg,rgba(201,169,75,.055),rgba(255,255,255,.012))}
+.nsl-lib #article-list > article {margin:1rem 0!important}
+.nsl-lib a:focus-visible {outline:2px solid #e2c36e;outline-offset:4px}
+main:has(> section.coa-wrap) {padding:clamp(2.5rem,6vw,5rem) 1rem}
+.coa-wrap {max-width:1160px;margin:0 auto;padding:clamp(1.4rem,3vw,2.4rem);border:1px solid rgba(201,169,75,.16);border-radius:14px;background:linear-gradient(145deg,#141617,#0b0c0d);box-shadow:0 24px 65px rgba(0,0,0,.25)}
+.coa-wrap > .page-title {margin-bottom:1.4rem;color:#f0e6c8}
+.coa-wrap > p:first-of-type {max-width:900px;color:#bbc0c2;line-height:1.85}
+.coa-table {width:100%;margin:1.8rem 0;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:9px}
+.coa-table th {padding:.9rem .85rem;background:#202223;color:#e4ce8b;text-align:left;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.coa-table td {padding:.9rem .85rem;border-top:1px solid rgba(255,255,255,.065);color:#c5c8c8;font-size:.88rem;line-height:1.55;vertical-align:middle}
+.coa-table tbody tr {background:rgba(255,255,255,.012)}
+.coa-table tbody tr:nth-child(even) {background:rgba(255,255,255,.035)}
+.coa-table td:first-child {color:#eee9dc;font-weight:650}
+.coa-table a {color:#e3c775;font-weight:700;text-decoration:underline;text-decoration-color:rgba(227,199,117,.4);text-underline-offset:3px}
+.coa-table a:hover {color:#fff0bd}
+.coa-wrap .coa-note {padding-top:1rem;border-top:1px solid rgba(201,169,75,.15);color:#aeb4b6;font-size:.85rem}
+main:has(> section[style*="max-width:760px"]) > section[style*="max-width:760px"] {
+  max-width:900px!important;margin:clamp(2.5rem,6vw,5rem) auto!important;padding:clamp(1.5rem,4vw,3rem)!important;
+  border:1px solid rgba(201,169,75,.16);border-radius:14px;
+  background:radial-gradient(ellipse at 95% 0%,rgba(201,169,75,.07),transparent 45%),linear-gradient(145deg,#151718,#0b0c0d);
+  box-shadow:0 24px 65px rgba(0,0,0,.22);
+}
+main:has(> section[style*="max-width:760px"]) .page-title {margin-bottom:1.1rem;color:#f0e6c8}
+main:has(> section[style*="max-width:760px"]) > section > p {color:#c0c4c5;line-height:1.85}
+main:has(> section[style*="max-width:760px"]) > section > p[style*="color:#d4af37"] {color:#e0c675!important;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-weight:650;text-underline-offset:4px}
+@media(max-width:760px) {
+  .nsl-lib .nsl-lib-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coa-wrap {padding:1rem}
+  .coa-table {display:block;overflow-x:auto;white-space:nowrap}
+  .coa-table th,.coa-table td {padding:.75rem .65rem}
+}
+@media(max-width:520px) {
+  .nsl-lib .nsl-lib-grid {grid-template-columns:1fr}
+  .nsl-lib .nsl-lib-card {padding:1.15rem!important}
+}
+@media(prefers-reduced-motion:reduce) {
+  .nsl-lib .nsl-lib-card {transition:none}
+  .nsl-lib .nsl-lib-card:hover {transform:none}
+}
