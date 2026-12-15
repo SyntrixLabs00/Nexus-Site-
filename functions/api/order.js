@@ -1,10 +1,10 @@
 export const CATALOG = {
   bpc157: { name: "BPC-157", size: "10 mg", cents: 4900 },
-  ghkcu: { name: "GHK-Cu", size: "100 mg", cents: 6900 },
+  ghkcu: { name: "GHK-Cu", size: "100 mg", cents: 6500 },
   klow: { name: "KLOW", size: "80 mg", cents: 8900 },
-  motsc: { name: "MOTS-C", size: "40 mg", cents: 5900 },
-  reta: { name: "Retatrutide", size: "10 mg", cents: 7900 },
-  sema: { name: "Semaglutide", size: "5 mg", cents: 5500 },
+  motsc: { name: "MOTS-C", size: "40 mg", cents: 5500 },
+  reta: { name: "Retatrutide", size: "10 mg", cents: 6900 },
+  sema: { name: "Semaglutide", size: "5 mg", cents: 4900 },
   tb500: { name: "TB-500", size: "10 mg", cents: 4500 },
   tesa: { name: "Tesamorelin", size: "10 mg", cents: 6500 }
 };
