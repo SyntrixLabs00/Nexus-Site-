@@ -108,7 +108,7 @@
   </p>
 
   <p class="nsl-note" style="margin-bottom:1.5rem;">
-    <strong style="color:#d4af37;">Free shipping on orders over $250.</strong>
+    <strong style="color:#d4af37;">Free shipping on orders over $150.</strong>
   </p>
 
     <div class="nsl-cart" id="cart-box">
@@ -275,7 +275,7 @@
 (function () {
   var SHIPPING = 10;
   var HANDLING = 0;
-  var FREE_OVER = 250;
+  var FREE_OVER = 150;
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
   var KEY = "nsl-cart";
   var CODE_ENDS = Date.parse("2026-12-16T04:59:59.000Z");
@@ -441,7 +441,7 @@
     });
     lines.push("");
     lines.push("Products (" + t.vials + " vials): " + money(t.sub));
-    lines.push("Shipping: " + money(t.ship + t.hand) + (t.free ? " (free on product total over $250)" : " (flat $10.00, United States)"));
+    lines.push("Shipping: " + money(t.ship + t.hand) + (t.free ? " (free on product total over $150)" : " (flat $10.00, United States)"));
     lines.push("Inquiry total: " + money(t.total));
     lines.push("Tax is not included.");
     lines.push("");
@@ -540,12 +540,12 @@
       html += "<button type=\"button\" class=\"nsl-remove\" data-remove=\"" + esc(id) + "\">Remove</button></div></div>";
     });
     html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship + t.hand) + "</span></div>";
+    html += "<div class=\"nsl-money\"><span>Shipping &amp; handling</span><span>" + money(t.ship + t.hand) + "</span></div>";
     var off = discountCents(t.sub, formCode(kept)) / 100;
     if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
     var due = t.total - off;
     html += "<div class=\"nsl-money total\"><span>" + (bitcoinOn ? "Pay this" : "Total") + "</span><span>" + money(due) + "</span></div>";
-    html += "<p class=\"nsl-why\">Free shipping on orders over $250.</p>";
+    html += "<p class=\"nsl-why\">Free shipping on orders over $150.</p>";
     if (t.free) {
       html += "<p class=\"nsl-push\">Free shipping on this order.</p>";
     } else {
