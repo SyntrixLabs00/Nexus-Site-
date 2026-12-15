@@ -424,7 +424,7 @@
     if (city.length < 2 || city.length > 60 || /[<>]/.test(city)) out.push(["city", "Enter a city."]);
     if (!validState(state)) out.push(["state", "Enter a U.S. state. This request ships inside the United States only."]);
     if (!/^\d{5}(-\d{4})?$/.test(zip)) out.push(["zip", "Enter a 5-digit ZIP code."]);
-    if (!f.ruo.checked) out.push(["ruo", "Check the research-use statement before emailing the inquiry."]);
+    if (!f.ruo.checked) out.push(["ruo", "Confirm the research-use statement before continuing to checkout."]);
     return out;
   }
   function inquiryText(t, f) {
