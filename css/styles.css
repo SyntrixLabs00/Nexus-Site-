@@ -1349,3 +1349,43 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
   .nsl-lib .nsl-lib-card {transition:none}
   .nsl-lib .nsl-lib-card:hover {transform:none}
 }
+
+
+/* Phase 3 refinement — shared Research Library landing-page wrappers */
+.nsl-lib .nsl-lib-bleed-hero {
+  border-bottom:1px solid rgba(201,169,75,.18);
+  background:radial-gradient(ellipse at 12% 0%,rgba(201,169,75,.11),transparent 48%),linear-gradient(135deg,#101213,#08090a 70%)!important;
+}
+.nsl-lib .nsl-lib-wrap {
+  max-width:1120px!important;
+  padding-left:clamp(1rem,3vw,2rem)!important;
+  padding-right:clamp(1rem,3vw,2rem)!important;
+}
+.nsl-lib .nsl-lib-deck {
+  color:#e4d39e!important;
+  font-size:clamp(1.15rem,2.2vw,1.55rem)!important;
+  letter-spacing:-.02em;
+}
+.nsl-lib .nsl-lib-rule {
+  display:block;width:62px;height:2px;margin:1.25rem 0;
+  background:linear-gradient(90deg,#d5b65d,transparent);
+}
+.nsl-lib .nsl-lib-slogan {color:#d9c27f!important;font-size:.82rem;letter-spacing:.13em}
+.nsl-lib .nsl-lib-bleed-alt {
+  border-block:1px solid rgba(201,169,75,.13);
+  background:linear-gradient(110deg,rgba(201,169,75,.055),rgba(255,255,255,.012))!important;
+}
+.nsl-lib .nsl-lib-panel {
+  padding:clamp(1.3rem,3vw,2rem)!important;
+  border:1px solid rgba(201,169,75,.17)!important;
+  border-radius:14px!important;
+  background:linear-gradient(145deg,#141617,#0b0c0d)!important;
+  box-shadow:0 22px 55px rgba(0,0,0,.22);
+}
+.nsl-lib .nsl-lib-actions {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.nsl-lib .nsl-lib-btn-ghost {background:transparent!important;color:#e2ca82!important}
+.nsl-lib .nsl-lib-soon {color:#d7bf78!important;letter-spacing:.09em;text-transform:uppercase;font-size:.68rem}
+@media(max-width:620px) {
+  .nsl-lib .nsl-lib-actions {display:grid;grid-template-columns:1fr}
+  .nsl-lib .nsl-lib-actions .nsl-lib-btn {width:100%}
+}
