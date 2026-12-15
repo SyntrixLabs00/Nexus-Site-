@@ -441,7 +441,7 @@
     });
     lines.push("");
     lines.push("Products (" + t.vials + " vials): " + money(t.sub));
-    lines.push("Shipping & handling: " + money(t.ship + t.hand) + (t.free ? " (free on product total over $250)" : " (flat $10.00, United States)"));
+    lines.push("Shipping: " + money(t.ship + t.hand) + (t.free ? " (free on product total over $250)" : " (flat $10.00, United States)"));
     lines.push("Inquiry total: " + money(t.total));
     lines.push("Tax is not included.");
     lines.push("");
@@ -540,7 +540,7 @@
       html += "<button type=\"button\" class=\"nsl-remove\" data-remove=\"" + esc(id) + "\">Remove</button></div></div>";
     });
     html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Shipping &amp; handling</span><span>" + money(t.ship + t.hand) + "</span></div>";
+    html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship + t.hand) + "</span></div>";
     var off = discountCents(t.sub, formCode(kept)) / 100;
     if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
     var due = t.total - off;
