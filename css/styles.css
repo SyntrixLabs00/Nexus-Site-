@@ -1389,3 +1389,25 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
   .nsl-lib .nsl-lib-actions {display:grid;grid-template-columns:1fr}
   .nsl-lib .nsl-lib-actions .nsl-lib-btn {width:100%}
 }
+
+
+/* FIRST10 promotion — restore premium dark-header contrast */
+#nsl-coupon {
+  background: #08090a !important;
+  color: #f5d76e !important;
+  border-top: 1px solid rgba(201,169,75,.34);
+  border-bottom: 1px solid rgba(201,169,75,.34);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+#nsl-coupon p { color: #f5d76e !important; }
+#nsl-coupon a,
+#nsl-coupon a:visited {
+  color: #f5d76e !important;
+  text-decoration-color: rgba(245,215,110,.72);
+  text-underline-offset: 3px;
+}
+#nsl-coupon a:hover,
+#nsl-coupon a:focus-visible { color: #fff2c2 !important; }
+#nsl-coupon .nsl-coupon-x { color: #f5d76e !important; }
+#nsl-coupon .nsl-coupon-x:hover,
+#nsl-coupon .nsl-coupon-x:focus-visible { color: #fff !important; }
