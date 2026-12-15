@@ -8,8 +8,23 @@
   <meta name="description" content="Batch certificates of analysis for stocked research materials. Published certificates identify in-house testing, not independent third-party verification.">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
-    .coa-wrap { max-width: 1100px; margin: 0 auto; padding: 3.5rem 2rem; }
-    .coa-wrap p { color: #a0a0a0; margin-bottom: 1rem; }
+    .coa-wrap { max-width: 1100px; margin: 0 auto; padding: 3.8rem 2rem 4.5rem; }
+    .coa-intro { max-width: 760px; margin: 0 0 2rem; }
+    .coa-eyebrow { margin: 0 0 .75rem; color: #d5bc76; font-size: .72rem; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
+    .coa-intro .page-title { margin: 0 0 1rem; }
+    .coa-lead { max-width: 700px; margin: 0; color: #c4c6c8; font-size: 1.06rem; line-height: 1.82; }
+    .coa-disclosure { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: start; margin: 2rem 0 2.2rem; padding: 1.35rem 1.5rem; border: 1px solid rgba(212,175,55,.28); border-left: 3px solid #d4af37; background: linear-gradient(110deg, rgba(212,175,55,.07), rgba(255,255,255,.015)); }
+    .coa-disclosure strong { color: #f0dfaa; font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; }
+    .coa-disclosure p { margin: 0; color: #c4c6c8; font-size: .92rem; line-height: 1.75; }
+    .coa-record-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin: 2.4rem 0 .7rem; }
+    .coa-record-heading h2 { margin: 0; color: #f0e6c8; font-size: 1.25rem; }
+    .coa-record-count { color: #a8a9aa; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .coa-table { width: 100%; border-collapse: collapse; margin-top: .7rem; }
+    .coa-wrap > .coa-note { max-width: 720px; color: #96999b; font-size: .84rem; line-height: 1.7; margin-top: 1.2rem; }
+    @media (max-width: 640px) {
+      .coa-wrap { padding: 2.8rem 1rem 3.5rem; }
+      .coa-disclosure { grid-template-columns: 1fr; gap: .5rem; padding: 1.1rem; }
+    }
     .coa-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
     .coa-table th, .coa-table td { text-align: left; padding: 0.85rem 0.7rem; border-bottom: 1px solid rgba(212,175,55,0.25); vertical-align: top; }
     .coa-table th { color: #d4af37; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -62,16 +77,30 @@
 </header>
 <main>
   <section class="coa-wrap">
-    <h1 class="page-title">Certificates of Analysis</h1>
-    <p>Analytical Documentation
+    <div class="coa-intro">
+      <p class="coa-eyebrow">Analytical documentation</p>
+      <h1 class="page-title">Certificates of Analysis</h1>
+      <p class="coa-lead">
+        Transparency begins with documentation. Review the batch-specific records
+        published for our listed research compounds, including the analytical
+        information and results reported in each certificate.
+      </p>
+    </div>
 
-Transparency begins with documentation.
+    <aside class="coa-disclosure" aria-label="Testing disclosure">
+      <strong>Testing disclosure</strong>
+      <p>
+        The currently published certificates identify testing as in-house.
+        These records provide batch-specific analytical documentation; they
+        are not independent third-party verification. We make that distinction
+        explicit so the scope of each record is clear.
+      </p>
+    </aside>
 
-Nexus Sequence Labs provides batch-specific Certificates of Analysis (COAs) for listed research compounds. These documents present the analytical information reported for each respective batch, including available purity results and testing details.
-
-The currently published certificates identify the testing standard as in-house. These records provide batch-specific analytical documentation and should not be interpreted as independent third-party verification.
-
-We believe accurate documentation and clear disclosure are essential to responsible research sourcing.</p>
+    <div class="coa-record-heading">
+      <h2>Published batch records</h2>
+      <span class="coa-record-count">8 certificates listed</span>
+    </div>
 
     <table class="coa-table">
       <thead>
