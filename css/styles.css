@@ -1063,3 +1063,201 @@ footer a {
 @media (prefers-reduced-motion: reduce) {
   .nsl-add:hover, .nsl-go:hover, .nsl-land-btn:hover, .nsl-std-btn:hover { transform: none; }
 }
+
+
+/* PHASE 2 — Shop and catalog art direction */
+main > section:has(#catalog) {
+  max-width: 1240px !important;
+  padding: clamp(3rem,6vw,5.25rem) clamp(1rem,3vw,2rem) 5rem !important;
+}
+main > section:has(#catalog) > .page-title {
+  max-width: 760px;
+  margin-bottom: .9rem !important;
+}
+main > section:has(#catalog) > .nsl-note:first-of-type {
+  max-width: 680px;
+  color: #b9bdc1 !important;
+  font-size: 1.04rem !important;
+  line-height: 1.8 !important;
+}
+main > section:has(#catalog) > .nsl-note:nth-of-type(2) {
+  display: inline-flex;
+  align-items: center;
+  padding: .55rem .85rem;
+  border: 1px solid rgba(201,169,75,.23);
+  border-radius: 999px;
+  background: rgba(201,169,75,.055);
+  font-size: .78rem !important;
+  letter-spacing: .025em;
+}
+main > section:has(#catalog) > .nsl-note:nth-of-type(2) strong {
+  color: #e3ca83 !important;
+  font-weight: 650;
+}
+#catalog.nsl-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+#catalog .nsl-card {
+  position: relative;
+  overflow: hidden;
+  padding: .9rem !important;
+  border-radius: 13px !important;
+  background: linear-gradient(155deg,#17191a 0%,#101213 58%,#0b0c0d 100%) !important;
+  border: 1px solid rgba(255,255,255,.085) !important;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+#catalog .nsl-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(213,183,99,.55),transparent);
+  opacity: .65;
+}
+#catalog .nsl-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201,169,75,.4) !important;
+  box-shadow: 0 22px 48px rgba(0,0,0,.32) !important;
+}
+#catalog .nsl-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  padding: .8rem;
+  margin: 0 0 1rem;
+  border: 1px solid rgba(255,255,255,.055) !important;
+  border-radius: 9px !important;
+  background: radial-gradient(ellipse at 50% 42%,rgba(201,169,75,.075),transparent 66%),#090a0b !important;
+}
+#catalog .nsl-card h3 {
+  margin: 0 0 .35rem;
+  color: #e8d49a !important;
+  font-size: 1.12rem;
+  letter-spacing: -.025em;
+}
+#catalog .nsl-meta {
+  color: #a7adb2;
+  font-size: .8rem;
+  letter-spacing: .015em;
+}
+#catalog .nsl-price {
+  margin: .8rem 0 1rem;
+  color: #f0eee8;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+#catalog .nsl-row {
+  gap: .35rem;
+  margin-top: auto;
+}
+#catalog .nsl-step {
+  width: 2.15rem;
+  height: 2.45rem;
+  background: #202223 !important;
+  color: #e5d39d !important;
+  border: 1px solid rgba(201,169,75,.2) !important;
+  border-radius: 6px !important;
+}
+#catalog .nsl-qty {
+  width: 2.9rem;
+  height: 2.45rem;
+  border-radius: 6px !important;
+  border-color: rgba(255,255,255,.13) !important;
+}
+#catalog .nsl-add {
+  min-height: 2.45rem;
+  border: 1px solid #d4b65f !important;
+  border-radius: 6px !important;
+  background: linear-gradient(135deg,#e1c777,#b9963e) !important;
+  color: #111 !important;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#catalog .nsl-links {
+  margin: .95rem 0 0;
+  padding-top: .75rem;
+  border-top: 1px solid rgba(255,255,255,.07);
+  color: #aeb2b6;
+  font-size: .75rem;
+  line-height: 1.9;
+}
+#catalog .nsl-links a { color: #cdb66f; }
+#catalog .nsl-links a:hover { color: #f1dfa8; }
+#cart-box.nsl-cart {
+  margin: 2rem 0 1.7rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg,rgba(23,25,26,.98),rgba(11,12,13,.98)) !important;
+}
+#cart-box > h3 {
+  color: #e3ce91 !important;
+  font-size: .8rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#cart-box .nsl-money.total { color: #e6cf8b; }
+#cart-box .nsl-push { color: #d6bd78; }
+#cart-box .nsl-go {
+  background: linear-gradient(135deg,#e1c777,#b9963e) !important;
+  color: #111 !important;
+}
+.nsl-bar {
+  backdrop-filter: blur(16px);
+  background: rgba(7,8,9,.94) !important;
+}
+.nsl-compounds-page {
+  padding-top: clamp(3.5rem,7vw,6rem) !important;
+  padding-bottom: clamp(3.5rem,7vw,6rem) !important;
+}
+.nsl-compounds-grid { gap: 1rem !important; }
+.nsl-compound-card {
+  min-height: 220px !important;
+  padding: 1.45rem !important;
+  background: linear-gradient(150deg,#181a1b,#0c0d0e) !important;
+  border-color: rgba(255,255,255,.085) !important;
+  border-radius: 13px !important;
+  transition: transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.nsl-compound-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201,169,75,.43) !important;
+}
+.nsl-compound-card h2 {
+  color: #eee9dc !important;
+  font-size: 1.38rem !important;
+  text-transform: none !important;
+  letter-spacing: -.045em !important;
+}
+.nsl-compound-status {
+  display: inline-flex;
+  padding: .28rem .5rem;
+  border: 1px solid rgba(201,169,75,.2);
+  border-radius: 999px;
+  background: rgba(201,169,75,.06);
+}
+.nsl-compounds-footnote {
+  border-color: rgba(201,169,75,.2) !important;
+  background: rgba(201,169,75,.035) !important;
+}
+@media(max-width:980px) {
+  #catalog.nsl-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  #catalog.nsl-grid { grid-template-columns: 1fr; gap: .85rem; }
+  #catalog .nsl-card { display: grid; grid-template-columns: 108px minmax(0,1fr); column-gap: .9rem; align-items: start; }
+  #catalog .nsl-card img { grid-row: 1 / span 4; height: 125px; margin: 0; padding: .35rem; }
+  #catalog .nsl-card h3 { align-self: end; }
+  #catalog .nsl-card .nsl-meta, #catalog .nsl-card .nsl-price { grid-column: 2; }
+  #catalog .nsl-card .nsl-price { margin: .35rem 0 .65rem; }
+  #catalog .nsl-card .nsl-row, #catalog .nsl-card .nsl-links { grid-column: 1 / -1; }
+  #catalog .nsl-card .nsl-links { margin-top: .8rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #catalog .nsl-card, .nsl-compound-card { transition: none !important; }
+  #catalog .nsl-card:hover, .nsl-compound-card:hover { transform: none; }
+}
