@@ -120,7 +120,7 @@
   </p>
 
   <p class="nsl-note">
-    <strong style="color:#d4af37;">Shipping:</strong> $12 shipping + $5 handling. Both are waived on product subtotals over $250.
+    <strong style="color:#d4af37;">Shipping &amp; handling:</strong> $10 flat. Free on product subtotals over $250.
   </p>
 
   <p class="nsl-note" style="margin-bottom:1.5rem;">
@@ -289,8 +289,8 @@
 
 <script>
 (function () {
-  var SHIPPING = 12;
-  var HANDLING = 5;
+  var SHIPPING = 10;
+  var HANDLING = 0;
   var FREE_OVER = 250;
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
   var KEY = "nsl-cart";
@@ -457,8 +457,7 @@
     });
     lines.push("");
     lines.push("Products (" + t.vials + " vials): " + money(t.sub));
-    lines.push("Shipping: " + money(t.ship) + (t.free ? " (product total is over $250)" : " (flat $12.00, United States)"));
-    lines.push("Handling: " + money(t.hand) + (t.free ? " (product total is over $250)" : " (flat $5.00)"));
+    lines.push("Shipping & handling: " + money(t.ship + t.hand) + (t.free ? " (free on product total over $250)" : " (flat $10.00, United States)"));
     lines.push("Inquiry total: " + money(t.total));
     lines.push("Tax is not included.");
     lines.push("");
@@ -557,8 +556,7 @@
       html += "<button type=\"button\" class=\"nsl-remove\" data-remove=\"" + esc(id) + "\">Remove</button></div></div>";
     });
     html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Shipping</span><span>" + money(t.ship) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Handling</span><span>" + money(t.hand) + "</span></div>";
+    html += "<div class=\"nsl-money\"><span>Shipping &amp; handling</span><span>" + money(t.ship + t.hand) + "</span></div>";
     var off = discountCents(t.sub, formCode(kept)) / 100;
     if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
     var due = t.total - off;
