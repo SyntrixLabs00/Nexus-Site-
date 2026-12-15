@@ -431,14 +431,25 @@
     border-color: rgba(212,175,55,.11);
   }
   .nsl-premium-emblem-caption {
-    position: absolute;
-    bottom: 1.5rem;
-    color: #a98b39 !important;
-    font-size: .58rem !important;
+    position: relative;
+    z-index: 2;
+    bottom: auto;
+    display: inline-block;
+    max-width: 100%;
+    padding: .45rem .7rem;
+    color: #d4af37 !important;
+    background: rgba(5, 5, 5, .94);
+    border-top: 1px solid rgba(212,175,55,.28);
+    font-size: .62rem !important;
     font-weight: 700;
-    letter-spacing: .24em;
+    letter-spacing: .2em;
+    line-height: 1.6;
     text-align: center;
-    margin: 0 !important;
+    margin: .35rem 0 0 !important;
+  }
+  .nsl-premium-emblem-wrap {
+    flex-direction: column;
+    padding-bottom: .5rem;
   }
   .nsl-land-bleed-hero {
     background:
@@ -485,7 +496,6 @@
     .nsl-premium-emblem-wrap .nsl-land-badge { width: min(66vw, 250px); }
     .nsl-premium-orbit { width: min(78vw, 310px); }
     .nsl-premium-orbit-two { width: min(62vw, 250px); }
-    .nsl-premium-emblem-caption { bottom: .35rem; }
     .nsl-premium-copy { grid-row: 2; }
     .nsl-premium-copy h1 { font-size: clamp(3rem, 12vw, 4.4rem); }
     .nsl-land-block, .nsl-land-split { padding-top: 3.25rem; padding-bottom: 3.25rem; }
