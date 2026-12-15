@@ -726,7 +726,11 @@ footer a:hover { color: var(--gold-bright); }
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 calc((1180px - 100vw) / 2);
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   background: linear-gradient(180deg, #f3f1eb, #eae7df);
   border-top: 1px solid #fff;
   border-bottom: 1px solid #d9d5ca;
@@ -772,8 +776,4 @@ footer a:hover { color: var(--gold-bright); }
 .nsl-land > section[aria-labelledby="available-title"] .nsl-land-catalog {
   scrollbar-color: #b99a4d #e5e1d7;
 }
-@media (max-width: 760px) {
-  .nsl-land > section[aria-labelledby="available-title"]::before {
-    inset: 0 -100vw;
-  }
-}
+
