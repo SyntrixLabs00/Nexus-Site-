@@ -3,183 +3,247 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Research Library — Nexus Sequence Labs</title>
+  <title>Research Library — Nexus Sequence Labs</title>
   <link rel="canonical" href="https://nexussequencelabs.com/research/">
-  <meta name="description" content="The Nexus Sequence Labs research library. Read how a scientific result should be handled, separate from the compound list.">
-  <link rel="stylesheet" href="/css/styles.css">
-  <style>
-.nsl-lib {
-  background:
-    radial-gradient(ellipse at 80% 8%, rgba(212, 175, 55, 0.10), transparent 42%),
-    radial-gradient(ellipse at 10% 40%, rgba(212, 175, 55, 0.06), transparent 46%),
-    linear-gradient(rgba(212, 175, 55, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
-    #050505;
-  background-size: auto, auto, 56px 56px, 56px 56px, auto;
-}
-.nsl-lib-bleed { background: transparent; }
-    .nsl-lib-bleed-hero {
-      background: radial-gradient(ellipse at 12% 0%, rgba(212,175,55,.09), transparent 42%), linear-gradient(rgba(212,175,55,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.03) 1px, transparent 1px), #050505;
-      background-size: auto, 56px 56px, 56px 56px, auto;
-      border-bottom: 1px solid rgba(212,175,55,.16);
-    }
-    .nsl-lib-bleed-alt { background: rgba(0,0,0,0.45); border-top: 1px solid rgba(212,175,55,.12); border-bottom: 1px solid rgba(212,175,55,.12); }
-    .nsl-lib-wrap { max-width: 1100px; margin: 0 auto; padding: 3.6rem 1.5rem; }
-    .nsl-lib section.nsl-lib-wrap { max-width: 1100px; margin: 0 auto; padding: 3.6rem 1.5rem; }
-    .nsl-lib-eyebrow { color: #b9b9b9; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.9rem; }
-    .nsl-lib h1, .nsl-lib h2 { text-transform: none; letter-spacing: -0.02em; border: 0; padding: 0; color: #f4f4f4; font-weight: 650; line-height: 1.15; }
-    .nsl-lib h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin: 0 0 0.8rem; max-width: 12ch; }
-    .nsl-lib h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 0.85rem; }
-    .nsl-lib h2::after, .nsl-lib-rule { content: ""; display: block; width: 3rem; height: 1px; margin: 0.9rem 0 1rem; background: #d4af37; }
-    .nsl-lib h2::after { margin-top: 0.8rem; }
-    .nsl-lib-deck { color: #f5d76e; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; margin: 0; max-width: 22ch; }
-    .nsl-lib p { color: #c8c8c8; font-size: 1.02rem; line-height: 1.7; }
-    .nsl-lib-lead { max-width: 40rem; margin: 0 0 0.8rem; }
-    .nsl-lib-slogan { color: #d4af37; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; margin: 0 0 0.8rem; }
-    .nsl-lib-note { color: #a3a3a3; font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0; }
-    .nsl-lib-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; margin-top: 0.4rem; }
-    a.nsl-lib-card { grid-column: span 2; display: flex; flex-direction: column; background: #0c0c0c; border: 1px solid rgba(212,175,55,.22); border-top: 2px solid #d4af37; padding: 1.3rem 1.15rem 1.15rem; color: inherit; text-decoration: none; }
-    a.nsl-lib-card:hover { border-color: rgba(212,175,55,.55); background: #101010; color: inherit; }
-    .nsl-lib-icon { width: 28px; height: 28px; display: block; margin-bottom: 0.85rem; stroke: #d4af37; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-    .nsl-lib-card h3 { color: #f5d76e; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.55rem; }
-    .nsl-lib-card p { margin: 0; font-size: 0.96rem; color: #c8c8c8; }
-    .nsl-lib-soon { display: inline-block; margin-top: auto; padding-top: 0.95rem; color: #f5d76e; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-    .nsl-lib-panel { border: 1px solid rgba(212,175,55,.35); background: #080808; padding: 1.45rem 1.3rem 1.3rem; }
-    .nsl-lib-kicker { color: #d4af37; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.7rem; }
-    .nsl-lib-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.15rem; }
-    a.nsl-lib-btn { display: inline-block; background: #d4af37; color: #16140c; font-weight: 700; font-size: 0.92rem; padding: 0.75rem 1.15rem; border: 1px solid #d4af37; text-decoration: none; }
-    a.nsl-lib-btn:hover { background: #e3c25a; color: #16140c; }
-    a.nsl-lib-btn-ghost { background: transparent; color: #f5d76e; border-color: rgba(212,175,55,.7); }
-    a.nsl-lib-btn-ghost:hover { color: #fff; border-color: #f5d76e; background: transparent; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #f5d76e; outline-offset: 3px; }
-    @media (max-width: 900px) { .nsl-lib-grid { grid-template-columns: 1fr 1fr; } a.nsl-lib-card { grid-column: auto; } }
-    @media (max-width: 640px) { .nsl-lib-grid { grid-template-columns: 1fr; } .nsl-lib-wrap, .nsl-lib section.nsl-lib-wrap { padding: 2.5rem 1.15rem; } .nsl-lib h1, .nsl-lib-deck { max-width: none; } }
-  </style>
-
-  <!-- nsl-seo -->
-  <meta name="robots" content="index,follow">
+  <meta name="description" content="Explore the Nexus Sequence Labs research library: scientific explainers, study breakdowns, research fundamentals, and evidence-aware reading guides.">
   <meta name="theme-color" content="#050505">
   <link rel="icon" href="/mark.png">
+  <link rel="stylesheet" href="/css/styles.css">
   <meta property="og:site_name" content="Nexus Sequence Labs">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Research Library — Nexus Sequence Labs">
-  <meta property="og:description" content="The Nexus Sequence Labs research library. Read how a scientific result should be handled, separate from the compound list.">
+  <meta property="og:title" content="Research Library — Nexus Sequence Labs">
+  <meta property="og:description" content="Science deserves context. Explore research explainers, published study breakdowns, and evidence-aware reading guides.">
   <meta property="og:url" content="https://nexussequencelabs.com/research/">
   <meta property="og:image" content="https://nexussequencelabs.com/mark.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="The Research Library — Nexus Sequence Labs">
-  <meta name="twitter:description" content="The Nexus Sequence Labs research library. Read how a scientific result should be handled, separate from the compound list.">
+  <meta name="twitter:title" content="Research Library — Nexus Sequence Labs">
+  <meta name="twitter:description" content="Science deserves context. Explore research explainers, published study breakdowns, and evidence-aware reading guides.">
   <meta name="twitter:image" content="https://nexussequencelabs.com/mark.png">
+  <style>
+    .nsl-rx { --gold:#d4af37; --gold-soft:#f5d76e; --ink:#050505; --panel:#0c0c0c; background:var(--ink); color:#f4f4f4; }
+    .nsl-rx * { box-sizing:border-box; }
+    .nsl-rx a:focus-visible, .nsl-rx input:focus-visible { outline:2px solid var(--gold-soft); outline-offset:4px; }
+    .rx-wrap { width:min(1160px,100%); margin:0 auto; padding:0 1.5rem; }
+    .rx-hero { position:relative; overflow:hidden; border-bottom:1px solid rgba(212,175,55,.22); background:radial-gradient(ellipse at 78% 42%,rgba(212,175,55,.13),transparent 34%),linear-gradient(115deg,rgba(212,175,55,.045),transparent 48%),#050505; }
+    .rx-hero-inner { min-height:470px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:2rem; padding-top:4.7rem; padding-bottom:4.7rem; }
+    .rx-eyebrow { color:#c7c7c7; font-size:.72rem; font-weight:700; letter-spacing:.19em; text-transform:uppercase; margin:0 0 1.2rem; }
+    .rx-hero h1 { color:#f7f5ef; font-family:Georgia,"Times New Roman",serif; font-size:clamp(3rem,6vw,5.4rem); font-weight:500; letter-spacing:-.045em; line-height:.99; max-width:720px; margin:0 0 1.2rem; text-transform:none; }
+    .rx-hero h1 span { color:var(--gold-soft); }
+    .rx-deck { color:#d1d1d1; max-width:610px; font-size:1.08rem; line-height:1.8; margin:0; }
+    .rx-tagline { color:var(--gold); font-size:.76rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:1.6rem 0 0; }
+    .rx-hero-art { min-height:320px; position:relative; display:grid; place-items:center; }
+    .rx-orbit { position:absolute; width:min(88%,360px); aspect-ratio:1; border:1px solid rgba(212,175,55,.24); border-radius:50%; box-shadow:0 0 70px rgba(212,175,55,.07),inset 0 0 50px rgba(212,175,55,.035); }
+    .rx-orbit:before,.rx-orbit:after { content:""; position:absolute; inset:13%; border:1px solid rgba(212,175,55,.16); border-radius:50%; transform:rotate(58deg) scaleX(.42); }
+    .rx-orbit:after { transform:rotate(-58deg) scaleX(.42); }
+    .rx-core { position:relative; width:112px; aspect-ratio:1; display:grid; place-items:center; border:1px solid rgba(245,215,110,.55); border-radius:50%; color:var(--gold-soft); background:radial-gradient(circle,rgba(212,175,55,.16),rgba(5,5,5,.96) 70%); font-family:Georgia,serif; font-size:2rem; box-shadow:0 0 45px rgba(212,175,55,.12); }
+    .rx-art-caption { position:absolute; bottom:8%; color:#9b9277; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; }
+    .rx-intro { padding-top:4.3rem; padding-bottom:2.5rem; }
+    .rx-section-kicker { color:var(--gold); font-size:.7rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; margin:0 0 .75rem; }
+    .rx-section-title { color:#f5f2e9; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:500; letter-spacing:-.025em; line-height:1.15; margin:0 0 .8rem; text-transform:none; }
+    .rx-section-copy { color:#bdbdbd; max-width:690px; line-height:1.75; margin:0; }
+    .rx-route-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; padding-top:1.7rem; }
+    .rx-route { min-height:205px; display:flex; flex-direction:column; padding:1.5rem; background:linear-gradient(145deg,#11110f,#080808 72%); border:1px solid rgba(212,175,55,.23); border-top:2px solid var(--gold); text-decoration:none; transition:transform .2s,border-color .2s,background .2s; }
+    .rx-route:hover { transform:translateY(-3px); border-color:rgba(245,215,110,.65); background:#111; }
+    .rx-route-num { color:#8f8153; font-family:Georgia,serif; font-size:1.8rem; margin-bottom:1rem; }
+    .rx-route h3 { color:var(--gold-soft); font-size:.94rem; letter-spacing:.1em; text-transform:uppercase; margin:0 0 .6rem; }
+    .rx-route p { color:#bdbdbd; font-size:.94rem; line-height:1.65; margin:0; }
+    .rx-route span { color:var(--gold); font-size:.72rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; margin-top:auto; padding-top:1.2rem; }
+    .rx-feature-band { margin-top:2rem; padding:3.8rem 0; background:linear-gradient(90deg,#0b0b09,#090909); border-top:1px solid rgba(212,175,55,.14); border-bottom:1px solid rgba(212,175,55,.14); }
+    .rx-feature-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:1.5rem; align-items:stretch; }
+    .rx-feature-main { padding:2rem; background:radial-gradient(ellipse at 100% 0%,rgba(212,175,55,.09),transparent 48%),#0d0d0c; border:1px solid rgba(212,175,55,.28); }
+    .rx-feature-main h2 { color:#f5f2e9; font-family:Georgia,serif; font-size:clamp(1.7rem,3vw,2.4rem); font-weight:500; line-height:1.15; margin:.35rem 0 .8rem; text-transform:none; }
+    .rx-feature-main p { color:#bdbdbd; line-height:1.75; }
+    .rx-link { display:inline-flex; align-items:center; gap:.7rem; margin-top:.8rem; color:var(--gold-soft); font-size:.78rem; font-weight:700; letter-spacing:.13em; text-decoration:none; text-transform:uppercase; }
+    .rx-link:after { content:"→"; font-size:1rem; }
+    .rx-feature-side { display:grid; gap:1rem; }
+    .rx-mini { padding:1.35rem 1.4rem; border:1px solid rgba(212,175,55,.18); background:#090909; }
+    .rx-mini small { color:#9e8c51; font-size:.67rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .rx-mini h3 { color:#f1d875; font-size:1rem; margin:.55rem 0 .4rem; }
+    .rx-mini p { color:#aaa; font-size:.9rem; line-height:1.6; margin:0; }
+    .rx-library { padding-top:4.2rem; padding-bottom:4.4rem; }
+    .rx-library-head { display:flex; align-items:end; justify-content:space-between; gap:1.5rem; margin-bottom:1.5rem; }
+    .rx-search-wrap { width:min(360px,100%); }
+    .rx-search-label { display:block; color:#aaa; font-size:.7rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase; margin-bottom:.5rem; }
+    .rx-search { width:100%; padding:.9rem 1rem; color:#f4f4f4; background:#0d0d0d; border:1px solid rgba(212,175,55,.35); border-radius:2px; font:inherit; }
+    .rx-search::placeholder { color:#777; }
+    .rx-filter-row { display:flex; flex-wrap:wrap; gap:.55rem; margin:0 0 1.4rem; }
+    .rx-filter { border:1px solid rgba(212,175,55,.28); background:#090909; color:#c8c8c8; padding:.55rem .85rem; font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+    .rx-filter[aria-pressed="true"] { background:var(--gold); border-color:var(--gold); color:#17140b; }
+    .rx-results { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+    .rx-item { display:flex; flex-direction:column; min-height:205px; padding:1.3rem; background:#0b0b0b; border:1px solid rgba(212,175,55,.2); transition:border-color .2s,background .2s; }
+    .rx-item:hover { border-color:rgba(245,215,110,.55); background:#10100e; }
+    .rx-item[hidden] { display:none; }
+    .rx-item-type { color:#a18b4d; font-size:.66rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; margin:0 0 .8rem; }
+    .rx-item h3 { color:#f2d875; font-size:1rem; line-height:1.35; margin:0 0 .6rem; }
+    .rx-item h3 a { color:inherit; text-decoration:none; }
+    .rx-item p { color:#b7b7b7; font-size:.91rem; line-height:1.65; margin:0; }
+    .rx-item .rx-link { margin-top:auto; padding-top:1rem; }
+    .rx-empty { display:none; padding:1.5rem; border:1px dashed rgba(212,175,55,.25); color:#aaa; }
+    .rx-empty.is-visible { display:block; }
+    .rx-method-band { background:#080808; border-top:1px solid rgba(212,175,55,.14); }
+    .rx-method { padding-top:3.8rem; padding-bottom:3.8rem; }
+    .rx-method-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; margin-top:1.5rem; background:rgba(212,175,55,.2); border:1px solid rgba(212,175,55,.2); }
+    .rx-method-step { padding:1.25rem; background:#090909; }
+    .rx-method-step b { display:block; color:var(--gold-soft); font-family:Georgia,serif; font-size:1.45rem; font-weight:500; margin-bottom:.55rem; }
+    .rx-method-step span { color:#bdbdbd; font-size:.88rem; line-height:1.6; }
+    .rx-bottom { padding-top:2.8rem; padding-bottom:3.6rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1.2rem; }
+    .rx-bottom p { color:#aaa; max-width:650px; line-height:1.7; margin:0; }
+    .rx-button { display:inline-block; padding:.85rem 1.15rem; color:#17140b; background:var(--gold); border:1px solid var(--gold); font-size:.75rem; font-weight:800; letter-spacing:.12em; text-decoration:none; text-transform:uppercase; }
+    .rx-button:hover { background:var(--gold-soft); color:#17140b; }
+    @media(max-width:850px) { .rx-hero-inner { grid-template-columns:1fr; min-height:auto; padding-top:3.5rem; padding-bottom:2.7rem; } .rx-hero-art { min-height:230px; grid-row:1; } .rx-orbit { width:220px; } .rx-core { width:82px; font-size:1.5rem; } .rx-art-caption { bottom:0; } .rx-route-grid,.rx-results { grid-template-columns:repeat(2,minmax(0,1fr)); } .rx-feature-grid { grid-template-columns:1fr; } .rx-library-head { align-items:start; flex-direction:column; } .rx-search-wrap { width:100%; } }
+    @media(max-width:560px) { .rx-wrap { padding-left:1.1rem; padding-right:1.1rem; } .rx-hero h1 { font-size:clamp(2.8rem,13vw,4rem); } .rx-route-grid,.rx-results { grid-template-columns:1fr; } .rx-route { min-height:175px; } .rx-method-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .rx-feature-main { padding:1.4rem; } .rx-intro,.rx-library { padding-top:3rem; padding-bottom:3rem; } }
+    @media(prefers-reduced-motion:reduce) { .rx-route,.rx-item { transition:none; } .rx-route:hover { transform:none; } }
+  </style>
 </head>
 <body>
 <script src="/js/age-gate.js"></script>
 <noscript><p class="nsl-noscript">This site is for researchers 21 or older. Materials are for laboratory research only, not for human or veterinary use.</p></noscript>
-  
-  <header class="home-test">
-    <a class="brand" href="/"><img src="/mark.png" alt=""><span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span></a>
-    <input class="nsl-nav-toggle" id="nsl-nav-toggle" type="checkbox" aria-label="Menu" aria-controls="site-nav">
-    <nav id="site-nav">
-      <a href="/">Home</a>
-      <a href="/compounds/">Compounds</a>
-      <a href="/research/" aria-current="page">Research</a>
-      <a href="/shop/">Shop</a>
-      <a href="/certificates/">Certificates</a>
-      <a href="/about/">About</a>
-      <a href="/compliance/">Compliance</a>
-      <a href="/contact/">Contact</a>
-    </nav>
-    <div class="nsl-tools">
-      <a class="nsl-iconbtn nsl-cartlink" href="/shop/#cart-box" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="nsl-badge" hidden>0</span></a>
-      <label class="nsl-iconbtn nsl-burger" for="nsl-nav-toggle"><svg class="nsl-burger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="nsl-burger-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
-    </div>
-  </header>
-  <main class="nsl-lib">
-    <div class="nsl-lib-bleed nsl-lib-bleed-hero">
-      <section class="nsl-lib-wrap" aria-labelledby="lib-title">
-        <p class="nsl-lib-eyebrow">Nexus Sequence Labs | Research Library</p>
-        <h1 id="lib-title">The Research Library</h1>
-        <p class="nsl-lib-deck">Science deserves context. Evidence deserves attention.</p>
-        <span class="nsl-lib-rule" aria-hidden="true"></span>
-        <p class="nsl-lib-lead">A clear, organized guide to the science: what a study examined, how it was conducted, what its findings can support, and where the evidence stops.</p>
-        <p class="nsl-lib-slogan">Research Without the Noise.</p>
-        <p class="nsl-lib-note">For laboratory research use only. Not for human or veterinary use.</p>
-      </section>
-    </div>
-    <section class="nsl-lib-wrap" aria-labelledby="cat-title">
-      <h2 id="cat-title">Library sections</h2>
-      <p class="nsl-lib-lead">Choose a collection by the kind of information you want to explore.</p>
-      <div class="nsl-lib-grid">
-        <a class="nsl-lib-card" href="/research/articles/">
-          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="4" width="18" height="24"></rect><path d="M11 11h10M11 16h10M11 21h6"></path></svg>
-          <h3>Research Articles</h3>
-          <p>Educational articles exploring peptide science, biological processes, scientific developments, and emerging areas of investigation.</p>
-          <span class="nsl-lib-soon">Open</span>
-        </a>
-        <a class="nsl-lib-card" href="/research/studies/">
-          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="7"></circle><path d="M19.2 19.2 26 26"></path></svg>
-          <h3>Study Breakdowns</h3>
-          <p>Closer examinations of published studies, including methodology, research models, endpoints, findings, and limitations.</p>
-          <span class="nsl-lib-soon">Open</span>
-        </a>
-        <a class="nsl-lib-card" href="/research/fundamentals/">
-          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="2.2"></circle><circle cx="16" cy="8" r="2.2"></circle><circle cx="24" cy="16" r="2.2"></circle><circle cx="16" cy="24" r="2.2"></circle><path d="M10 15.2 14.2 9.6M18 9.2 22.2 14.4M22.2 17.6 18 22.8M14 23.2 10 17.6"></path></svg>
-          <h3>Research Fundamentals</h3>
-          <p>Explore biological pathways, mechanisms of action, scientific terminology, and foundational research concepts.</p>
-          <span class="nsl-lib-soon">Open</span>
-        </a>
-        <a class="nsl-lib-card" href="/research/clinical/">
-          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4" width="16" height="24"></rect><path d="M16 10v8M12 14h8"></path></svg>
-          <h3>Clinical Research</h3>
-          <p>Follow developments in clinical investigations, trial phases, published findings, and the evolving landscape of scientific evidence.</p>
-          <span class="nsl-lib-soon">Open</span>
-        </a>
-        <a class="nsl-lib-card" href="/research/literature/">
-          <svg class="nsl-lib-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h8a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H6z"></path><path d="M26 8h-8a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h8z"></path></svg>
-          <h3>Scientific Literature</h3>
-          <p>A curated reference area for peer-reviewed publications, scientific papers, and relevant research sources.</p>
-          <span class="nsl-lib-soon">Open</span>
-        </a>
+<header class="home-test">
+  <a class="brand" href="/"><img src="/mark.png" alt=""><span class="brand-name"><span>Nexus</span><span>Sequence</span><span>Labs</span></span></a>
+  <input class="nsl-nav-toggle" id="nsl-nav-toggle" type="checkbox" aria-label="Menu" aria-controls="site-nav">
+  <nav id="site-nav">
+    <a href="/">Home</a><a href="/compounds/">Compounds</a><a href="/research/" aria-current="page">Research</a><a href="/shop/">Shop</a><a href="/certificates/">Certificates</a><a href="/about/">About</a><a href="/compliance/">Compliance</a><a href="/contact/">Contact</a>
+  </nav>
+  <div class="nsl-tools">
+    <a class="nsl-iconbtn nsl-cartlink" href="/shop/#cart-box" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="nsl-badge" hidden>0</span></a>
+    <label class="nsl-iconbtn nsl-burger" for="nsl-nav-toggle"><svg class="nsl-burger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="nsl-burger-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
+  </div>
+</header>
+<main class="nsl-rx">
+  <section class="rx-hero">
+    <div class="rx-wrap rx-hero-inner">
+      <div>
+        <p class="rx-eyebrow">Nexus Sequence Labs · Research Library</p>
+        <h1>Science deserves <span>context.</span></h1>
+        <p class="rx-deck">A clear route through the literature, the methods, and the limits of what research can tell us. Explore the question behind a finding—not just the headline.</p>
+        <p class="rx-tagline">Research Without the Noise.</p>
       </div>
-    </section>
-       <div class="nsl-lib-bleed nsl-lib-bleed-alt">
-      <section class="nsl-lib-wrap" aria-labelledby="featured-title">
-        <div id="nsl-article-feed" class="nsl-lib-panel">
-          <p class="nsl-lib-kicker">Start here</p>
-          <h2 id="featured-title">Articles</h2>
-          <p>A few useful starting points from the library. Each article distinguishes what the source reports from what it does not establish.</p>
-          <div class="nsl-lib-grid" style="margin-top:1.1rem;">
-            <a class="nsl-lib-card" href="/research/articles/how-to-read-a-result.html"><h3>How to Read a Result</h3><p>Separate the study design, measured endpoint, reported result, and limitations before drawing a conclusion.</p></a>
-            <a class="nsl-lib-card" href="/research/articles/what-a-coa-reports.html"><h3>What a COA Reports</h3><p>Understand what identity and analytical results can tell you—and what a certificate cannot establish.</p></a>
-            <a class="nsl-lib-card" href="/research/studies/bpc-157-preclinical.html"><h3>BPC-157 Evidence</h3><p>A look at the preclinical literature, the models used, and the limits on translating those findings.</p></a>
-            <a class="nsl-lib-card" href="/research/studies/mots-c-2015.html"><h3>MOTS-c: 2015 Study</h3><p>Read the original mouse research in context, without extending its conclusions beyond the model.</p></a>
-            <a class="nsl-lib-card" href="/research/studies/thymosin-and-tb-500.html"><h3>TB-500 and Thymosin</h3><p>Clarify the molecular distinction and why similarly used names do not make compounds interchangeable.</p></a>
-            <a class="nsl-lib-card" href="/research/studies/semaglutide-step-1.html"><h3>Semaglutide: STEP 1</h3><p>What a specific phase 3 trial studied, and why its findings belong to that studied product and protocol.</p></a>
-          </div>
-          <div class="nsl-lib-actions">
-            <a class="nsl-lib-btn" href="/research/articles/">All research articles</a>
-            <a class="nsl-lib-btn nsl-lib-btn-ghost" href="/research/studies/">All study breakdowns</a>
-          </div>
-        </div>
-      </section>
+      <div class="rx-hero-art" aria-hidden="true"><div class="rx-orbit"></div><div class="rx-core">NSL</div><span class="rx-art-caption">Evidence · Method · Context</span></div>
     </div>
-    <section class="nsl-lib-wrap" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">This is not the compound list</h2>
-      <p class="nsl-lib-lead">Names, short descriptions, stock, and links to each compound stay on the Compounds page. This library is for reading the science.</p>
-      <div class="nsl-lib-actions">
-        <a class="nsl-lib-btn" href="/compounds/">Browse Compounds</a>
-        <a class="nsl-lib-btn nsl-lib-btn-ghost" href="/compliance/">Our Research Standards</a>
+  </section>
+
+  <section class="rx-wrap rx-intro" aria-labelledby="route-title">
+    <p class="rx-section-kicker">Choose your starting point</p>
+    <h2 class="rx-section-title" id="route-title">One library. Three ways in.</h2>
+    <p class="rx-section-copy">Start with the fundamentals, examine a published study, or explore the wider scientific background. Every section is designed to keep the source, the finding, and the limitations in view.</p>
+    <div class="rx-route-grid">
+      <a class="rx-route" href="/research/articles/">
+        <span class="rx-route-num">01</span><h3>Research Articles</h3><p>Plain-language explainers on peptides, analytical records, receptors, stability, and evidence.</p><span>Explore articles →</span>
+      </a>
+      <a class="rx-route" href="/research/studies/">
+        <span class="rx-route-num">02</span><h3>Study Breakdowns</h3><p>Published papers examined through their model, methods, endpoints, reported findings, and limitations.</p><span>Explore studies →</span>
+      </a>
+      <a class="rx-route" href="/research/fundamentals/">
+        <span class="rx-route-num">03</span><h3>Research Fundamentals</h3><p>Build familiarity with the biological concepts and scientific language used across the literature.</p><span>Explore fundamentals →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="rx-feature-band" aria-labelledby="start-title">
+    <div class="rx-wrap rx-feature-grid">
+      <article class="rx-feature-main">
+        <p class="rx-section-kicker">Recommended first read</p>
+        <h2 id="start-title">How to Read a Scientific Result</h2>
+        <p>Before drawing a conclusion, identify where the finding was made, what was measured, and what the study was not designed to establish. This guide sets the standard used throughout the library.</p>
+        <a class="rx-link" href="/research/articles/how-to-read-a-result.html">Read the guide</a>
+      </article>
+      <div class="rx-feature-side">
+        <article class="rx-mini"><small>Analytical literacy</small><h3>What a COA Reports</h3><p>Understand what a batch certificate can document—and what it cannot prove about biological activity.</p><a class="rx-link" href="/research/articles/what-a-coa-reports.html">Read article</a></article>
+        <article class="rx-mini"><small>Evidence in context</small><h3>Why Animal Data Does Not Transfer</h3><p>A result belongs to the model in which it was observed. Translation requires additional evidence.</p><a class="rx-link" href="/research/articles/animal-data.html">Read article</a></article>
       </div>
-    </section>
-  </main>
-  <footer>
-    <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
-      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Shop</h4><a href="/shop/">Shop</a><br><a href="/compounds/">Compounds</a><br>
-        <a href="/research/">Research</a></div>
-      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4><a href="/shipping/">Shipping</a><br><a href="/payment/">Payment Policies</a><br><a href="/contact/">Contact</a></div>
-      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Policies</h4><a href="/terms/">Terms and Conditions</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/disclaimer/">Research Disclaimer</a><br><a href="/compliance/">Compliance</a></div>
-      <div><h4 style="color:#d4af37; margin-bottom:0.8rem;">Nexus Sequence Labs</h4><p style="margin:0; font-size:0.9rem;">Veteran owned • USA 🇺🇸</p><p style="margin:0.5rem 0 0; font-size:0.85rem; color:#888;">FOR RESEARCH USE ONLY. NOT FOR HUMAN OR VETERINARY USE.</p></div>
     </div>
-  </footer>
-  <script src="/js/nav.js"></script>
+  </section>
+
+  <section class="rx-wrap rx-library" aria-labelledby="library-title">
+    <div class="rx-library-head">
+      <div><p class="rx-section-kicker">Browse the collection</p><h2 class="rx-section-title" id="library-title">Explore the library</h2><p class="rx-section-copy">Search by topic or narrow the collection by content type.</p></div>
+      <div class="rx-search-wrap"><label class="rx-search-label" for="rx-search">Search research</label><input class="rx-search" id="rx-search" type="search" placeholder="Try “COA”, “MOTS-c”, or “receptors”" autocomplete="off"></div>
+    </div>
+    <div class="rx-filter-row" role="group" aria-label="Filter research by type">
+      <button class="rx-filter" type="button" data-filter="all" aria-pressed="true">All resources</button>
+      <button class="rx-filter" type="button" data-filter="article" aria-pressed="false">Articles</button>
+      <button class="rx-filter" type="button" data-filter="study" aria-pressed="false">Study breakdowns</button>
+    </div>
+    <div class="rx-results" id="rx-results">
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Evidence literacy</p><h3><a href="/research/articles/how-to-read-a-result.html">How to Read a Scientific Result</a></h3><p>Where a finding was made, what was measured, what the result can support, and what it does not prove.</p><a class="rx-link" href="/research/articles/how-to-read-a-result.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Analytical records</p><h3><a href="/research/articles/what-a-coa-reports.html">What a Certificate of Analysis Reports</a></h3><p>A batch record can support identity and report analytical results. It is not a biological study.</p><a class="rx-link" href="/research/articles/what-a-coa-reports.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Foundations</p><h3><a href="/research/articles/what-a-peptide-is.html">What a Peptide Is</a></h3><p>A concise introduction to peptide structure and the distinction between a chemical description and a biological claim.</p><a class="rx-link" href="/research/articles/what-a-peptide-is.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Molecular identity</p><h3><a href="/research/articles/name-sequence-salt.html">Name, Sequence, and Salt</a></h3><p>Why a familiar name is not a substitute for a defined sequence, modification, or counter-ion.</p><a class="rx-link" href="/research/articles/name-sequence-salt.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Formulation science</p><h3><a href="/research/articles/lyophilized-solid.html">The Lyophilized Solid</a></h3><p>What freeze-drying does, and why appearance alone cannot establish purity or biological effect.</p><a class="rx-link" href="/research/articles/lyophilized-solid.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Receptor biology</p><h3><a href="/research/articles/incretin-receptors.html">Three Receptors: GLP-1, GIP, and Glucagon</a></h3><p>How receptor targets are described in metabolic research—and why shared targets do not make findings interchangeable.</p><a class="rx-link" href="/research/articles/incretin-receptors.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Endocrine signaling</p><h3><a href="/research/articles/secretagogue-classes.html">Two Kinds of Growth Hormone Secretagogue</a></h3><p>How GHRH-receptor and ghrelin-receptor pathways differ in the literature.</p><a class="rx-link" href="/research/articles/secretagogue-classes.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Pharmacology</p><h3><a href="/research/articles/half-life-and-stability.html">Half-Life and Stability</a></h3><p>Why half-life depends on the system and method used to measure it, and how that differs from storage stability.</p><a class="rx-link" href="/research/articles/half-life-and-stability.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Evidence limits</p><h3><a href="/research/articles/animal-data.html">Why Animal Data Does Not Transfer</a></h3><p>Animal findings are evidence about the model studied—not a substitute for human clinical evidence.</p><a class="rx-link" href="/research/articles/animal-data.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Combination research</p><h3><a href="/research/articles/why-a-blend-is-harder.html">Why a Blend Is Harder to Read</a></h3><p>Why research on individual components cannot automatically establish the properties of a mixture.</p><a class="rx-link" href="/research/articles/why-a-blend-is-harder.html">Read article</a></article>
+      <article class="rx-item" data-type="article"><p class="rx-item-type">Research article · Cell signaling</p><h3><a href="/research/articles/receptors-and-pathways.html">Receptors and Pathways</a></h3><p>What receptors, agonists, and signaling pathways mean in a research paper.</p><a class="rx-link" href="/research/articles/receptors-and-pathways.html">Read article</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Clinical research</p><h3><a href="/research/studies/after-phase-2.html">After Phase 2: Interpreting the Evidence</a></h3><p>A closer look at the retatrutide phase 2 trial, its endpoints, and what the study design can support.</p><a class="rx-link" href="/research/studies/after-phase-2.html">Read breakdown</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Clinical research</p><h3><a href="/research/studies/semaglutide-step-1.html">Semaglutide: STEP 1</a></h3><p>The population, protocol, and findings of a specific phase 3 clinical trial.</p><a class="rx-link" href="/research/studies/semaglutide-step-1.html">Read breakdown</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Preclinical research</p><h3><a href="/research/studies/bpc-157-preclinical.html">BPC-157: The Shape of the Preclinical Record</a></h3><p>A look at the preclinical literature, the models used, and the limits of the available evidence.</p><a class="rx-link" href="/research/studies/bpc-157-preclinical.html">Read breakdown</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Mitochondrial research</p><h3><a href="/research/studies/mots-c-2015.html">MOTS-c: The 2015 Paper</a></h3><p>The original mouse research, its measured endpoints, and why the findings remain model-specific.</p><a class="rx-link" href="/research/studies/mots-c-2015.html">Read breakdown</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Molecular identity</p><h3><a href="/research/studies/thymosin-and-tb-500.html">Thymosin Beta-4 and the TB-500 Name</a></h3><p>Clarifying the distinction between the full-length protein and the fragment commonly discussed under the TB-500 name.</p><a class="rx-link" href="/research/studies/thymosin-and-tb-500.html">Read breakdown</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Peptide literature</p><h3><a href="/research/studies/ghk-cu-literature.html">GHK-Cu in the Literature</a></h3><p>How early characterization and later experimental models fit within the broader evidence record.</p><a class="rx-link" href="/research/studies/ghk-cu-literature.html">Read breakdown</a></article>
+      <article class="rx-item" data-type="study"><p class="rx-item-type">Study breakdown · Clinical research</p><h3><a href="/research/studies/tesamorelin-indication.html">Tesamorelin and a Labeled Indication</a></h3><p>The specific study population and endpoint behind a defined clinical indication.</p><a class="rx-link" href="/research/studies/tesamorelin-indication.html">Read breakdown</a></article>
+    </div>
+    <p class="rx-empty" id="rx-empty" role="status">No matching resources. Try another search term or select a different filter.</p>
+  </section>
+
+  <section class="rx-method-band" aria-labelledby="method-title">
+    <div class="rx-wrap rx-method">
+      <p class="rx-section-kicker">Our reading standard</p>
+      <h2 class="rx-section-title" id="method-title">Four questions stay in frame.</h2>
+      <p class="rx-section-copy">A useful research summary does more than repeat an abstract. It keeps the conditions of the experiment attached to the result.</p>
+      <div class="rx-method-grid">
+        <div class="rx-method-step"><b>01 · Model</b><span>Where was the work conducted: cells, animals, or people?</span></div>
+        <div class="rx-method-step"><b>02 · Method</b><span>What was compared, and how was the question tested?</span></div>
+        <div class="rx-method-step"><b>03 · Endpoint</b><span>What did researchers actually measure?</span></div>
+        <div class="rx-method-step"><b>04 · Limit</b><span>What remains unknown, unmeasured, or unproven?</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rx-wrap rx-bottom">
+    <div><p class="rx-section-kicker">Documentation and standards</p><h2 class="rx-section-title">Keep the record connected.</h2><p>The Research Library is separate from the product catalog. For batch-specific analytical documentation, visit Certificates. For how Nexus communicates research materials, review our research standards.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:.7rem"><a class="rx-button" href="/certificates/">View Certificates</a><a class="rx-button" href="/compliance/">Research Standards</a></div>
+  </section>
+</main>
+<footer>
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:left;padding:2rem 1rem;">
+    <div><h4 style="color:#d4af37;margin-bottom:.8rem;">Explore</h4><a href="/shop/">Shop</a><br><a href="/compounds/">Compounds</a><br><a href="/research/">Research</a><br><a href="/certificates/">Certificates</a></div>
+    <div><h4 style="color:#d4af37;margin-bottom:.8rem;">Help</h4><a href="/shipping/">Shipping</a><br><a href="/payment/">Payment Policies</a><br><a href="/contact/">Contact</a></div>
+    <div><h4 style="color:#d4af37;margin-bottom:.8rem;">Policies</h4><a href="/terms/">Terms and Conditions</a><br><a href="/privacy/">Privacy Policy</a><br><a href="/disclaimer/">Research Disclaimer</a><br><a href="/compliance/">Compliance</a></div>
+    <div><h4 style="color:#d4af37;margin-bottom:.8rem;">Nexus Sequence Labs</h4><p style="margin:0;font-size:.9rem;">Veteran owned • USA 🇺🇸</p><p style="margin:.5rem 0 0;font-size:.85rem;color:#888;">FOR RESEARCH USE ONLY. NOT FOR HUMAN OR VETERINARY USE.</p></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var search=document.getElementById("rx-search");
+  var buttons=Array.prototype.slice.call(document.querySelectorAll(".rx-filter"));
+  var items=Array.prototype.slice.call(document.querySelectorAll(".rx-item"));
+  var empty=document.getElementById("rx-empty");
+  var active="all";
+  function update(){
+    var term=(search.value||"").trim().toLowerCase(), shown=0;
+    items.forEach(function(item){
+      var type=item.getAttribute("data-type");
+      var matchType=active==="all"||type===active;
+      var matchText=!term||item.textContent.toLowerCase().indexOf(term)!==-1;
+      var visible=matchType&&matchText;
+      item.hidden=!visible;
+      if(visible) shown++;
+    });
+    empty.classList.toggle("is-visible",shown===0);
+  }
+  buttons.forEach(function(button){
+    button.addEventListener("click",function(){
+      active=button.getAttribute("data-filter");
+      buttons.forEach(function(other){other.setAttribute("aria-pressed",String(other===button));});
+      update();
+    });
+  });
+  search.addEventListener("input",update);
+  update();
+})();
+</script>
+<script src="/js/nav.js"></script>
 </body>
 </html>
