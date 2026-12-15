@@ -345,6 +345,156 @@
       .nsl-land-catalog { scroll-behavior: auto; }
       a.nsl-land-card { transition: none; }
     }
+  
+  /* Premium homepage direction */
+  .nsl-premium-hero {
+    position: relative;
+    max-width: 1240px;
+    min-height: 570px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(4.5rem, 8vw, 7.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .nsl-premium-copy { position: relative; z-index: 2; }
+  .nsl-premium-overline {
+    color: #c8c8c8 !important;
+    font-size: .68rem !important;
+    font-weight: 700;
+    letter-spacing: .22em;
+    margin: 0 0 1.5rem !important;
+  }
+  .nsl-premium-copy .nsl-land-brand {
+    font-size: .82rem;
+    letter-spacing: .24em;
+    margin-bottom: .8rem;
+  }
+  .nsl-premium-copy h1 {
+    max-width: 11em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.1rem, 6.2vw, 5.5rem);
+    font-weight: 500;
+    letter-spacing: -.055em;
+    line-height: .99;
+    margin: 0 0 1.5rem;
+  }
+  .nsl-premium-copy h1 span {
+    color: #d4af37;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .nsl-premium-intro {
+    max-width: 37rem;
+    color: #e0e0e0 !important;
+    font-size: clamp(1.08rem, 1.6vw, 1.28rem) !important;
+    line-height: 1.65 !important;
+    margin: 0 0 .75rem !important;
+  }
+  .nsl-premium-support {
+    color: #a9a9a9 !important;
+    font-size: .88rem !important;
+    letter-spacing: .035em;
+    margin: 0 0 1.3rem !important;
+  }
+  .nsl-premium-emblem-wrap {
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+  }
+  .nsl-premium-emblem-wrap::before {
+    content: "";
+    position: absolute;
+    width: min(88%, 390px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,.13), rgba(212,175,55,.035) 48%, transparent 72%);
+    filter: blur(8px);
+    z-index: -1;
+  }
+  .nsl-premium-emblem-wrap .nsl-land-badge {
+    width: min(100%, 340px);
+    justify-self: auto;
+    filter: drop-shadow(0 0 28px rgba(212,175,55,.16));
+  }
+  .nsl-premium-orbit {
+    position: absolute;
+    width: min(100%, 410px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(212,175,55,.19);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .nsl-premium-orbit-two {
+    width: min(78%, 320px);
+    border-color: rgba(212,175,55,.11);
+  }
+  .nsl-premium-emblem-caption {
+    position: absolute;
+    bottom: 1.5rem;
+    color: #a98b39 !important;
+    font-size: .58rem !important;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-align: center;
+    margin: 0 !important;
+  }
+  .nsl-land-bleed-hero {
+    background:
+      radial-gradient(ellipse at 76% 42%, rgba(212,175,55,.105), transparent 38%),
+      linear-gradient(115deg, rgba(212,175,55,.035), transparent 45%),
+      #050505;
+    border-bottom: 1px solid rgba(212,175,55,.22);
+  }
+  .nsl-land-block, .nsl-land-split { max-width: 1240px; padding-top: 5rem; padding-bottom: 5rem; }
+  .nsl-land h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(1.9rem, 3.2vw, 2.65rem); letter-spacing: -.025em; }
+  .nsl-land h2::after { width: 4rem; height: 2px; margin-top: 1rem; }
+  .nsl-land-grid { gap: 1.15rem; }
+  .nsl-land-mini, .nsl-land-pillar {
+    background: linear-gradient(145deg, #101010, #080808);
+    border: 1px solid rgba(212,175,55,.2);
+    padding: 1.65rem 1.5rem;
+    min-height: 180px;
+  }
+  .nsl-land-mini h3 { letter-spacing: .13em; }
+  .nsl-land-doc {
+    background: linear-gradient(125deg, #10100e, #080808 72%);
+    border-color: rgba(212,175,55,.38);
+    padding: clamp(1.8rem, 4vw, 3.2rem);
+  }
+  .nsl-land-card {
+    border-radius: 3px;
+    overflow: hidden;
+    background: #0b0b0b !important;
+    box-shadow: 0 12px 35px rgba(0,0,0,.22);
+  }
+  .nsl-land-card img { background: #f5f2ea !important; }
+  .nsl-land-card-body { min-height: 165px; }
+  .nsl-land-card-go { letter-spacing: .18em; }
+  .nsl-land-figure { min-height: 280px; background: radial-gradient(circle at 50% 50%, rgba(212,175,55,.09), transparent 65%), #080808; }
+  .nsl-land-figure svg { width: min(260px, 100%); }
+  .nsl-land-actions { gap: .9rem; }
+  a.nsl-land-btn { padding: 1rem 1.35rem; letter-spacing: .15em; transition: background .2s, border-color .2s, transform .2s; }
+  a.nsl-land-btn:hover { transform: translateY(-2px); }
+  a.nsl-land-btn-ghost { border-color: rgba(212,175,55,.55); }
+  footer { margin-top: 0; }
+  @media (max-width: 800px) {
+    .nsl-premium-hero { min-height: auto; grid-template-columns: 1fr; gap: 1rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .nsl-premium-emblem-wrap { min-height: 300px; grid-row: 1; }
+    .nsl-premium-emblem-wrap .nsl-land-badge { width: min(66vw, 250px); }
+    .nsl-premium-orbit { width: min(78vw, 310px); }
+    .nsl-premium-orbit-two { width: min(62vw, 250px); }
+    .nsl-premium-emblem-caption { bottom: .35rem; }
+    .nsl-premium-copy { grid-row: 2; }
+    .nsl-premium-copy h1 { font-size: clamp(3rem, 12vw, 4.4rem); }
+    .nsl-land-block, .nsl-land-split { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.nsl-land-btn { transition: none; }
+    a.nsl-land-btn:hover { transform: none; }
+  }
+
   </style>
 
   <!-- nsl-seo -->
@@ -394,20 +544,26 @@
 
   <main class="nsl-land">
     <div class="nsl-land-bleed nsl-land-bleed-hero">
-      <section class="nsl-land-hero" aria-labelledby="home-title">
-        <div class="nsl-land-copy">
-          <h1 id="home-title">Research Peptides.</h1>
-          <p class="nsl-land-motto">Research without the noise.</p>
-          <p class="nsl-land-eyebrow">Scientific information. Documentation. Transparency.</p>
-          <p class="nsl-land-lead">Explore our selection of laboratory research peptides and compounds. Find currently available products, review compound-specific research information, and access published batch documentation where available.</p>
-          <p class="nsl-land-note">For laboratory research use only. Not for human or veterinary <span style="white-space:nowrap">use. 21+.</span></p>
-          <div class="nsl-land-actions">
-            <a class="nsl-land-btn" href="/shop/">Explore available compounds</a>
-            <a class="nsl-land-btn nsl-land-btn-ghost" href="/research/">Browse the research library</a>
-          </div>
-        </div>
-        <img class="nsl-land-badge" src="/badge.png" alt="Nexus Sequence Labs emblem">
-      </section>
+      <section class="nsl-land-hero nsl-premium-hero" aria-labelledby="home-title">
+  <div class="nsl-land-copy nsl-premium-copy">
+    <p class="nsl-premium-overline">VETERAN-OWNED • UNITED STATES</p>
+    <p class="nsl-land-brand">Nexus Sequence Labs</p>
+    <h1 id="home-title">Research Without<br><span>the Noise.</span></h1>
+    <p class="nsl-premium-intro">A more considered source for laboratory research compounds, batch documentation, and scientific context.</p>
+    <p class="nsl-premium-support">Clear information. Accessible documentation. Responsible communication.</p>
+    <p class="nsl-land-note">For laboratory research use only. Not for human or veterinary use. 21+.</p>
+    <div class="nsl-land-actions">
+      <a class="nsl-land-btn" href="/shop/">Explore the Shop</a>
+      <a class="nsl-land-btn nsl-land-btn-ghost" href="/research/">Explore Research</a>
+    </div>
+  </div>
+  <div class="nsl-premium-emblem-wrap">
+    <div class="nsl-premium-orbit nsl-premium-orbit-one"></div>
+    <div class="nsl-premium-orbit nsl-premium-orbit-two"></div>
+    <img class="nsl-land-badge" src="/badge.png" alt="Nexus Sequence Labs emblem">
+    <p class="nsl-premium-emblem-caption">SCIENCE · TRANSPARENCY · ACCOUNTABILITY</p>
+  </div>
+</section>
     </div>
 
     <section class="nsl-land-block" aria-labelledby="available-title">
