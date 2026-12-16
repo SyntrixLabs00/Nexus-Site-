@@ -261,74 +261,21 @@
 
 <script>
 (function () {
-  var SHIPPING = 10;
-  var HANDLING = 0;
-  var FREE_OVER = 150;
-  var ORDER_EMAIL = "admin@nexussequencelabs.com";
+  "use strict";
   var KEY = "nsl-cart";
+  var PROMO_KEY = "nsl-promo-code";
   var CODE_ENDS = Date.parse("2026-12-26T04:59:59.000Z");
-  var pendingCode = "";
-  try {
-    var fromUrl = new URLSearchParams(location.search).get("code") || "";
-    if (fromUrl.trim().toUpperCase() === "HOLIDAY10" && Date.now() <= CODE_ENDS) { pendingCode = "HOLIDAY10"; localStorage.setItem("nsl-promo-code", pendingCode); }
-  } catch (e) {}
-  var bitcoinOn = false;
-  var moneroOn = false;
   var cart = {};
-  var savedOk = true;
-  var statusText = "";
-  var STATES = {
-    AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
-    CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia",
-    FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois",
-    IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana",
-    ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota",
-    MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada",
-    NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York",
-    NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon",
-    PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota",
-    TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia",
-    WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
-    AA: "Armed Forces Americas", AE: "Armed Forces Europe", AP: "Armed Forces Pacific",
-    AS: "American Samoa", GU: "Guam", MP: "Northern Mariana Islands", PR: "Puerto Rico",
-    VI: "U.S. Virgin Islands"
-  };
-
-  function money(n) { return "$" + n.toFixed(2); }
-  function discountCents(sub, code) {
-    if (String(code || "").trim().toUpperCase() !== "HOLIDAY10") return 0;
-    if (Date.now() > CODE_ENDS) return 0;
-    return Math.round(Math.round(sub * 100) * 10 / 100);
-  }
-  function safeCheckout(url) {
-    try {
-      var u = new URL(url);
-      return u.protocol === "https:" && u.hostname === "btcpay.nexussequencelabs.com";
-    } catch (e) {
-      return false;
-    }
-  }
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      if (c === "&") return "&" + "amp;";
-      if (c === "<") return "&" + "lt;";
-      if (c === ">") return "&" + "gt;";
-      if (c === "\"") return "&" + "quot;";
-      return "&#" + "39;";
-    });
-  }
-
   function clamp(value) {
     var n = parseInt(value, 10);
-    if (!n || n < 1) return 1;
-    if (n > 99) return 99;
-    return n;
+    return !n || n < 1 ? 1 : n > 99 ? 99 : n;
   }
   function catalog() {
     var map = {};
     document.querySelectorAll(".nsl-add").forEach(function (btn) {
-      var price = parseFloat(btn.getAttribute("data-price"));
+      var price = Number(btn.getAttribute("data-price"));
       if (!isFinite(price)) return;
+      var image = btn.closest(".nsl-card").querySelector("img");
       map[btn.getAttribute("data-id")] = {
         name: btn.getAttribute("data-name"),
         size: btn.getAttribute("data-size"),
@@ -339,354 +286,53 @@
   }
   function load() {
     var raw = {};
-    try { raw = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { raw = {}; }
+    try { raw = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) raw = {};
-    var cat = catalog();
+    var products = catalog();
     cart = {};
     Object.keys(raw).forEach(function (id) {
-      if (!cat[id] || !raw[id]) return;
-      var qty = clamp(raw[id].qty);
-      if (parseInt(raw[id].qty, 10) < 1) return;
-      cart[id] = { name: cat[id].name, size: cat[id].size, price: cat[id].price, qty: qty };
+      if (!products[id] || !raw[id]) return;
+      var qty = parseInt(raw[id].qty, 10);
+      if (!Number.isInteger(qty) || qty < 1) return;
+      cart[id] = { name: products[id].name, size: products[id].size, price: products[id].price, qty: clamp(qty) };
     });
   }
   function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(cart));
-      savedOk = true;
-    } catch (e) {
-      savedOk = false;
-    }
+    try { localStorage.setItem(KEY, JSON.stringify(cart)); }
+    catch (e) { showToast("Your browser could not save the cart. Keep this tab open."); }
+    paintBadge();
   }
-  function totals() {
-    var sub = 0, vials = 0, ids = Object.keys(cart);
-    ids.forEach(function (id) {
-      sub += cart[id].price * cart[id].qty;
-      vials += cart[id].qty;
-    });
-    var free = sub > FREE_OVER;
-    var ship = free || sub <= 0 ? 0 : SHIPPING;
-    var hand = free || sub <= 0 ? 0 : HANDLING;
-    return { sub: sub, vials: vials, ship: ship, hand: hand, total: sub + ship + hand, free: free, ids: ids };
+  function count() {
+    return Object.keys(cart).reduce(function (sum, id) { return sum + cart[id].qty; }, 0);
   }
   function paintBadge() {
-    var n = totals().vials;
     var badge = document.querySelector(".nsl-badge");
     if (!badge) return;
-    if (n > 0) {
-      badge.hidden = false;
-      badge.textContent = n > 99 ? "99" : String(n);
-    } else {
-      badge.hidden = true;
+    var n = count();
+    badge.hidden = n === 0;
+    badge.textContent = n > 99 ? "99" : String(n);
+  }
+  function showToast(message) {
+    var toast = document.getElementById("nsl-added-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "nsl-added-toast";
+      toast.setAttribute("role", "status");
+      toast.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:999;background:#111;border:1px solid #d4af37;color:#f5d76e;padding:.9rem 1.1rem;border-radius:6px;box-shadow:0 12px 35px #000;max-width:calc(100vw - 2rem);";
+      document.body.appendChild(toast);
     }
+    toast.textContent = message + "  View cart →";
+    toast.style.cursor = "pointer";
+    toast.onclick = function () { window.location.href = "/cart/"; };
+    window.clearTimeout(window.nslToastTimer);
+    window.nslToastTimer = window.setTimeout(function () { if (toast.isConnected) toast.remove(); }, 4500);
   }
-  function readForm() {
-    var f = document.getElementById("order-form");
-    if (!f) return null;
-    return {
-      name: f.name.value, email: f.email.value, addr: f.addr.value,
-      city: f.city.value, state: f.state.value, zip: f.zip.value,
-      code: f.code ? f.code.value : "", ruo: f.ruo.checked
-    };
-  }
-  function field(label, name, type, value, extra) {
-    return "<label class=\"nsl-field\">" + label + "<input name=\"" + name + "\" type=\"" + type + "\" value=\"" + esc(value || "") + "\" " + extra + "></label>";
-  }
-  function validState(value) {
-    var t = value.trim().replace(/\./g, "");
-    if (/^[A-Za-z]{2}$/.test(t)) return !!STATES[t.toUpperCase()];
-    var lower = t.toLowerCase();
-    return Object.keys(STATES).some(function (code) { return STATES[code].toLowerCase() === lower; });
-  }
-  function problems(f) {
-    var out = [];
-    var name = f.name.value.trim();
-    var email = f.email.value.trim();
-    var addr = f.addr.value.trim();
-    var city = f.city.value.trim();
-    var state = f.state.value.trim();
-    var zip = f.zip.value.trim();
-    if (name.length < 2 || name.length > 80 || /[<>]/.test(name)) out.push(["name", "Enter the name to put on the inquiry."]);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 80) out.push(["email", "Enter a real email address so we can reply."]);
-    if (addr.length < 5 || addr.length > 120 || !/\d/.test(addr) || /[<>]/.test(addr)) out.push(["addr", "Enter a street address or PO Box."]);
-    if (city.length < 2 || city.length > 60 || /[<>]/.test(city)) out.push(["city", "Enter a city."]);
-    if (!validState(state)) out.push(["state", "Enter a U.S. state. This request ships inside the United States only."]);
-    if (!/^\d{5}(-\d{4})?$/.test(zip)) out.push(["zip", "Enter a 5-digit ZIP code."]);
-    if (!f.ruo.checked) out.push(["ruo", "Confirm the research-use statement before continuing to checkout."]);
-    return out;
-  }
-  function inquiryText(t, f) {
-    var lines = [
-      "Nexus Sequence Labs research inquiry",
-      "This is an inquiry only. It is not a payment and it is not an accepted order.",
-      "An order is accepted only if Nexus Sequence Labs confirms it in a separate email.",
-      "Do not send money unless that confirmation includes payment instructions.",
-      ""
-    ];
-    t.ids.forEach(function (id) {
-      var item = cart[id];
-      lines.push(item.qty + " x " + item.name + " " + item.size + " @ " + money(item.price) + " = " + money(item.price * item.qty));
-    });
-    lines.push("");
-    lines.push("Products (" + t.vials + " vials): " + money(t.sub));
-    lines.push("Shipping: " + money(t.ship + t.hand) + (t.free ? " (free on product total over $150)" : " (flat $10.00, United States)"));
-    lines.push("Inquiry total: " + money(t.total));
-    lines.push("Tax is not included.");
-    lines.push("");
-    lines.push("Name: " + f.name.value.trim());
-    lines.push("Email: " + f.email.value.trim());
-    lines.push("Address: " + f.addr.value.trim());
-    lines.push(f.city.value.trim() + ", " + f.state.value.trim() + " " + f.zip.value.trim());
-    lines.push("");
-    lines.push("The sender stated they are 21 or older and that this inquiry is for laboratory research use only. Not for human or veterinary use. United States shipping only.");
-    return lines.join("\n");
-  }
-  function copyText(text, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-      return;
-    }
-    done(false);
-  }
-  function showDraft(body, href, tooLong) {
-    var box = document.getElementById("mail-result");
-    box.innerHTML = "";
-    var wrap = document.createElement("div");
-    wrap.className = "nsl-warn";
-    var lead = document.createElement("p");
-    lead.innerHTML = "<strong>This inquiry was not sent.</strong> Sending it is not a payment and not an accepted order. ";
-    if (tooLong) {
-      lead.appendChild(document.createTextNode("The request is too long for an email link. Copy it and send it to " + ORDER_EMAIL + "."));
-    } else {
-      lead.appendChild(document.createTextNode("If an email app did not open, copy the text below and send it to " + ORDER_EMAIL + ". Nothing leaves this page until you send that email."));
-    }
-    var area = document.createElement("textarea");
-    area.className = "nsl-draft";
-    area.readOnly = true;
-    area.value = body;
-    area.setAttribute("aria-label", "Inquiry text to copy");
-    var actions = document.createElement("div");
-    actions.className = "nsl-actions";
-    var copy = document.createElement("button");
-    copy.type = "button";
-    copy.className = "nsl-go";
-    copy.textContent = "Copy inquiry";
-    var note = document.createElement("p");
-    note.className = "nsl-fine";
-    copy.addEventListener("click", function () {
-      copyText(body, function (ok) {
-        if (ok) {
-          note.textContent = "Copied. Paste it into an email to " + ORDER_EMAIL + ".";
-          return;
-        }
-        area.focus();
-        area.select();
-        note.textContent = "Select the text, copy it, and send it to " + ORDER_EMAIL + ".";
-      });
-    });
-    actions.appendChild(copy);
-    if (!tooLong) {
-      var open = document.createElement("a");
-      open.className = "nsl-go";
-      open.href = href;
-      open.textContent = "Open email app";
-      open.style.display = "inline-flex";
-      open.style.alignItems = "center";
-      open.style.textDecoration = "none";
-      actions.appendChild(open);
-    }
-    wrap.appendChild(lead);
-    wrap.appendChild(area);
-    wrap.appendChild(actions);
-    wrap.appendChild(note);
-    box.appendChild(wrap);
-    wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-  function render() {
-    var kept = readForm();
-    var t = totals();
-    var box = document.getElementById("cart-lines");
-    var bar = document.getElementById("bar-text");
-    var status = document.getElementById("cart-status");
-    var mailResult = document.getElementById("mail-result");
-    if (mailResult) mailResult.innerHTML = "";
-    if (!box) { paintBadge(); return; }
-    if (!t.ids.length) {
-      box.innerHTML = "<p class=\"nsl-note\" style=\"margin:0;\">Nothing added yet. Set a quantity on a compound and hit Add. You can add several compounds on the same request.</p>";
-      bar.textContent = "Request empty";
-      status.textContent = statusText || "";
-      statusText = "";
-      paintBadge();
-      return;
-    }
-    var html = "";
-    t.ids.forEach(function (id) {
-      var item = cart[id];
-      html += "<div class=\"nsl-line\"><div class=\"nsl-line-name\"><strong>" + esc(item.name) + "</strong><p class=\"nsl-meta\">" + esc(item.size) + " · " + money(item.price) + " each</p></div>";
-      html += "<div class=\"nsl-line-total\">" + money(item.price * item.qty) + "</div>";
-      html += "<div class=\"nsl-line-tools\"><button type=\"button\" class=\"nsl-step\" data-cart-dir=\"-1\" data-id=\"" + esc(id) + "\" aria-label=\"Decrease " + esc(item.name) + " quantity\">−</button>";
-      html += "<input class=\"nsl-qty\" data-cart-qty=\"" + esc(id) + "\" type=\"number\" min=\"1\" max=\"99\" inputmode=\"numeric\" value=\"" + item.qty + "\" aria-label=\"" + esc(item.name) + " quantity\">";
-      html += "<button type=\"button\" class=\"nsl-step\" data-cart-dir=\"1\" data-id=\"" + esc(id) + "\" aria-label=\"Increase " + esc(item.name) + " quantity\">+</button>";
-      html += "<button type=\"button\" class=\"nsl-remove\" data-remove=\"" + esc(id) + "\">Remove</button></div></div>";
-    });
-    html += "<div class=\"nsl-money\"><span>Products (" + t.vials + (t.vials === 1 ? " vial" : " vials") + ")</span><span>" + money(t.sub) + "</span></div>";
-    html += "<div class=\"nsl-money\"><span>Shipping &amp; handling</span><span>" + money(t.ship + t.hand) + "</span></div>";
-    var off = discountCents(t.sub, formCode(kept)) / 100;
-    if (off > 0) html += "<div class=\"nsl-money\"><span>Code HOLIDAY10</span><span>−" + money(off) + "</span></div>";
-    var due = t.total - off;
-    html += "<div class=\"nsl-money total\"><span>" + (bitcoinOn ? "Pay this" : "Total") + "</span><span>" + money(due) + "</span></div>";
-    html += "<p class=\"nsl-why\">Free shipping on orders over $150.</p>";
-    if (t.free) {
-      html += "<p class=\"nsl-push\">Free shipping on this order.</p>";
-    } else {
-      html += "<p class=\"nsl-push\">Add " + money(FREE_OVER + 1 - t.sub) + " more for free shipping.</p>";
-    }
-    if (!savedOk) html += "<p class=\"nsl-error\">This browser could not save the request. It will be lost if you leave this page.</p>";
-    var form = kept || {};
-    html += "<form class=\"nsl-form\" id=\"order-form\" novalidate>";
-    html += "<p class=\"nsl-fine\" style=\"margin:0;\">Contact and shipping. United States only.</p>";
-    html += field("Name", "name", "text", form.name, "autocomplete=\"name\" maxlength=\"80\" required");
-    html += field("Email", "email", "email", form.email, "autocomplete=\"email\" maxlength=\"80\" required");
-    html += field("Street address", "addr", "text", form.addr, "autocomplete=\"street-address\" maxlength=\"120\" required");
-    html += "<div class=\"nsl-two\">" + field("City", "city", "text", form.city, "autocomplete=\"address-level2\" maxlength=\"60\" required") + field("State", "state", "text", form.state, "autocomplete=\"address-level1\" maxlength=\"30\" required") + "</div>";
-    html += field("ZIP code", "zip", "text", form.zip, "autocomplete=\"postal-code\" inputmode=\"numeric\" maxlength=\"10\" required");
-    html += field("Code, optional", "code", "text", kept ? form.code : pendingCode, "autocomplete=\"off\" maxlength=\"20\"");
-    html += "<label class=\"nsl-check\"><input type=\"checkbox\" name=\"ruo\"" + (form.ruo ? " checked" : "") + " required><span>I am 21 or older. This order is for laboratory research only. Not for human or veterinary use. US shipping only.</span></label>";
-    html += "<div id=\"form-error\" role=\"alert\"></div>";
-    html += "<div class=\"nsl-actions\">";
-    if (bitcoinOn) html += "<button class=\"nsl-go\" type=\"submit\" id=\"pay-bitcoin\">Continue to crypto checkout</button><button class=\"nsl-clear\" type=\"button\" id=\"email-instead\">Email for help</button>";
-    else html += "<button class=\"nsl-go\" type=\"submit\">Email for help</button>";
-    html += "<button class=\"nsl-clear\" type=\"button\" id=\"clear-cart\">Clear cart</button></div>";
-    html += "<p class=\"nsl-fine\">" + (moneroOn ? "The secure invoice offers Bitcoin and Monero. Pay only through the invoice opened by this checkout." : "Bitcoin checkout is available. Monero is not enabled for automatic checkout yet. Never send XMR to a Bitcoin invoice.") + " <a href=\"/payment/\">Payment policy</a>.</p>";
-    html += "<p class=\"nsl-fine\">The item list stays in this browser until you clear it. Your name and address are sent only when you pay or email. <a href=\"/privacy/\">Privacy policy</a></p>";
-    html += "</form>";
-    box.innerHTML = html;
-    if (bar) bar.textContent = t.vials + (t.vials === 1 ? " item" : " items");
-    var live = statusText;
-    if (!savedOk) live = (live ? live + " " : "") + "This browser could not save the request.";
-    status.textContent = live;
-    statusText = "";
-    paintBadge();
-    var clearButton = document.getElementById("clear-cart");
-    if (clearButton) clearButton.onclick = function () {
-      if (!window.confirm("Clear every item in this request?")) return;
-      cart = {};
-      save();
-      statusText = "Request cleared.";
-      render();
-    };
-    var orderForm = document.getElementById("order-form");
-    if (orderForm) orderForm.onsubmit = function (ev) {
-      ev.preventDefault();
-      if (bitcoinOn) sendBitcoin(ev.target);
-      else sendEmail(ev.target);
-    };
-    var emailBtn = document.getElementById("email-instead");
-    if (emailBtn) emailBtn.onclick = function () { sendEmail(document.getElementById("order-form")); };
-  }
-  function formCode(form) {
-    return form && form.code ? form.code : "";
-  }
-  function ready(f) {
-    var now = totals();
-    var found = problems(f);
-    var error = document.getElementById("form-error");
-    ["name", "email", "addr", "city", "state", "zip"].forEach(function (name) {
-      f[name].removeAttribute("aria-invalid");
-    });
-    if (!now.ids.length) {
-      error.innerHTML = "<p class=\"nsl-error\">Add at least one compound first.</p>";
-      return null;
-    }
-    if (found.length) {
-      error.innerHTML = "<p class=\"nsl-error\">" + esc(found[0][1]) + "</p>";
-      var input = f[found[0][0]];
-      if (input && input.focus) {
-        if (input.setAttribute) input.setAttribute("aria-invalid", "true");
-        input.focus();
-      }
-      return null;
-    }
-    error.innerHTML = "";
-    return now;
-  }
-  function sendEmail(f) {
-    var now = ready(f);
-    if (!now) return;
-    var body = inquiryText(now, f);
-    var href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent("Research inquiry") + "&body=" + encodeURIComponent(body);
-    var tooLong = href.length > 1800;
-    if (!tooLong) {
-      var link = document.createElement("a");
-      link.href = href;
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    }
-    showDraft(body, href, tooLong);
-  }
-  function payError(code) {
-    if (code === "bad_address") return "Check the name, email, and U.S. address. Nothing has been paid.";
-    if (code === "bad_code") return "That code is not active. Nothing has been paid.";
-    if (code === "bad_cart") return "The cart could not be priced. Refresh the page. Nothing has been paid.";
-    if (code === "not_configured") return "Crypto checkout is not configured. Use email instead. Nothing has been paid.";
-    return "Crypto checkout did not open. Nothing has been paid. Use email instead.";
-  }
-  function sendBitcoin(f) {
-    var now = ready(f);
-    if (!now) return;
-    var btn = document.getElementById("pay-bitcoin");
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "Opening secure checkout...";
-    }
-    var items = now.ids.map(function (id) { return { id: id, qty: cart[id].qty }; });
-    fetch("/api/checkout", {
-      method: "POST",
-      headers: { "content-type": "application/json", "accept": "application/json" },
-      body: JSON.stringify({
-        items: items,
-        code: f.code.value,
-        name: f.name.value.trim(),
-        email: f.email.value.trim(),
-        addr: f.addr.value.trim(),
-        city: f.city.value.trim(),
-        state: f.state.value.trim(),
-        zip: f.zip.value.trim()
-      })
-    }).then(function (r) {
-      return r.json().then(function (d) { return { status: r.status, data: d || {} }; }, function () { return { status: r.status, data: {} }; });
-    }).then(function (res) {
-      if (res.status === 200 && safeCheckout(res.data.checkoutLink)) {
-        window.location.href = res.data.checkoutLink;
-        return;
-      }
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = "Continue to crypto checkout";
-      }
-      if (res.data.error === "not_configured") bitcoinOn = false;
-      document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(payError(res.data.error)) + "</p>";
-    }).catch(function () {
-      if (btn) {
-        btn.disabled = false;
-        btn.textContent = "Pay with Bitcoin";
-      }
-      document.getElementById("form-error").innerHTML = "<p class=\"nsl-error\">" + esc(payError("")) + "</p>";
-    });
-  }
-  function setQty(id, qty) {
-    if (!cart[id]) return;
-    if (qty < 1) delete cart[id];
-    else cart[id].qty = qty > 99 ? 99 : qty;
-    save();
-  }
-  document.getElementById("catalog").addEventListener("click", function (ev) {
+  var catalogNode = document.getElementById("catalog");
+  catalogNode.addEventListener("click", function (ev) {
     var step = ev.target.closest(".nsl-step");
     if (step) {
-      var input = step.parentNode.querySelector(".nsl-qty");
-      input.value = clamp((parseInt(input.value, 10) || 1) + parseInt(step.getAttribute("data-dir"), 10));
+      var field = step.parentNode.querySelector(".nsl-qty");
+      field.value = clamp((parseInt(field.value, 10) || 1) + parseInt(step.getAttribute("data-dir"), 10));
       return;
     }
     var add = ev.target.closest(".nsl-add");
@@ -694,90 +340,28 @@
     var input = add.parentNode.querySelector(".nsl-qty");
     var qty = clamp(input.value);
     var id = add.getAttribute("data-id");
-    var price = parseFloat(add.getAttribute("data-price"));
-    if (!isFinite(price)) return;
-    if (!cart[id]) cart[id] = { qty: 0 };
-    cart[id].name = add.getAttribute("data-name");
-    cart[id].size = add.getAttribute("data-size");
-    cart[id].price = price;
-    cart[id].qty = Math.min(99, (cart[id].qty || 0) + qty);
+    var product = catalog()[id];
+    if (!product) return;
+    if (!cart[id]) cart[id] = { name: product.name, size: product.size, price: product.price, qty: 0 };
+    cart[id].qty = Math.min(99, cart[id].qty + qty);
     input.value = 1;
     save();
-    statusText = "Added " + qty + " " + cart[id].name + ".";
-    render();
-    var toast = document.getElementById("nsl-added-toast");
-    if (!toast) { toast = document.createElement("div"); toast.id = "nsl-added-toast"; toast.setAttribute("role", "status"); toast.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:999;background:#111;border:1px solid #d4af37;color:#f5d76e;padding:.9rem 1.1rem;border-radius:6px;box-shadow:0 12px 35px #000;"; document.body.appendChild(toast); }
-    toast.textContent = statusText + " View cart";
-    toast.onclick = function () { window.location.href = "/cart/"; };
-    toast.style.cursor = "pointer";
-    window.clearTimeout(window.nslToastTimer);
-    window.nslToastTimer = window.setTimeout(function () { if (toast) toast.remove(); }, 4500);
+    showToast("Added " + qty + " × " + product.name + " to your cart.");
   });
-  document.getElementById("catalog").addEventListener("change", function (ev) {
+  catalogNode.addEventListener("change", function (ev) {
     if (ev.target.classList.contains("nsl-qty")) ev.target.value = clamp(ev.target.value);
   });
-  var cartLines = document.getElementById("cart-lines");
-  if (cartLines) cartLines.addEventListener("click", function (ev) {
-    var dir = ev.target.closest("[data-cart-dir]");
-    if (dir) {
-      var id = dir.getAttribute("data-id");
-      if (!cart[id]) return;
-      var name = cart[id].name;
-      var next = cart[id].qty + parseInt(dir.getAttribute("data-cart-dir"), 10);
-      setQty(id, next);
-      statusText = cart[id] ? name + " quantity is " + cart[id].qty + "." : "Removed " + name + ".";
-      render();
-      return;
-    }
-    var remove = ev.target.closest("[data-remove]");
-    if (!remove) return;
-    var rid = remove.getAttribute("data-remove");
-    var gone = cart[rid] ? cart[rid].name : "Item";
-    delete cart[rid];
-    save();
-    statusText = "Removed " + gone + ".";
-    render();
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === KEY) { load(); paintBadge(); }
   });
-  if (cartLines) cartLines.addEventListener("change", function (ev) {
-    if (ev.target.name === "code") {
-      render();
-      return;
+  try {
+    var promo = new URLSearchParams(location.search).get("code") || "";
+    if (promo.trim().toUpperCase() === "HOLIDAY10" && Date.now() <= CODE_ENDS) {
+      localStorage.setItem(PROMO_KEY, "HOLIDAY10");
     }
-    var id = ev.target.getAttribute("data-cart-qty");
-    if (!id || !cart[id]) return;
-    var name = cart[id].name;
-    var qty = parseInt(ev.target.value, 10);
-    if (!qty || qty < 1) {
-      delete cart[id];
-      statusText = "Removed " + name + ".";
-    } else {
-      cart[id].qty = qty > 99 ? 99 : qty;
-      statusText = name + " quantity is " + cart[id].qty + ".";
-    }
-    save();
-    render();
-  });
-
-  window.addEventListener("storage", function (e) {
-    if (e.key !== KEY) return;
-    load();
-    statusText = "Request updated from another tab.";
-    render();
-  });
-  fetch("/api/checkout", { headers: { "accept": "application/json" } }).then(function (r) {
-    return r.json();
-  }).then(function (d) {
-    var next = !!(d && d.enabled);
-    var nextMonero = !!(d && d.moneroEnabled);
-    if (next === bitcoinOn && nextMonero === moneroOn) return;
-    bitcoinOn = next;
-    moneroOn = nextMonero;
-    var form = document.getElementById("order-form");
-    if (form && form.contains(document.activeElement)) return;
-    render();
-  }).catch(function () {});
+  } catch (e) {}
   load();
-  render();
+  paintBadge();
 })();
 </script>
 
