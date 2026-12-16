@@ -119,6 +119,7 @@
   }
 
   if (!cart) return;
+  cart.href = "/cart/";
   if (document.getElementById("cart-box")) cart.href = "#cart-box";
 
   function count() {
