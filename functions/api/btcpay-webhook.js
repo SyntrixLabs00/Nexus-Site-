@@ -134,7 +134,7 @@ export async function onRequestPost(context) {
 
   const reviewNeeded = orderStatus === "pending" &&
     (eventType === "InvoiceInvalid" || ["late", "partial", "overpaid"].includes(additionalStatus));
-  if (orderStatus === "paid" && ["InvoicePaymentSettled", "InvoiceSettled"].includes(eventType)) {
+  if (orderStatus === "paid" && eventType === "InvoiceSettled") {
     await sendOwnerAlert(env, "Payment received — NSL order " + orderNumber, [
       "Event: Payment settled",
       "Order: " + orderNumber,
