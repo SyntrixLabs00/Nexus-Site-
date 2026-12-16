@@ -1,4 +1,5 @@
 import { dollars, quote } from "./order.js";
+import { sendOwnerAlert } from "./order-alerts.js";
 
 const BTCPAY = "https://btcpay.nexussequencelabs.com";
 
@@ -182,6 +183,17 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ error: "order_record_failed" }, 502);
   }
+
+  await sendOwnerAlert(context.env, "New NSL order " + orderId, [
+    "Event: New order created",
+    "Order: " + orderId,
+    "Total: $" + dollars(priced.total) + " USD",
+    "Customer: " + who.name,
+    "Customer email: " + who.email,
+    "Items: " + itemDesc,
+    "Payment status: Awaiting payment",
+    "BTCPay invoice: " + invoiceId
+  ]);
 
   return json({ checkoutLink: link, total: dollars(priced.total), orderNumber: orderId }, 200);
 }

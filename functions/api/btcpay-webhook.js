@@ -1,3 +1,5 @@
+import { sendOwnerAlert } from "./order-alerts.js";
+
 const BTCPAY = "https://btcpay.nexussequencelabs.com";
 
 function response(status, body) {
@@ -129,5 +131,43 @@ export async function onRequestPost(context) {
     return response(502, "Order update failed");
   }
   if (!saved.ok) return response(502, "Order update failed");
+
+  const reviewNeeded = orderStatus === "pending" &&
+    (eventType === "InvoiceInvalid" || ["paidlate", "paidpartial", "paidover", "marked"].includes(additionalStatus));
+  if (orderStatus === "paid" && eventType === "InvoiceSettled") {
+    await sendOwnerAlert(env, "Payment received — NSL order " + orderNumber, [
+      "Event: Payment settled",
+      "Order: " + orderNumber,
+      "Total: $" + total.toFixed(2) + " " + currency,
+      "Customer: " + name,
+      "Customer email: " + email,
+      "Items: " + items,
+      "Payment status: PAID",
+      "BTCPay invoice: " + invoiceId
+    ]);
+  } else if (orderStatus === "cancelled" && eventType === "InvoiceExpired") {
+    await sendOwnerAlert(env, "Payment expired — NSL order " + orderNumber, [
+      "Event: Invoice expired",
+      "Order: " + orderNumber,
+      "Total: $" + total.toFixed(2) + " " + currency,
+      "Customer: " + name,
+      "Customer email: " + email,
+      "Items: " + items,
+      "Payment status: CANCELLED / EXPIRED",
+      "BTCPay invoice: " + invoiceId
+    ]);
+  } else if (reviewNeeded) {
+    await sendOwnerAlert(env, "Payment needs review — NSL order " + orderNumber, [
+      "Event: Payment requires manual review",
+      "Order: " + orderNumber,
+      "Total: $" + total.toFixed(2) + " " + currency,
+      "Customer: " + name,
+      "Customer email: " + email,
+      "Items: " + items,
+      "Invoice status: " + invoiceStatus,
+      "Additional status: " + (additionalStatus || "none"),
+      "BTCPay invoice: " + invoiceId
+    ]);
+  }
   return response(200, "Order updated");
 }
