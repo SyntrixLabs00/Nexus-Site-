@@ -109,8 +109,9 @@
         <label class="cart-field">ZIP code<input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" required></label>
         <label class="cart-check"><input name="ruo" type="checkbox" required><span>I confirm that I am at least 21 years old and that all products are intended exclusively for lawful laboratory research, not human or veterinary use.</span></label>
         <div id="checkout-error" aria-live="assertive"></div>
-        <button class="cart-primary" type="submit" id="checkout-button">Continue to secure checkout</button>
-        <p class="cart-note" id="payment-note">Secure payment options are checked when this page loads. Payment is completed only through the official BTCPay invoice.</p>
+        <button class="cart-primary" type="submit" id="checkout-button">Continue to checkout</button>
+        <p class="cart-note" id="payment-note">Payment is completed only through the official BTCPay invoice.</p>
+        <p class="cart-note cart-assistance">Need assistance? <a href="mailto:admin@nexussequencelabs.com">Email us</a>.</p>
       </form>
     </aside>
   </div>
@@ -210,11 +211,6 @@
     ev.preventDefault();$("checkout-error").innerHTML="";
     var f=ev.currentTarget,problem=validForm(f);if(problem){showError(problem);return;}
     var ids=Object.keys(cart);if(!ids.length){showError("Your cart is empty.");return;}
-    if(!bitcoinOn){
-      var body=["Nexus Sequence Labs order inquiry","This is an inquiry only. It is not a payment or accepted order.","",ids.map(function(id){return cart[id].qty+" x "+cart[id].name+" "+cart[id].size+" @ "+money(cart[id].price)+" = "+money(cart[id].price*cart[id].qty);}).join("\n"),"","Products: "+money(totals().sub),"Shipping: "+money(totals().shipping),"Total: "+money(totals().total),"Promo code: "+(code||"None"),"","Name: "+f.elements.namedItem("name").value.trim(),"Email: "+f.elements.namedItem("email").value.trim(),"Address: "+f.elements.namedItem("addr").value.trim()+", "+f.elements.namedItem("city").value.trim()+", "+f.elements.namedItem("state").value.trim()+" "+f.elements.namedItem("zip").value.trim(),"","Sender confirms 21+ and lawful laboratory research only; not for human or veterinary use."].join("\n");
-      var href="mailto:admin@nexussequencelabs.com?subject="+encodeURIComponent("Research order inquiry")+"&body="+encodeURIComponent(body);
-      window.location.href=href;showError("Your email app should open with a prefilled order inquiry. The inquiry is not an accepted order.");return;
-    }
     var btn=$("checkout-button");btn.disabled=true;btn.textContent="Opening secure checkout…";
     fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify({
       items:ids.map(function(id){return {id:id,qty:cart[id].qty};}),code:code,
@@ -225,10 +221,10 @@
       if(res.status===200&&res.data.checkoutLink){
         try{var u=new URL(res.data.checkoutLink);if(u.protocol==="https:"&&u.hostname==="btcpay.nexussequencelabs.com"){window.location.href=u.toString();return;}}catch(e){}
       }
-      btn.disabled=false;btn.textContent="Continue to secure checkout";
-      var messages={bad_address:"Check the contact and U.S. shipping details.",research_ack_required:"Confirm the 21+ laboratory research acknowledgment.",bad_code:"The promo code is no longer valid. Remove it and try again.",bad_cart:"The cart could not be priced. Refresh and try again.",not_configured:"Secure checkout is not configured at the moment.",order_record_failed:"The invoice could not be recorded. No payment was taken."};
-      showError(messages[res.data.error]||"Secure checkout could not be opened. No payment was taken.");
-    }).catch(function(){btn.disabled=false;btn.textContent="Continue to secure checkout";showError("A connection error prevented checkout. No payment was taken.");});
+      btn.disabled=false;btn.textContent="Continue to checkout";
+      var messages={bad_address:"Check the contact and U.S. shipping details.",research_ack_required:"Confirm the 21+ laboratory research acknowledgment.",bad_code:"The promo code is no longer valid. Remove it and try again.",bad_cart:"The cart could not be priced. Refresh and try again.",not_configured:"Checkout is not available right now. Please email us for assistance.",order_record_failed:"The invoice could not be recorded. No payment was taken."};
+      showError(messages[res.data.error]||"Checkout could not be opened. Please email us for assistance.");
+    }).catch(function(){btn.disabled=false;btn.textContent="Continue to secure checkout";showError("A connection error prevented checkout. Please email us for assistance.");});
   }
   $("cart-items").addEventListener("click",function(ev){
     var step=ev.target.closest("[data-step]");if(step){var id=step.dataset.id;cart[id].qty+=parseInt(step.dataset.step,10);if(cart[id].qty<1)delete cart[id];if(cart[id])cart[id].qty=clamp(cart[id].qty);save();render();return;}
@@ -248,10 +244,10 @@
     if(bitcoinOn){
       $("payment-note").hidden=false;
       $("payment-note").textContent=moneroOn?"Secure BTCPay invoice supports Bitcoin and Monero. Payment is completed through the invoice.":"Secure BTCPay invoice supports Bitcoin. Payment is completed through the invoice.";
-      $("checkout-button").textContent="Continue to secure crypto checkout";
+      $("checkout-button").textContent="Continue to checkout";
     }else{
       $("payment-note").hidden=true;
-      $("checkout-button").textContent="Send order inquiry";
+      $("checkout-button").textContent="Continue to checkout";
     }
   }).catch(function(){});
   try{var fromUrl=new URLSearchParams(location.search).get("code")||localStorage.getItem("nsl-promo-code")||"";if(fromUrl){$("promo-code").value=fromUrl;setCode();}}catch(e){}
