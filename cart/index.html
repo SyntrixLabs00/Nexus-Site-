@@ -208,7 +208,7 @@
     if(!bitcoinOn){
       var body=["Nexus Sequence Labs order inquiry","This is an inquiry only. It is not a payment or accepted order.","",ids.map(function(id){return cart[id].qty+" x "+cart[id].name+" "+cart[id].size+" @ "+money(cart[id].price)+" = "+money(cart[id].price*cart[id].qty);}).join("\n"),"","Products: "+money(totals().sub),"Shipping: "+money(totals().shipping),"Total: "+money(totals().total),"Promo code: "+(code||"None"),"","Name: "+f.elements.namedItem("name").value.trim(),"Email: "+f.elements.namedItem("email").value.trim(),"Address: "+f.elements.namedItem("addr").value.trim()+", "+f.elements.namedItem("city").value.trim()+", "+f.elements.namedItem("state").value.trim()+" "+f.elements.namedItem("zip").value.trim(),"","Sender confirms 21+ and lawful laboratory research only; not for human or veterinary use."].join("\n");
       var href="mailto:admin@nexussequencelabs.com?subject="+encodeURIComponent("Research order inquiry")+"&body="+encodeURIComponent(body);
-      window.location.href=href;showError("Checkout by automated invoice is currently unavailable. Your email app should open with an inquiry draft; the inquiry is not an accepted order.");return;
+      window.location.href=href;showError("Your email app should open with a prefilled order inquiry. The inquiry is not an accepted order.");return;
     }
     var btn=$("checkout-button");btn.disabled=true;btn.textContent="Opening secure checkout…";
     fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify({
