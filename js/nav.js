@@ -75,16 +75,7 @@
     if (helpHeading) { var accountFooter = document.createElement("a"); accountFooter.href = "/account/"; accountFooter.textContent = "Customer Account"; helpHeading.parentNode.appendChild(document.createElement("br")); helpHeading.parentNode.appendChild(accountFooter); }
   }
 
-  // A quiet, full-width payment line beneath the footer navigation columns.
-  if (footer && !footer.querySelector(".nsl-footer-payments")) {
-    var paymentBlock = document.createElement("div");
-    paymentBlock.className = "nsl-footer-payments";
-    paymentBlock.innerHTML =
-      '<span class="nsl-footer-payment-label">Payment options</span>' +
-      '<span class="nsl-footer-payment-values">BTC <i aria-hidden="true">·</i> XMR</span>' +
-      '<span class="nsl-footer-payment-note">Available methods are confirmed at checkout.</span>';
-    footer.appendChild(paymentBlock);
-  }
+
   if (!document.querySelector(".nsl-skip-link")) {
     var skip = document.createElement("a"); skip.className = "nsl-skip-link"; skip.href = "#main-content"; skip.textContent = "Skip to main content";
     header.parentNode.insertBefore(skip, header);
