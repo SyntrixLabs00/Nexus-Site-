@@ -1435,25 +1435,43 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
 #nsl-coupon .nsl-coupon-x:focus-visible { color: #fff !important; }
 
 
-/* Discreet crypto payment identifiers in the global footer */
-.nsl-footer-payments { text-align: left; }
-.nsl-footer-payments h4 {
-  color: var(--nsl-gold-light, var(--gold)) !important;
-  letter-spacing: .14em !important;
-  margin: 0 0 .85rem !important;
+/* Minimal full-width payment line below the footer navigation */
+.nsl-footer-payments {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .55rem .9rem;
+  max-width: 1100px;
+  margin: .15rem auto 0;
+  padding: 1.05rem 1rem .15rem;
+  border-top: 1px solid rgba(201,169,75,.13);
+  text-align: center;
 }
-.nsl-payment-marks { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.nsl-payment-mark { display: inline-flex; align-items: center; gap: .48rem; color: var(--silver, #c5c8cc); font-size: .88rem; }
-.nsl-payment-symbol {
-  width: 29px; height: 29px; display: inline-flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(201,169,75,.52); border-radius: 50%;
-  color: var(--nsl-gold-light, #e5c66b); font-size: 1.08rem; font-weight: 700; line-height: 1;
+.nsl-footer-payment-label {
+  color: #d8c17d;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
-.nsl-btc-symbol { font-size: 1.18rem; }
-.nsl-xmr-symbol { font-size: .95rem; letter-spacing: -.06em; }
-.nsl-footer-payments small { display: block; margin-top: .7rem; max-width: 245px; color: var(--nsl-muted, #888); font-size: .72rem; line-height: 1.55; }
+.nsl-footer-payment-values {
+  color: #c6c8ca;
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+}
+.nsl-footer-payment-values i {
+  padding: 0 .25rem;
+  color: rgba(201,169,75,.65);
+  font-style: normal;
+}
+.nsl-footer-payment-note {
+  flex-basis: 100%;
+  color: #777d82;
+  font-size: .68rem;
+  line-height: 1.5;
+}
 @media (max-width: 760px) {
-  .nsl-footer-payments { text-align: center; }
-  .nsl-payment-marks { justify-content: center; }
-  .nsl-footer-payments small { margin-left: auto; margin-right: auto; }
+  .nsl-footer-payments { gap: .45rem .7rem; padding-top: .9rem; }
 }
