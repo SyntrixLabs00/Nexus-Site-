@@ -181,11 +181,11 @@
   }
   function setCode(){
     var entered=$("promo-code").value.trim().toUpperCase();
-    if(!entered){code="";$("code-status").className="cart-code-status";$("code-status").textContent="Enter a code if you have one.";render();return;}
+    if(!entered){code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status";$("code-status").textContent="Enter a code if you have one.";render();return;}
     if(entered==="HOLIDAY10"&&Date.now()<=CODE_ENDS){
-      code=entered;$("code-status").className="cart-code-status good";$("code-status").textContent="HOLIDAY10 applied — 10% off product subtotal.";render();
+      code=entered;try{localStorage.setItem("nsl-promo-code",code);}catch(e){}$("code-status").className="cart-code-status good";$("code-status").textContent="HOLIDAY10 applied — 10% off product subtotal.";render();
     }else{
-      code="";$("code-status").className="cart-code-status bad";$("code-status").textContent="That code is not currently active.";render();
+      code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status bad";$("code-status").textContent="That code is not currently active.";render();
     }
   }
   function showError(message){$("checkout-error").innerHTML='<p class="cart-alert error">'+escapeHtml(message)+'</p>';}
@@ -242,7 +242,7 @@
     $("payment-note").textContent=bitcoinOn?(moneroOn?"Secure BTCPay invoice supports Bitcoin and Monero. Pay only through the invoice opened by checkout.":"Secure BTCPay invoice supports Bitcoin. Pay only through the invoice opened by checkout."):"Automated crypto checkout is currently unavailable. Use the inquiry option or contact us for assistance.";
     $("checkout-button").textContent=bitcoinOn?"Continue to secure crypto checkout":"Email for assistance";
   }).catch(function(){});
-  try{var fromUrl=new URLSearchParams(location.search).get("code");if(fromUrl){$("promo-code").value=fromUrl;setCode();}}catch(e){}
+  try{var fromUrl=new URLSearchParams(location.search).get("code")||localStorage.getItem("nsl-promo-code")||"";if(fromUrl){$("promo-code").value=fromUrl;setCode();}}catch(e){}
   load();render();
 })();
 </script>
