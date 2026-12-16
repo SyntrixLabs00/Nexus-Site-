@@ -91,7 +91,7 @@
   }
 
   var existingCart = tools.querySelector(".nsl-cartlink");
-  if (!existingCart) {
+  if (tools && !existingCart) {
     var cartLink = document.createElement("a");
     cartLink.className = "nsl-iconbtn nsl-cartlink";
     cartLink.href = "/cart/";
