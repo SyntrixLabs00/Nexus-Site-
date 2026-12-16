@@ -1433,3 +1433,27 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
 #nsl-coupon .nsl-coupon-x { color: #e6c46b !important; }
 #nsl-coupon .nsl-coupon-x:hover,
 #nsl-coupon .nsl-coupon-x:focus-visible { color: #fff !important; }
+
+
+/* Discreet crypto payment identifiers in the global footer */
+.nsl-footer-payments { text-align: left; }
+.nsl-footer-payments h4 {
+  color: var(--nsl-gold-light, var(--gold)) !important;
+  letter-spacing: .14em !important;
+  margin: 0 0 .85rem !important;
+}
+.nsl-payment-marks { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.nsl-payment-mark { display: inline-flex; align-items: center; gap: .48rem; color: var(--silver, #c5c8cc); font-size: .88rem; }
+.nsl-payment-symbol {
+  width: 29px; height: 29px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(201,169,75,.52); border-radius: 50%;
+  color: var(--nsl-gold-light, #e5c66b); font-size: 1.08rem; font-weight: 700; line-height: 1;
+}
+.nsl-btc-symbol { font-size: 1.18rem; }
+.nsl-xmr-symbol { font-size: .95rem; letter-spacing: -.06em; }
+.nsl-footer-payments small { display: block; margin-top: .7rem; max-width: 245px; color: var(--nsl-muted, #888); font-size: .72rem; line-height: 1.55; }
+@media (max-width: 760px) {
+  .nsl-footer-payments { text-align: center; }
+  .nsl-payment-marks { justify-content: center; }
+  .nsl-footer-payments small { margin-left: auto; margin-right: auto; }
+}
