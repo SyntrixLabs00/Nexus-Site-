@@ -1433,3 +1433,39 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
 #nsl-coupon .nsl-coupon-x { color: #e6c46b !important; }
 #nsl-coupon .nsl-coupon-x:hover,
 #nsl-coupon .nsl-coupon-x:focus-visible { color: #fff !important; }
+
+
+/* Compact payment marks used near shopping and cart actions */
+.nsl-payment-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin: -.45rem 0 1.35rem;
+  color: #b9bec6;
+  font-size: .78rem;
+}
+.nsl-payment-item { display: inline-flex; align-items: center; gap: .38rem; }
+.nsl-payment-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid rgba(201,169,75,.42);
+  border-radius: 50%;
+  color: #e4c66a;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.nsl-monero-glyph { font-size: 1.05rem; }
+.nsl-payment-separator { color: rgba(201,169,75,.65); }
+.nsl-cart-payment-strip {
+  margin: -.35rem 0 1.1rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+@media (max-width: 560px) {
+  .nsl-payment-strip { gap: .45rem .65rem; }
+}

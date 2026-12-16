@@ -34,48 +34,6 @@
     }
   }
 
-  if (!document.getElementById("nsl-paynote")) {
-    var note = document.createElement("div");
-    note.id = "nsl-paynote";
-    note.className = "nsl-paynote";
-    var track = document.createElement("div");
-    track.className = "nsl-paynote-track";
-    function line(hidden, mode) {
-      var p = document.createElement("p");
-      if (hidden) p.setAttribute("aria-hidden", "true");
-      if (mode === "bitcoin" || mode === "monero") {
-        p.appendChild(document.createTextNode("Pay through the secure crypto checkout in "));
-        var shop = document.createElement("a");
-        shop.href = "/shop/";
-        shop.textContent = "the shop";
-        p.appendChild(shop);
-        p.appendChild(document.createTextNode(mode === "monero" ? ". The invoice offers Bitcoin and Monero." : ". Bitcoin checkout is active. Monero checkout is not enabled yet; contact us before attempting an XMR payment."));
-      } else {
-        p.appendChild(document.createTextNode("Payment is not automatic yet. "));
-        var emailShop = document.createElement("a");
-        emailShop.href = "/shop/";
-        emailShop.textContent = "The shop";
-        p.appendChild(emailShop);
-        p.appendChild(document.createTextNode(" sends an email request. Do not send Bitcoin or Monero until we reply."));
-      }
-      return p;
-    }
-    function fill(mode) {
-      track.textContent = "";
-      track.appendChild(line(false, mode));
-      track.appendChild(line(true, mode));
-    }
-    fill("email");
-    fetch("/api/checkout", { headers: { "accept": "application/json" } }).then(function (r) {
-      return r.json();
-    }).then(function (d) {
-      if (d && d.enabled) fill(d.moneroEnabled ? "monero" : "bitcoin");
-    }).catch(function () {});
-    note.appendChild(track);
-    header.insertBefore(note, header.firstChild);
-  }
-
-
   var tools = header.querySelector(".nsl-tools");
   if (tools && !tools.querySelector(".nsl-socials")) {
     var socials = document.createElement("div");
@@ -88,6 +46,16 @@
     var cartLink = tools.querySelector(".nsl-cartlink");
     if (cartLink) tools.insertBefore(socials, cartLink);
     else tools.appendChild(socials);
+  }
+
+  var existingCart = tools.querySelector(".nsl-cartlink");
+  if (tools && !existingCart) {
+    var cartLink = document.createElement("a");
+    cartLink.className = "nsl-iconbtn nsl-cartlink";
+    cartLink.href = "/cart/";
+    cartLink.setAttribute("aria-label", "Cart");
+    cartLink.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><span class="nsl-badge" hidden>0</span>';
+    tools.appendChild(cartLink);
   }
 
   var nav = header.querySelector("nav");
@@ -106,6 +74,8 @@
     var helpHeading = Array.prototype.find.call(footer.querySelectorAll("h4"), function (el) { return el.textContent.trim() === "Help"; });
     if (helpHeading) { var accountFooter = document.createElement("a"); accountFooter.href = "/account/"; accountFooter.textContent = "Customer Account"; helpHeading.parentNode.appendChild(document.createElement("br")); helpHeading.parentNode.appendChild(accountFooter); }
   }
+
+
   if (!document.querySelector(".nsl-skip-link")) {
     var skip = document.createElement("a"); skip.className = "nsl-skip-link"; skip.href = "#main-content"; skip.textContent = "Skip to main content";
     header.parentNode.insertBefore(skip, header);
@@ -151,6 +121,7 @@
   }
 
   if (!cart) return;
+  cart.href = "/cart/";
   if (document.getElementById("cart-box")) cart.href = "#cart-box";
 
   function count() {

@@ -96,6 +96,8 @@ export async function onRequestPost(context) {
   try { body = await context.request.json(); } catch (e) { return json({ error: "bad_cart" }, 400); }
   if (!body || typeof body !== "object") return json({ error: "bad_cart" }, 400);
 
+  if (body.ruo !== true) return json({ error: "research_ack_required" }, 400);
+
   const priced = quote(body.items, body.code, new Date());
   if (!priced.ok) return json({ error: priced.error }, 400);
   const who = customer(body);

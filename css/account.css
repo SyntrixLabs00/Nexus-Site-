@@ -224,3 +224,37 @@
   opacity: 0.65;
   cursor: wait;
 }
+
+
+/* Refined sign-in experience */
+.nsl-auth-layout{max-width:1120px;margin:0 auto 54px;padding:0 24px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,470px);gap:clamp(28px,6vw,84px);align-items:center}
+.nsl-auth-story{padding:36px 0 42px;max-width:560px}
+.nsl-auth-story h1{margin:20px 0 18px;color:#f2eee4;font-size:clamp(2.4rem,5vw,4.25rem);line-height:1.04;font-weight:500;letter-spacing:-.055em}
+.nsl-auth-story h1 span{color:#d6b85f}
+.nsl-auth-story>p{max-width:430px;color:#a8a8a8;font-size:15px;line-height:1.8}
+.nsl-auth-points{display:grid;gap:0;margin-top:38px;border-top:1px solid rgba(212,175,55,.18);max-width:480px}
+.nsl-auth-points>div{display:flex;gap:18px;align-items:flex-start;padding:17px 0;border-bottom:1px solid rgba(212,175,55,.13)}
+.nsl-auth-points>div>span{color:#b99a4c;font-size:10px;letter-spacing:.14em;padding-top:3px}
+.nsl-auth-points p{display:grid;gap:3px;margin:0}
+.nsl-auth-points strong{color:#e6dfce;font-size:13px;font-weight:600}
+.nsl-auth-points small{color:#858585;font-size:11px;line-height:1.6}
+.nsl-auth-brandline{display:flex;align-items:center;gap:13px;margin-top:35px;color:#8e805c;font-size:9px;letter-spacing:.2em}
+.nsl-auth-brandmark{display:grid;place-items:center;width:31px;height:31px;border:1px solid rgba(212,175,55,.5);border-radius:50%;color:#e1c36c;font-family:Georgia,serif;font-size:17px}
+.nsl-account-intro{display:none}
+#nsl-auth-panel.nsl-account-panel{width:100%;max-width:none;margin:0;padding:clamp(24px,3.2vw,38px);border:1px solid rgba(212,175,55,.2);border-radius:8px;background:linear-gradient(145deg,rgba(19,18,15,.98),rgba(8,8,8,.98));box-shadow:0 24px 70px rgba(0,0,0,.32)}
+.nsl-account-tabs{padding:4px;border:1px solid rgba(212,175,55,.15);border-radius:5px;background:#080808}
+.nsl-account-tabs button{flex:1;border-radius:3px;background:transparent;border-color:transparent;color:#999;font-size:11px;padding:11px 10px}
+.nsl-account-tabs button[aria-pressed=true]{background:linear-gradient(135deg,#e4c86f,#b39138);color:#17140b;box-shadow:0 4px 16px rgba(212,175,55,.13)}
+.nsl-account-form h2{margin:5px 0 21px;color:#f0e9d8;font-size:21px;font-weight:500;letter-spacing:-.025em}
+.nsl-account-form label{margin:16px 0 7px;color:#c7c0af;font-size:11px;letter-spacing:.035em}
+.nsl-account-form input{padding:13px 14px;border-radius:4px;border-color:#39342a;background:#080808;font-size:13px;transition:border-color .18s,box-shadow .18s}
+.nsl-account-form input:focus{outline:0;border-color:#c5a44d;box-shadow:0 0 0 3px rgba(212,175,55,.1)}
+.nsl-account-form .nsl-account-button{margin-top:22px;padding:13px 16px;border-radius:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.nsl-account-button.primary{background:linear-gradient(135deg,#e5c96f,#b18d32);border-color:#c4a34c;color:#15130d}
+.nsl-account-muted{color:#888;font-size:10px;line-height:1.7}
+.nsl-account-linkbutton{color:#d9bd70;font-size:11px}
+.nsl-account-foot{padding:0 20px 20px}
+.nsl-customer-sidebar-bottom{gap:10px}
+.nsl-customer-sidebar-bottom>a{line-height:1.5}
+@media(max-width:850px){.nsl-auth-layout{grid-template-columns:1fr;max-width:600px;gap:5px;padding-top:5px}.nsl-auth-story{padding:25px 0 8px}.nsl-auth-story h1{font-size:clamp(2.2rem,8vw,3.4rem)}.nsl-auth-points{margin-top:22px}.nsl-auth-points>div{padding:12px 0}.nsl-auth-brandline{display:none}}
+@media(max-width:520px){.nsl-auth-layout{padding-inline:15px}.nsl-auth-story>p{font-size:13px}#nsl-auth-panel.nsl-account-panel{padding:20px}.nsl-account-tabs button{font-size:10px}}
