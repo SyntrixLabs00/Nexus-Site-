@@ -133,7 +133,7 @@ export async function onRequestPost(context) {
   if (!saved.ok) return response(502, "Order update failed");
 
   const reviewNeeded = orderStatus === "pending" &&
-    (eventType === "InvoiceInvalid" || ["late", "partial", "overpaid"].includes(additionalStatus));
+    (eventType === "InvoiceInvalid" || ["paidlate", "paidpartial", "paidover", "marked"].includes(additionalStatus));
   if (orderStatus === "paid" && eventType === "InvoiceSettled") {
     await sendOwnerAlert(env, "Payment received — NSL order " + orderNumber, [
       "Event: Payment settled",
