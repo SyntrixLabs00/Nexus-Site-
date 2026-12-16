@@ -7,7 +7,7 @@
     return;
   }
   var client = window.supabase.createClient(config.url, config.publishableKey);
-  var authPanel = $("nsl-auth-panel"), dashboard = $("nsl-dashboard");
+  var authPanel = $("nsl-auth-panel"), authLayout = $("nsl-auth-layout"), dashboard = $("nsl-dashboard");
   var signinForm = $("nsl-signin-form"), signupForm = $("nsl-signup-form"), resetForm = $("nsl-reset-form");
   var recoveryMode = false;
 
@@ -32,6 +32,7 @@
     showMessage("nsl-auth-message", "", "");
   }
   function showDashboard(user) {
+    authLayout.classList.add("nsl-account-hidden");
     authPanel.classList.add("nsl-account-hidden");
     dashboard.classList.remove("nsl-account-hidden");
     $("nsl-welcome").textContent = "Welcome, " + ((user.user_metadata && user.user_metadata.full_name) || "Researcher");
@@ -48,6 +49,7 @@
   }
   function showAuth() {
     dashboard.classList.add("nsl-account-hidden");
+    authLayout.classList.remove("nsl-account-hidden");
     authPanel.classList.remove("nsl-account-hidden");
   }
   async function loadAccountData(user) {
