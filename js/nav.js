@@ -34,48 +34,6 @@
     }
   }
 
-  if (!document.getElementById("nsl-paynote")) {
-    var note = document.createElement("div");
-    note.id = "nsl-paynote";
-    note.className = "nsl-paynote";
-    var track = document.createElement("div");
-    track.className = "nsl-paynote-track";
-    function line(hidden, mode) {
-      var p = document.createElement("p");
-      if (hidden) p.setAttribute("aria-hidden", "true");
-      if (mode === "bitcoin" || mode === "monero") {
-        p.appendChild(document.createTextNode("Pay through the secure crypto checkout in "));
-        var shop = document.createElement("a");
-        shop.href = "/shop/";
-        shop.textContent = "the shop";
-        p.appendChild(shop);
-        p.appendChild(document.createTextNode(mode === "monero" ? ". The invoice offers Bitcoin and Monero." : ". Bitcoin checkout is active. Monero checkout is not enabled yet; contact us before attempting an XMR payment."));
-      } else {
-        p.appendChild(document.createTextNode("Payment is not automatic yet. "));
-        var emailShop = document.createElement("a");
-        emailShop.href = "/shop/";
-        emailShop.textContent = "The shop";
-        p.appendChild(emailShop);
-        p.appendChild(document.createTextNode(" sends an email request. Do not send Bitcoin or Monero until we reply."));
-      }
-      return p;
-    }
-    function fill(mode) {
-      track.textContent = "";
-      track.appendChild(line(false, mode));
-      track.appendChild(line(true, mode));
-    }
-    fill("email");
-    fetch("/api/checkout", { headers: { "accept": "application/json" } }).then(function (r) {
-      return r.json();
-    }).then(function (d) {
-      if (d && d.enabled) fill(d.moneroEnabled ? "monero" : "bitcoin");
-    }).catch(function () {});
-    note.appendChild(track);
-    header.insertBefore(note, header.firstChild);
-  }
-
-
   var tools = header.querySelector(".nsl-tools");
   if (tools && !tools.querySelector(".nsl-socials")) {
     var socials = document.createElement("div");
