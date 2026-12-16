@@ -190,14 +190,15 @@
   }
   function showError(message){$("checkout-error").innerHTML='<p class="cart-alert error">'+escapeHtml(message)+'</p>';}
   function validForm(f){
-    var name=f.name.value.trim(),email=f.email.value.trim(),addr=f.addr.value.trim(),city=f.city.value.trim(),state=f.state.value.trim(),zip=f.zip.value.trim();
+    var el=function(n){return f.elements.namedItem(n);};
+    var name=el("name").value.trim(),email=el("email").value.trim(),addr=el("addr").value.trim(),city=el("city").value.trim(),state=el("state").value.trim(),zip=el("zip").value.trim();
     if(name.length<2||name.length>80||/[<>]/.test(name))return "Enter your full name.";
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>80)return "Enter a valid email address.";
     if(addr.length<5||addr.length>120||!/[0-9]/.test(addr)||/[<>]/.test(addr))return "Enter a valid street address or PO Box.";
     if(city.length<2||city.length>60||/[<>]/.test(city))return "Enter a valid city.";
     if(!/^[A-Za-z]{2}$/.test(state)&&state.length<3)return "Enter a valid U.S. state.";
     if(!/^\d{5}(-\d{4})?$/.test(zip))return "Enter a valid ZIP code.";
-    if(!f.ruo.checked)return "Confirm the 21+ laboratory research acknowledgment.";
+    if(!el("ruo").checked)return "Confirm the 21+ laboratory research acknowledgment.";
     return "";
   }
   function submit(ev){
@@ -205,22 +206,22 @@
     var f=ev.currentTarget,problem=validForm(f);if(problem){showError(problem);return;}
     var ids=Object.keys(cart);if(!ids.length){showError("Your cart is empty.");return;}
     if(!bitcoinOn){
-      var body=["Nexus Sequence Labs order inquiry","This is an inquiry only. It is not a payment or accepted order.","",ids.map(function(id){return cart[id].qty+" x "+cart[id].name+" "+cart[id].size+" @ "+money(cart[id].price)+" = "+money(cart[id].price*cart[id].qty);}).join("\n"),"","Products: "+money(totals().sub),"Shipping: "+money(totals().shipping),"Total: "+money(totals().total),"Promo code: "+(code||"None"),"","Name: "+f.name.value.trim(),"Email: "+f.email.value.trim(),"Address: "+f.addr.value.trim()+", "+f.city.value.trim()+", "+f.state.value.trim()+" "+f.zip.value.trim(),"","Sender confirms 21+ and lawful laboratory research only; not for human or veterinary use."].join("\n");
+      var body=["Nexus Sequence Labs order inquiry","This is an inquiry only. It is not a payment or accepted order.","",ids.map(function(id){return cart[id].qty+" x "+cart[id].name+" "+cart[id].size+" @ "+money(cart[id].price)+" = "+money(cart[id].price*cart[id].qty);}).join("\n"),"","Products: "+money(totals().sub),"Shipping: "+money(totals().shipping),"Total: "+money(totals().total),"Promo code: "+(code||"None"),"","Name: "+f.elements.namedItem("name").value.trim(),"Email: "+f.elements.namedItem("email").value.trim(),"Address: "+f.elements.namedItem("addr").value.trim()+", "+f.elements.namedItem("city").value.trim()+", "+f.elements.namedItem("state").value.trim()+" "+f.elements.namedItem("zip").value.trim(),"","Sender confirms 21+ and lawful laboratory research only; not for human or veterinary use."].join("\n");
       var href="mailto:admin@nexussequencelabs.com?subject="+encodeURIComponent("Research order inquiry")+"&body="+encodeURIComponent(body);
       window.location.href=href;showError("Checkout by automated invoice is currently unavailable. Your email app should open with an inquiry draft; the inquiry is not an accepted order.");return;
     }
     var btn=$("checkout-button");btn.disabled=true;btn.textContent="Opening secure checkout…";
     fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify({
       items:ids.map(function(id){return {id:id,qty:cart[id].qty};}),code:code,
-      name:f.name.value.trim(),email:f.email.value.trim(),addr:f.addr.value.trim(),
-      city:f.city.value.trim(),state:f.state.value.trim(),zip:f.zip.value.trim()
+      name:f.elements.namedItem("name").value.trim(),email:f.elements.namedItem("email").value.trim(),addr:f.elements.namedItem("addr").value.trim(),
+      city:f.elements.namedItem("city").value.trim(),state:f.elements.namedItem("state").value.trim(),zip:f.elements.namedItem("zip").value.trim(),ruo:f.elements.namedItem("ruo").checked
     })}).then(function(r){return r.json().then(function(d){return {status:r.status,data:d||{}};});})
     .then(function(res){
       if(res.status===200&&res.data.checkoutLink){
         try{var u=new URL(res.data.checkoutLink);if(u.protocol==="https:"&&u.hostname==="btcpay.nexussequencelabs.com"){window.location.href=u.toString();return;}}catch(e){}
       }
       btn.disabled=false;btn.textContent="Continue to secure checkout";
-      var messages={bad_address:"Check the contact and U.S. shipping details.",bad_code:"The promo code is no longer valid. Remove it and try again.",bad_cart:"The cart could not be priced. Refresh and try again.",not_configured:"Secure checkout is not configured at the moment.",order_record_failed:"The invoice could not be recorded. No payment was taken."};
+      var messages={bad_address:"Check the contact and U.S. shipping details.",research_ack_required:"Confirm the 21+ laboratory research acknowledgment.",bad_code:"The promo code is no longer valid. Remove it and try again.",bad_cart:"The cart could not be priced. Refresh and try again.",not_configured:"Secure checkout is not configured at the moment.",order_record_failed:"The invoice could not be recorded. No payment was taken."};
       showError(messages[res.data.error]||"Secure checkout could not be opened. No payment was taken.");
     }).catch(function(){btn.disabled=false;btn.textContent="Continue to secure checkout";showError("A connection error prevented checkout. No payment was taken.");});
   }
