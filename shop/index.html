@@ -270,7 +270,7 @@
   var pendingCode = "";
   try {
     var fromUrl = new URLSearchParams(location.search).get("code") || "";
-    if (fromUrl.trim().toUpperCase() === "HOLIDAY10" && Date.now() <= CODE_ENDS) pendingCode = "HOLIDAY10";
+    if (fromUrl.trim().toUpperCase() === "HOLIDAY10" && Date.now() <= CODE_ENDS) { pendingCode = "HOLIDAY10"; localStorage.setItem("nsl-promo-code", pendingCode); }
   } catch (e) {}
   var bitcoinOn = false;
   var moneroOn = false;
