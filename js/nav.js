@@ -75,19 +75,15 @@
     if (helpHeading) { var accountFooter = document.createElement("a"); accountFooter.href = "/account/"; accountFooter.textContent = "Customer Account"; helpHeading.parentNode.appendChild(document.createElement("br")); helpHeading.parentNode.appendChild(accountFooter); }
   }
 
-  // Small, consistent payment-method identifiers in the global footer.
+  // A quiet, full-width payment line beneath the footer navigation columns.
   if (footer && !footer.querySelector(".nsl-footer-payments")) {
-    var footerGrid = footer.querySelector(":scope > div") || footer;
     var paymentBlock = document.createElement("div");
     paymentBlock.className = "nsl-footer-payments";
     paymentBlock.innerHTML =
-      '<h4>Payment Methods</h4>' +
-      '<div class="nsl-payment-marks">' +
-        '<span class="nsl-payment-mark"><span class="nsl-payment-symbol nsl-btc-symbol" aria-hidden="true">₿</span><span>Bitcoin</span></span>' +
-        '<span class="nsl-payment-mark"><span class="nsl-payment-symbol nsl-xmr-symbol" aria-hidden="true">X</span><span>Monero</span></span>' +
-      '</div>' +
-      '<small>Available methods are confirmed on the secure checkout invoice.</small>';
-    footerGrid.appendChild(paymentBlock);
+      '<span class="nsl-footer-payment-label">Payment options</span>' +
+      '<span class="nsl-footer-payment-values">BTC <i aria-hidden="true">·</i> XMR</span>' +
+      '<span class="nsl-footer-payment-note">Available methods are confirmed at checkout.</span>';
+    footer.appendChild(paymentBlock);
   }
   if (!document.querySelector(".nsl-skip-link")) {
     var skip = document.createElement("a"); skip.className = "nsl-skip-link"; skip.href = "#main-content"; skip.textContent = "Skip to main content";
