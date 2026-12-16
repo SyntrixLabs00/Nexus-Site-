@@ -240,8 +240,14 @@
   window.addEventListener("storage",function(ev){if(ev.key===KEY){cart={};load();render();}});
   fetch("/api/checkout",{headers:{"accept":"application/json"}}).then(function(r){return r.json();}).then(function(d){
     bitcoinOn=!!(d&&d.enabled);moneroOn=!!(d&&d.moneroEnabled);
-    $("payment-note").textContent=bitcoinOn?(moneroOn?"Secure BTCPay invoice supports Bitcoin and Monero. Pay only through the invoice opened by checkout.":"Secure BTCPay invoice supports Bitcoin. Pay only through the invoice opened by checkout."):"Automated crypto checkout is currently unavailable. Use the inquiry option or contact us for assistance.";
-    $("checkout-button").textContent=bitcoinOn?"Continue to secure crypto checkout":"Email for assistance";
+    if(bitcoinOn){
+      $("payment-note").hidden=false;
+      $("payment-note").textContent=moneroOn?"Secure BTCPay invoice supports Bitcoin and Monero. Payment is completed through the invoice.":"Secure BTCPay invoice supports Bitcoin. Payment is completed through the invoice.";
+      $("checkout-button").textContent="Continue to secure crypto checkout";
+    }else{
+      $("payment-note").hidden=true;
+      $("checkout-button").textContent="Send order inquiry";
+    }
   }).catch(function(){});
   try{var fromUrl=new URLSearchParams(location.search).get("code")||localStorage.getItem("nsl-promo-code")||"";if(fromUrl){$("promo-code").value=fromUrl;setCode();}}catch(e){}
   load();render();
