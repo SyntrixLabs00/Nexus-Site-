@@ -705,7 +705,13 @@
     save();
     statusText = "Added " + qty + " " + cart[id].name + ".";
     render();
-    window.location.href = "/cart/";
+    var toast = document.getElementById("nsl-added-toast");
+    if (!toast) { toast = document.createElement("div"); toast.id = "nsl-added-toast"; toast.setAttribute("role", "status"); toast.style.cssText = "position:fixed;right:1rem;bottom:1rem;z-index:999;background:#111;border:1px solid #d4af37;color:#f5d76e;padding:.9rem 1.1rem;border-radius:6px;box-shadow:0 12px 35px #000;"; document.body.appendChild(toast); }
+    toast.textContent = statusText + " View cart";
+    toast.onclick = function () { window.location.href = "/cart/"; };
+    toast.style.cursor = "pointer";
+    window.clearTimeout(window.nslToastTimer);
+    window.nslToastTimer = window.setTimeout(function () { if (toast) toast.remove(); }, 4500);
   });
   document.getElementById("catalog").addEventListener("change", function (ev) {
     if (ev.target.classList.contains("nsl-qty")) ev.target.value = clamp(ev.target.value);
