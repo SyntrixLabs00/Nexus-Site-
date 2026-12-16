@@ -209,7 +209,19 @@
   }
   function submit(ev){
     ev.preventDefault();$("checkout-error").innerHTML="";
-    var f=ev.currentTarget,problem=validForm(f);if(problem){showError(problem);return;}
+    var f=ev.currentTarget,problem=validForm(f);
+    if(problem){
+      showError(problem);
+      var invalidField=problem==="Enter your full name."?f.elements.namedItem("name"):
+        problem==="Enter a valid email address."?f.elements.namedItem("email"):
+        problem==="Enter a valid street address or PO Box."?f.elements.namedItem("addr"):
+        problem==="Enter a valid city."?f.elements.namedItem("city"):
+        problem==="Enter a valid U.S. state."?f.elements.namedItem("state"):
+        problem==="Enter a valid ZIP code."?f.elements.namedItem("zip"):
+        problem==="Confirm the 21+ laboratory research acknowledgment."?f.elements.namedItem("ruo"):null;
+      if(invalidField){invalidField.focus();invalidField.scrollIntoView({behavior:"smooth",block:"center"});}
+      return;
+    }
     var ids=Object.keys(cart);if(!ids.length){showError("Your cart is empty.");return;}
     var btn=$("checkout-button");btn.disabled=true;btn.textContent="Opening secure checkout…";
     fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify({
