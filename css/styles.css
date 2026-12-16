@@ -1435,43 +1435,37 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
 #nsl-coupon .nsl-coupon-x:focus-visible { color: #fff !important; }
 
 
-/* Minimal full-width payment line below the footer navigation */
-.nsl-footer-payments {
+/* Compact payment marks used near shopping and cart actions */
+.nsl-payment-strip {
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: .55rem .9rem;
-  max-width: 1100px;
-  margin: .15rem auto 0;
-  padding: 1.05rem 1rem .15rem;
-  border-top: 1px solid rgba(201,169,75,.13);
-  text-align: center;
+  gap: .5rem .75rem;
+  margin: -.45rem 0 1.35rem;
+  color: #b9bec6;
+  font-size: .78rem;
 }
-.nsl-footer-payment-label {
-  color: #d8c17d;
-  font-size: .66rem;
+.nsl-payment-item { display: inline-flex; align-items: center; gap: .38rem; }
+.nsl-payment-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid rgba(201,169,75,.42);
+  border-radius: 50%;
+  color: #e4c66a;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  line-height: 1;
 }
-.nsl-footer-payment-values {
-  color: #c6c8ca;
-  font-size: .76rem;
-  font-weight: 650;
-  letter-spacing: .12em;
+.nsl-monero-glyph { font-size: 1.05rem; }
+.nsl-payment-separator { color: rgba(201,169,75,.65); }
+.nsl-cart-payment-strip {
+  margin: -.35rem 0 1.1rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.07);
 }
-.nsl-footer-payment-values i {
-  padding: 0 .25rem;
-  color: rgba(201,169,75,.65);
-  font-style: normal;
-}
-.nsl-footer-payment-note {
-  flex-basis: 100%;
-  color: #777d82;
-  font-size: .68rem;
-  line-height: 1.5;
-}
-@media (max-width: 760px) {
-  .nsl-footer-payments { gap: .45rem .7rem; padding-top: .9rem; }
+@media (max-width: 560px) {
+  .nsl-payment-strip { gap: .45rem .65rem; }
 }
