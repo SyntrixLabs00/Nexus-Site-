@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /functions/
+Disallow: /shop/received/
+Disallow: /shop-photos/
 
 Sitemap: https://nexussequencelabs.com/sitemap.xml
