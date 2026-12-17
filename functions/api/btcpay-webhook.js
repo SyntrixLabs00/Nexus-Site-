@@ -1,4 +1,4 @@
-import { sendOwnerAlert, claimOrderAlert } from "./order-alerts.js";
+import { sendOwnerAlert, claimOrderAlert, releaseOrderAlert } from "./order-alerts.js";
 
 const BTCPAY = "https://btcpay.nexussequencelabs.com";
 
@@ -188,7 +188,15 @@ export async function onRequestPost(context) {
       return response(502, "Order alert reservation failed");
     }
     if (claimed) {
-      await sendOwnerAlert(env, alertSubject, alertDetails);
+      const delivery = await sendOwnerAlert(env, alertSubject, alertDetails);
+      if (!delivery.telegramSent) {
+        try {
+          await releaseOrderAlert(env, invoiceId, alertType);
+        } catch (error) {
+          console.error("Failed to release Telegram alert reservation:", error && error.message || String(error));
+        }
+        return response(502, "Telegram alert delivery failed; BTCPay may retry");
+      }
     } else {
       console.log("Duplicate order alert suppressed:", alertType, invoiceId);
     }
