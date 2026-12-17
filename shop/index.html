@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <title>Research Compounds in Stock | Nexus Sequence Labs</title>
   <link rel="canonical" href="https://nexussequencelabs.com/shop/">
-  <meta name="description" content="Available research compounds from Nexus Sequence Labs. Free shipping on orders over $250. U.S. shipping only.">
+  <meta name="description" content="Available research compounds from Nexus Sequence Labs. Free shipping on orders over $150. U.S. shipping only.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
@@ -76,12 +76,12 @@
   <meta property="og:site_name" content="Nexus Sequence Labs">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research Compounds in Stock | Nexus Sequence Labs">
-  <meta property="og:description" content="Available research compounds from Nexus Sequence Labs. Free shipping on orders over $250. U.S. shipping only.">
+  <meta property="og:description" content="Available research compounds from Nexus Sequence Labs. Free shipping on orders over $150. U.S. shipping only.">
   <meta property="og:url" content="https://nexussequencelabs.com/shop/">
   <meta property="og:image" content="https://nexussequencelabs.com/mark.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Research Compounds in Stock | Nexus Sequence Labs">
-  <meta name="twitter:description" content="Available research compounds from Nexus Sequence Labs. Free shipping on orders over $250. U.S. shipping only.">
+  <meta name="twitter:description" content="Available research compounds from Nexus Sequence Labs. Free shipping on orders over $150. U.S. shipping only.">
   <meta name="twitter:image" content="https://nexussequencelabs.com/mark.png">
 </head>
 <body>
@@ -114,7 +114,7 @@
     <p class="nsl-shop-eyebrow">Nexus Sequence Labs</p>
     <h1 class="page-title">Shop</h1>
     <p class="nsl-shop-lead">Browse our currently available research compounds and product details.</p>
-    <p class="nsl-note" style="margin-bottom:1.5rem;"><strong style="color:#d4af37;">Free shipping on orders over $250.</strong></p>
+    <p class="nsl-note" style="margin-bottom:1.5rem;"><strong style="color:#d4af37;">Free shipping on orders over $150.</strong></p>
   </div>
     <p class="nsl-note">Payment must match the exact amount shown on the invoice opened by the shop. Orders remain subject to review and confirmation. <a href="/payment/">Payment policy</a>.</p>
     <p class="nsl-note" style="margin-bottom:0;"><strong style="color:#d4af37;">Documentation:</strong> Packaging colors and labels may vary from the images shown. Refer to the applicable product identification and batch-specific Certificate of Analysis for the analytical information reported for that lot.</p>
@@ -288,7 +288,7 @@
 (function () {
   var SHIPPING = 10;
   var HANDLING = 0;
-  var FREE_OVER = 250;
+  var FREE_OVER = 150;
   var ORDER_EMAIL = "admin@nexussequencelabs.com";
   var KEY = "nsl-cart";
   var CODE_ENDS = Date.parse("2026-12-16T04:59:59.000Z");
@@ -453,7 +453,7 @@
     });
     lines.push("");
     lines.push("Products (" + t.vials + " vials): " + money(t.sub));
-    lines.push("Shipping & handling: " + money(t.ship + t.hand) + (t.free ? " (free on product subtotal over $250)" : " (flat $10.00, United States)"));
+    lines.push("Shipping & handling: " + money(t.ship + t.hand) + (t.free ? " (free on product subtotal over $150)" : " (flat $10.00, United States)"));
     lines.push("Inquiry total: " + money(t.total));
     lines.push("Tax is not included.");
     lines.push("");
@@ -557,7 +557,7 @@
     if (off > 0) html += "<div class=\"nsl-money\"><span>Code FIRST10</span><span>−" + money(off) + "</span></div>";
     var due = t.total - off;
     html += "<div class=\"nsl-money total\"><span>Order total</span><span>" + money(due) + "</span></div>";
-    html += "<p class=\"nsl-why\">Free shipping on orders over $250.</p>";
+    html += "<p class=\"nsl-why\">Free shipping on orders over $150.</p>";
     html += "<p class=\"nsl-fine\">Displayed totals do not include tax.</p>";
     if (t.free) {
       html += "<p class=\"nsl-push\">Free shipping on this order.</p>";
