@@ -488,14 +488,25 @@
   .nsl-land-card img { background: #f5f2ea !important; }
   .nsl-land-card-body { min-height: 165px; }
   .nsl-land-card-go { letter-spacing: .18em; }
-  .nsl-land-figure { min-height: 280px; background: radial-gradient(circle at 50% 50%, rgba(212,175,55,.09), transparent 65%), #080808; }
-  .nsl-land-figure svg { width: min(260px, 100%); }
+  .nsl-land-figure {
+    width: min(100%, 250px);
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    justify-self: end;
+    background: #080808;
+  }
+  .nsl-land-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .nsl-land-actions { gap: .9rem; }
   a.nsl-land-btn { padding: 1rem 1.35rem; letter-spacing: .15em; transition: background .2s, border-color .2s, transform .2s; }
   a.nsl-land-btn:hover { transform: translateY(-2px); }
   a.nsl-land-btn-ghost { border-color: rgba(212,175,55,.55); }
   footer { margin-top: 0; }
   @media (max-width: 800px) {
+    .nsl-land-figure { justify-self: center; }
     .nsl-premium-hero { min-height: auto; grid-template-columns: 1fr; gap: 1rem; padding-top: 3.5rem; padding-bottom: 3.5rem; }
     .nsl-premium-emblem-wrap { min-height: 300px; grid-row: 1; }
     .nsl-premium-emblem-wrap .nsl-land-badge { width: min(66vw, 250px); }
