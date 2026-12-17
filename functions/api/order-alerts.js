@@ -2,7 +2,7 @@ const OWNER_EMAIL = "admin@nexussequencelabs.com";
 const SENDER_EMAIL = "orders@nexussequencelabs.com";
 
 export async function releaseOrderAlert(env, invoiceId, alertType) {
-  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\/$/, ""));
+  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\/$/, "");
   const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!supabaseUrl || !serviceKey) throw new Error("Order database is not configured");
 
