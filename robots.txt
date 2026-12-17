@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /account/
 Disallow: /shop/received/
 Disallow: /shop-photos/
 Disallow: /functions/
