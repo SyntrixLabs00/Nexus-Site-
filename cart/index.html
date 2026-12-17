@@ -195,6 +195,7 @@
     }
   }
   function showError(message){$("checkout-error").innerHTML='<p class="cart-alert error">'+escapeHtml(message)+'</p>';}
+  var STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",AA:"Armed Forces Americas",AE:"Armed Forces Europe",AP:"Armed Forces Pacific",AS:"American Samoa",GU:"Guam",MP:"Northern Mariana Islands",PR:"Puerto Rico",VI:"U.S. Virgin Islands"};
   function validForm(f){
     var el=function(n){return f.elements.namedItem(n);};
     var name=el("name").value.trim(),email=el("email").value.trim(),addr=el("addr").value.trim(),city=el("city").value.trim(),state=el("state").value.trim(),zip=el("zip").value.trim();
@@ -202,7 +203,9 @@
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>80)return "Enter a valid email address.";
     if(addr.length<5||addr.length>120||!/[0-9]/.test(addr)||/[<>]/.test(addr))return "Enter a valid street address or PO Box.";
     if(city.length<2||city.length>60||/[<>]/.test(city))return "Enter a valid city.";
-    if(!/^[A-Za-z]{2}$/.test(state)&&state.length<3)return "Enter a valid U.S. state.";
+    var stateValue=state.replace(/\./g,"").trim(),stateCode=stateValue.toUpperCase();
+    var stateOk=Object.prototype.hasOwnProperty.call(STATE_NAMES,stateCode)||Object.keys(STATE_NAMES).some(function(code){return STATE_NAMES[code].toLowerCase()===stateValue.toLowerCase();});
+    if(!stateOk)return "Enter a valid U.S. state.";
     if(!/^\d{5}(-\d{4})?$/.test(zip))return "Enter a valid ZIP code.";
     if(!el("ruo").checked)return "Confirm the 21+ laboratory research acknowledgment.";
     return "";
