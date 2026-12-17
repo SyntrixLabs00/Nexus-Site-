@@ -34,3 +34,13 @@
 .nsl-contact-disclaimer{max-width:780px;margin:25px auto 0;text-align:center;color:#686868;font-size:9px;line-height:1.8}
 @media(max-width:760px){.nsl-contact-page{padding:30px 16px 48px}.nsl-contact-grid{grid-template-columns:1fr}.nsl-contact-primary{min-height:390px}.nsl-contact-social{align-items:flex-start;flex-direction:column}.nsl-contact-social-links{width:100%}}
 @media(max-width:420px){.nsl-contact-hero-meta{flex-wrap:wrap;gap:8px}.nsl-contact-option{padding:19px}.nsl-contact-primary{padding:24px}}
+
+
+/* Keep the contact hero visually strong while bringing contact options into view sooner. */
+.nsl-contact-hero {
+  padding-bottom: 1rem;
+  margin-bottom: 24px;
+}
+.nsl-contact-grid {
+  padding-top: 0;
+}
