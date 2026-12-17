@@ -1,6 +1,33 @@
 const OWNER_EMAIL = "admin@nexussequencelabs.com";
 const SENDER_EMAIL = "orders@nexussequencelabs.com";
 
+export async function releaseOrderAlert(env, invoiceId, alertType) {
+  const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\\/$/, "");
+  const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  if (!supabaseUrl || !serviceKey) throw new Error("Order database is not configured");
+
+  const params = new URLSearchParams({
+    invoice_id: "eq." + invoiceId,
+    alert_type: "eq." + alertType
+  });
+  const result = await fetch(
+    supabaseUrl + "/rest/v1/order_alert_deliveries?" + params.toString(),
+    {
+      method: "DELETE",
+      headers: {
+        "apikey": serviceKey,
+        "authorization": "Bearer " + serviceKey,
+        "prefer": "return=minimal"
+      },
+      signal: AbortSignal.timeout(10000)
+    }
+  );
+  if (!result.ok) {
+    const detail = await result.text().catch(() => "");
+    throw new Error("Alert reservation release failed (" + result.status + "): " + detail.slice(0, 200));
+  }
+}
+
 export async function claimOrderAlert(env, invoiceId, alertType) {
   const supabaseUrl = String(env.SUPABASE_URL || "").replace(/\/$/, "");
   const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
@@ -88,5 +115,10 @@ export async function sendOwnerAlert(env, subject, details) {
       console.error("Order alert delivery failed:", result.reason && result.reason.message || String(result.reason));
     }
   }
-  return results.some(result => result.status === "fulfilled" && result.value === true);
+  const emailResult = results[0];
+  const telegramResult = results[1];
+  return {
+    emailSent: emailResult.status === "fulfilled" && emailResult.value === true,
+    telegramSent: telegramResult.status === "fulfilled" && telegramResult.value === true
+  };
 }
