@@ -193,17 +193,32 @@
     .nsl-land-prose p { margin: 0 0 0.9rem; }
     .nsl-land-figure {
       margin: 0;
-      min-height: 220px;
-      border: 1px solid rgba(212, 175, 55, 0.2);
+      min-height: 300px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.24);
       background:
-        radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.08), transparent 42%),
-        #080808;
+        radial-gradient(ellipse at 52% 48%, rgba(212, 175, 55, 0.11), transparent 54%),
+        linear-gradient(rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.035) 1px, transparent 1px),
+        #070808;
+      background-size: auto, 26px 26px, 26px 26px, auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.1rem;
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.55);
     }
-    .nsl-land-figure svg { width: min(220px, 100%); height: auto; }
+    .nsl-land-figure::after {
+      content: "MOLECULAR RESEARCH  /  SEQUENCE ANALYSIS";
+      position: absolute;
+      left: 1rem;
+      bottom: .8rem;
+      color: rgba(212, 175, 55, .62);
+      font: 600 .52rem/1.4 Arial, sans-serif;
+      letter-spacing: .18em;
+    }
+    .nsl-land-figure svg { width: min(330px, 100%); height: auto; overflow: visible; filter: drop-shadow(0 0 14px rgba(212,175,55,.12)); }
     .nsl-land-doc {
       border: 1px solid rgba(212, 175, 55, 0.35);
       background: #080808;
@@ -685,15 +700,50 @@
         </div>
       </div>
       <figure class="nsl-land-figure">
-        <svg viewBox="0 0 220 220" aria-hidden="true">
-          <g fill="none" stroke="#d4af37" stroke-width="1.2">
-            <circle cx="110" cy="40" r="8"></circle>
-            <circle cx="48" cy="92" r="8"></circle>
-            <circle cx="172" cy="92" r="8"></circle>
-            <circle cx="78" cy="168" r="8"></circle>
-            <circle cx="148" cy="160" r="8"></circle>
-            <path d="M110 48 54 86M110 48 166 86M54 100 74 160M166 100 152 152M86 168 140 162"></path>
-            <circle cx="110" cy="110" r="46" stroke-opacity="0.35"></circle>
+        <svg viewBox="0 0 320 260" role="img" aria-label="Scientific illustration of a DNA double helix alongside a molecular structure">
+          <defs>
+            <linearGradient id="nsl-helix-gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f5d76e"/>
+              <stop offset=".52" stop-color="#d4af37"/>
+              <stop offset="1" stop-color="#8e7025"/>
+            </linearGradient>
+            <linearGradient id="nsl-helix-silver" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#647078"/>
+              <stop offset=".5" stop-color="#d5d9d8"/>
+              <stop offset="1" stop-color="#718087"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g opacity=".34" stroke="#8c9695" stroke-width=".8">
+              <path d="M18 35H302M18 225H302M44 18V242M276 18V242" stroke-dasharray="2 7"/>
+              <circle cx="160" cy="130" r="112" stroke-dasharray="1 8"/>
+            </g>
+            <g stroke="url(#nsl-helix-gold)" stroke-width="2.7">
+              <path d="M91 24 C190 54 190 86 91 116 S-8 178 91 208 S190 238 190 252"/>
+              <path d="M190 24 C91 54 91 86 190 116 S289 178 190 208 S91 238 91 252" stroke="url(#nsl-helix-silver)"/>
+            </g>
+            <g stroke="#d4af37" stroke-width="1.15" opacity=".78">
+              <path d="M111 34L170 34M132 50L149 50M154 68L127 68M174 86L107 86M177 104L104 104M158 123L123 123M135 143L146 143M113 163L168 163M105 183L176 183M124 202L157 202M149 222L132 222M174 240L107 240"/>
+            </g>
+            <g stroke="#d4af37" stroke-width="1.3" opacity=".85">
+              <path d="M190 58L232 36L267 57L267 99L232 120L196 99Z"/>
+              <path d="M232 36L232 15M267 57L293 43M267 99L294 114M232 120L232 144"/>
+              <path d="M232 120L210 156L234 178L270 158L270 124"/>
+              <path d="M210 156L183 156"/>
+            </g>
+            <g fill="#090a09" stroke="#e2c45a" stroke-width="1.5">
+              <circle cx="232" cy="36" r="5"/><circle cx="267" cy="57" r="5"/>
+              <circle cx="267" cy="99" r="5"/><circle cx="232" cy="120" r="5"/>
+              <circle cx="196" cy="99" r="5"/><circle cx="210" cy="156" r="4"/>
+              <circle cx="234" cy="178" r="4"/><circle cx="270" cy="158" r="4"/>
+              <circle cx="293" cy="43" r="3"/><circle cx="294" cy="114" r="3"/>
+              <circle cx="232" cy="15" r="3"/><circle cx="183" cy="156" r="3"/>
+            </g>
+            <g fill="#d4af37" opacity=".65">
+              <circle cx="91" cy="24" r="2.5"/><circle cx="190" cy="24" r="2.5"/>
+              <circle cx="91" cy="116" r="2.5"/><circle cx="190" cy="116" r="2.5"/>
+              <circle cx="91" cy="208" r="2.5"/><circle cx="190" cy="208" r="2.5"/>
+            </g>
           </g>
         </svg>
       </figure>
