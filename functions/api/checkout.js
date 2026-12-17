@@ -103,6 +103,17 @@ export async function onRequestPost(context) {
   const who = customer(body);
   if (!who) return json({ error: "bad_address" }, 400);
 
+  // Verify order persistence is configured before creating an external payment invoice.
+  const supabaseUrl = String(context.env.SUPABASE_URL || "").replace(/\/$/, "");
+  const serviceKey = String(context.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+  if (!supabaseUrl || !serviceKey) return json({ error: "not_configured" }, 503);
+  try {
+    const parsedSupabaseUrl = new URL(supabaseUrl);
+    if (parsedSupabaseUrl.protocol !== "https:" || parsedSupabaseUrl.username || parsedSupabaseUrl.password || parsedSupabaseUrl.search || parsedSupabaseUrl.hash) return json({ error: "not_configured" }, 503);
+  } catch (e) {
+    return json({ error: "not_configured" }, 503);
+  }
+
   const store = String(context.env.BTCPAY_STORE_ID).trim();
   if (!/^[A-Za-z0-9]+$/.test(store)) return json({ error: "not_configured" }, 503);
 
@@ -155,9 +166,6 @@ export async function onRequestPost(context) {
   if (!link || !invoiceId || invoiceId.length > 120) return json({ error: "checkout_failed" }, 502);
 
   const shippingAddress = [who.addr, who.city, who.state + " " + who.zip, "US"].join(", ");
-  const supabaseUrl = String(context.env.SUPABASE_URL || "").replace(/\/$/, "");
-  const serviceKey = String(context.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
-  if (!supabaseUrl || !serviceKey) return json({ error: "order_record_failed" }, 503);
 
   try {
     const saved = await fetch(supabaseUrl + "/rest/v1/rpc/apply_btcpay_invoice_event", {
