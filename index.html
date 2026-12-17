@@ -521,6 +521,42 @@
     a.nsl-land-btn:hover { transform: none; }
   }
 
+
+  /* Research library feature: balanced editorial image-and-copy layout */
+  .nsl-research-feature {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-top: clamp(3.5rem, 6vw, 5rem);
+    padding-bottom: clamp(3.5rem, 6vw, 5rem);
+  }
+  .nsl-research-feature .nsl-land-figure {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    justify-self: stretch;
+    border: 0;
+    box-shadow: 0 18px 42px rgba(0,0,0,.34);
+    background: #090909;
+  }
+  .nsl-research-feature .nsl-land-figure img {
+    object-fit: cover;
+    object-position: center;
+  }
+  .nsl-research-feature-copy { max-width: 36rem; }
+  .nsl-research-feature-copy .nsl-land-kicker { margin-bottom: .9rem; }
+  .nsl-research-feature-copy h2 { max-width: 13ch; }
+  .nsl-research-feature-copy p:not(.nsl-land-kicker) { max-width: 34rem; }
+  @media (max-width: 800px) {
+    .nsl-research-feature {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .nsl-research-feature .nsl-land-figure { justify-self: stretch; }
+    .nsl-research-feature-copy { max-width: none; }
+    .nsl-research-feature-copy h2 { max-width: 18ch; }
+  }
+
   </style>
 
   <!-- nsl-seo -->
@@ -692,17 +728,18 @@
       </section>
     </div>
 
-    <section class="nsl-land-split" aria-labelledby="library-title">
-      <div class="nsl-land-prose">
-        <h2 id="library-title">Explore the Research Library</h2>
-        <p>Scientific research spans a wide range of compounds, biological pathways, and investigative models. Our research library provides an organized starting point for exploring compound-specific background information and the available scientific literature.</p>
+    <section class="nsl-land-split nsl-research-feature" aria-labelledby="library-title">
+      <figure class="nsl-land-figure">
+        <img src="/assets/research-library-lab-refresh.jpg" alt="A dark laboratory setting with scientific glassware and research equipment" width="640" height="360" loading="lazy">
+      </figure>
+      <div class="nsl-land-prose nsl-research-feature-copy">
+        <p class="nsl-land-kicker">Research library</p>
+        <h2 id="library-title">Explore the Science Behind the Compounds.</h2>
+        <p>Go beyond product summaries. Explore compound-specific background, biological pathways, published research, and the context needed to interpret scientific findings responsibly.</p>
         <div class="nsl-land-actions">
           <a class="nsl-land-btn" href="/research/">Open the Research Library</a>
         </div>
       </div>
-      <figure class="nsl-land-figure">
-        <img src="/assets/research-library-lab.jpg" alt="A dark, refined laboratory scene with a microscope, glassware, and a gold-capped research vial" width="360" height="203" loading="lazy">
-      </figure>
     </section>
 
     <div class="nsl-land-bleed nsl-land-bleed-alt">
