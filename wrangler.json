@@ -1,6 +1,5 @@
-
 {
-  "main": "worker.js",
+  "name": "nexus-site","main": "worker.js",
   "compatibility_date": "2026-12-05",
   "send_email": [{ "name": "EMAIL" }],
   "assets": {
