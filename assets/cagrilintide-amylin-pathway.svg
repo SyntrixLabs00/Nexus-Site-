@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="t d">
+<title id="t">Conceptual map of cagrilintide and amylin receptor biology</title>
+<desc id="d">A conceptual scientific diagram showing cagrilintide interacting with an amylin receptor complex formed by the calcitonin receptor and a receptor activity-modifying protein, with downstream appetite regulation represented as a research pathway. Not to scale.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090a0b"/><stop offset="1" stop-color="#151719"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3df9a"/><stop offset=".55" stop-color="#c49a36"/><stop offset="1" stop-color="#80621e"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#68717a"/><stop offset=".5" stop-color="#d2d6d9"/><stop offset="1" stop-color="#737c84"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1400" height="760" fill="url(#bg)"/>
+<circle cx="420" cy="285" r="200" fill="#c99e39" opacity=".07" filter="url(#soft)"/>
+<path d="M60 620H1340" stroke="#5b6064" stroke-opacity=".45"/>
+<text x="76" y="82" fill="#b8bfc4" font-family="Arial,sans-serif" font-size="19" letter-spacing="5">NEXUS SEQUENCE LABS  /  PATHWAY NOTE 01</text>
+<text x="76" y="142" fill="#f1f1ee" font-family="Arial,sans-serif" font-size="42" font-weight="600">Amylin receptor biology</text>
+<text x="76" y="181" fill="#aeb4b8" font-family="Arial,sans-serif" font-size="20">A conceptual map of the target system discussed in cagrilintide research</text>
+<rect x="78" y="255" width="1244" height="265" rx="12" fill="#0b0d0f" stroke="#72777b" stroke-opacity=".35"/>
+<path d="M78 385H1322" stroke="#aeb4b8" stroke-opacity=".45" stroke-width="2" stroke-dasharray="8 10"/>
+<text x="100" y="290" fill="#aeb4b8" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">EXTRACELLULAR SPACE</text>
+<text x="100" y="492" fill="#aeb4b8" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">CELL MEMBRANE / INTRACELLULAR SIDE</text>
+<path d="M360 328 C360 286 400 266 435 286 C466 304 459 350 432 365 C404 380 360 365 360 328Z" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+<path d="M390 300 C412 315 414 340 390 355" fill="none" stroke="#f1d88e" stroke-width="4" stroke-linecap="round"/>
+<text x="330" y="235" fill="#e8d39a" font-family="Arial,sans-serif" font-size="23" font-weight="600">Cagrilintide</text>
+<text x="330" y="263" fill="#aeb4b8" font-family="Arial,sans-serif" font-size="16">long-acting amylin analogue</text>
+<path d="M460 326 C520 326 535 326 580 326" stroke="url(#gold)" stroke-width="3" fill="none"/>
+<path d="M570 316L585 326L570 336" stroke="url(#gold)" stroke-width="3" fill="none"/>
+<rect x="615" y="286" width="210" height="197" rx="18" fill="#121619" stroke="url(#silver)" stroke-width="3"/>
+<path d="M685 300 C650 327 652 370 680 387 C705 404 704 440 676 468" fill="none" stroke="#d6dadd" stroke-width="14" stroke-linecap="round"/>
+<path d="M755 300 C790 327 788 370 760 387 C735 404 736 440 764 468" fill="none" stroke="#c49a36" stroke-width="14" stroke-linecap="round"/>
+<text x="720" y="257" text-anchor="middle" fill="#f1f1ee" font-family="Arial,sans-serif" font-size="22" font-weight="600">Amylin receptor</text>
+<text x="720" y="514" text-anchor="middle" fill="#b8bfc4" font-family="Arial,sans-serif" font-size="16">CTR + RAMP complex</text>
+<path d="M850 385H960" stroke="#c49a36" stroke-width="3"/>
+<path d="M950 375L965 385L950 395" stroke="#c49a36" stroke-width="3" fill="none"/>
+<rect x="982" y="306" width="260" height="158" rx="12" fill="#111416" stroke="#c49a36" stroke-opacity=".8"/>
+<text x="1112" y="350" text-anchor="middle" fill="#e8d39a" font-family="Arial,sans-serif" font-size="20" font-weight="600">Biological signaling</text>
+<text x="1112" y="385" text-anchor="middle" fill="#c5c9cc" font-family="Arial,sans-serif" font-size="17">Appetite regulation</text>
+<text x="1112" y="414" text-anchor="middle" fill="#c5c9cc" font-family="Arial,sans-serif" font-size="17">and satiation pathways</text>
+<text x="78" y="676" fill="#aeb4b8" font-family="Arial,sans-serif" font-size="16">CONCEPTUAL SCHEMATIC • NOT TO SCALE • NOT A MOLECULAR STRUCTURE</text>
+<text x="1320" y="676" text-anchor="end" fill="#aeb4b8" font-family="Arial,sans-serif" font-size="16">Source: FDA; Nature Communications (2025)</text>
+</svg>
