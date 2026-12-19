@@ -90,6 +90,13 @@
     .rx-bottom p { color:#aaa; max-width:650px; line-height:1.7; margin:0; }
     .rx-button { display:inline-block; padding:.85rem 1.15rem; color:#17140b; background:var(--gold); border:1px solid var(--gold); font-size:.75rem; font-weight:800; letter-spacing:.12em; text-decoration:none; text-transform:uppercase; }
     .rx-button:hover { background:var(--gold-soft); color:#17140b; }
+    .rx-featured { display:grid; grid-template-columns:1fr 1fr; gap:0; margin:0 auto 3rem; border:1px solid rgba(212,175,55,.38); background:#0b0c0d; overflow:hidden; }
+    .rx-featured-art { min-height:260px; display:flex; align-items:center; background:#090b0d; }
+    .rx-featured-art img { display:block; width:100%; height:auto; }
+    .rx-featured-copy { padding:2rem; display:flex; flex-direction:column; justify-content:center; }
+    .rx-featured-copy h2 { color:#f5f2e9; font-family:Georgia,"Times New Roman",serif; font-size:clamp(1.7rem,3vw,2.35rem); font-weight:500; line-height:1.15; margin:.35rem 0 .8rem; text-transform:none; }
+    .rx-featured-copy p { color:#bdbdbd; line-height:1.75; margin:0 0 .8rem; }
+    @media(max-width:700px) { .rx-featured { grid-template-columns:1fr; } .rx-featured-art { min-height:0; } .rx-featured-copy { padding:1.4rem; } }
     @media(max-width:850px) { .rx-hero-inner { grid-template-columns:1fr; min-height:auto; padding-top:3.5rem; padding-bottom:2.7rem; } .rx-hero-art { min-height:230px; grid-row:1; } .rx-orbit { width:220px; } .rx-core { width:82px; font-size:1.5rem; } .rx-art-caption { bottom:0; } .rx-route-grid,.rx-results { grid-template-columns:repeat(2,minmax(0,1fr)); } .rx-feature-grid { grid-template-columns:1fr; } .rx-library-head { align-items:start; flex-direction:column; } .rx-search-wrap { width:100%; } }
     @media(max-width:560px) { .rx-wrap { padding-left:1.1rem; padding-right:1.1rem; } .rx-hero h1 { font-size:clamp(2.8rem,13vw,4rem); } .rx-route-grid,.rx-results { grid-template-columns:1fr; } .rx-route { min-height:175px; } .rx-method-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .rx-feature-main { padding:1.4rem; } .rx-intro,.rx-library { padding-top:3rem; padding-bottom:3rem; } }
     @media(prefers-reduced-motion:reduce) { .rx-route,.rx-item { transition:none; } .rx-route:hover { transform:none; } }
@@ -137,6 +144,18 @@
         <span class="rx-route-num">03</span><h3>Research Fundamentals</h3><p>Build familiarity with the biological concepts and scientific language used across the literature.</p><span>Explore fundamentals →</span>
       </a>
     </div>
+  </section>
+
+  <section class="rx-wrap" aria-labelledby="featured-research-title">
+    <article class="rx-featured">
+      <div class="rx-featured-art"><img src="/assets/cagrilintide-amylin-pathway.svg" alt="Conceptual diagram of cagrilintide and amylin receptor biology; not to scale and not a molecular structure."></div>
+      <div class="rx-featured-copy">
+        <p class="rx-section-kicker">Featured Research · Pathway &amp; Clinical Evidence</p>
+        <h2 id="featured-research-title">Cagrilintide and the Amylin Pathway</h2>
+        <p>A closer look at amylin receptor biology, the clinical evidence, and why the distinction between a standalone molecule and a fixed-dose combination matters.</p>
+        <a class="rx-link" href="/research/articles/cagrilintide-amylin-pathway.html">Explore the research</a>
+      </div>
+    </article>
   </section>
 
   <section class="rx-feature-band" aria-labelledby="start-title">
