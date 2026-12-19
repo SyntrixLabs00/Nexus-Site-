@@ -93,7 +93,7 @@
       <div class="cart-summary-row"><span>Shipping &amp; handling</span><strong id="shipping">$0.00</strong></div>
       <div class="cart-summary-row" id="discount-row" hidden><span>Promo discount</span><strong id="discount">−$0.00</strong></div>
       <div class="cart-summary-row total"><span>Estimated total</span><strong id="total">$0.00</strong></div>
-      <p class="cart-shipping" id="shipping-message">A flat $10 shipping charge applies to orders of $150 or less. Free shipping applies above $150.</p>
+      <p class="cart-shipping" id="shipping-message">A flat $10 shipping and handling charge applies to product subtotals of $250 or less. Free shipping applies to product subtotals over $250.</p>
       <div class="cart-progress"><span id="shipping-progress" style="width:0%"></span></div>
       <div class="cart-code"><input id="promo-code" type="text" maxlength="20" autocomplete="off" placeholder="Enter promo code" aria-label="Promo code"><button id="apply-code" type="button">Apply</button></div>
       <p class="cart-code-status" id="code-status" role="status"></p>
@@ -110,7 +110,7 @@
         <label class="cart-check"><input name="ruo" type="checkbox" required><span>I confirm that I am at least 21 years old and that all products are intended exclusively for lawful laboratory research, not human or veterinary use.</span></label>
         <div id="checkout-error" aria-live="assertive"></div>
         <button class="cart-primary" type="submit" id="checkout-button">Continue to checkout</button>
-        <p class="cart-note" id="payment-note">Payment is completed only through the official BTCPay invoice.</p>
+        <p class="cart-note" id="payment-note">Checkout currently accepts Bitcoin and Monero through a secure BTCPay invoice. Card and bank payments are not currently available. The invoice displays the exact amount and available payment methods. <a href="/payment/">Payment details</a>.</p>
         <p class="cart-note cart-assistance">Need assistance? <a href="mailto:admin@nexussequencelabs.com">Email us</a>.</p>
       </form>
     </aside>
@@ -128,7 +128,7 @@
 <script>
 (function(){
   "use strict";
-  var KEY="nsl-cart", SHIPPING=10, FREE_OVER=150;
+  var KEY="nsl-cart", SHIPPING=10, FREE_OVER=250;
   var CODE_ENDS=Date.parse("2026-12-26T04:59:59.000Z");
   var CATALOG={
     bpc157:{name:"BPC-157",size:"10 mg",price:49,image:"/assets/BPC-157%2010MG.png"},
@@ -181,7 +181,7 @@
     $("subtotal").textContent=money(t.sub);$("shipping").textContent=money(t.shipping);$("total").textContent=money(t.total);
     $("discount-row").hidden=!t.discount;$("discount").textContent="−"+money(t.discount);
     var remaining=Math.max(0,FREE_OVER+0.01-t.sub);
-    $("shipping-message").textContent=t.free?"Your order qualifies for free shipping.":t.sub===0?"Free shipping applies to product totals over $150.":"Add "+money(remaining)+" more in products to qualify for free shipping.";
+    $("shipping-message").textContent=t.free?"Your order qualifies for free shipping.":t.sub===0?"Free shipping applies to product totals over $250.":"Add "+money(remaining)+" more in products to qualify for free shipping.";
     $("shipping-progress").style.width=Math.min(100,t.sub/FREE_OVER*100)+"%";
     paintBadge();
   }
