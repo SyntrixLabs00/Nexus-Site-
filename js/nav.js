@@ -34,6 +34,25 @@
     }
   }
 
+
+  // Persistent Telegram support entry point on every page using the shared navigation script.
+  if (!document.getElementById("nsl-telegram-support")) {
+    var supportLink = document.createElement("a");
+    supportLink.id = "nsl-telegram-support";
+    supportLink.className = "nsl-telegram-support";
+    supportLink.href = "https://t.me/NexusSequenceSupportBot";
+    supportLink.target = "_blank";
+    supportLink.rel = "noopener noreferrer";
+    supportLink.setAttribute("aria-label", "Open Nexus Sequence Labs support on Telegram");
+    supportLink.innerHTML = ''
+      + '<span class="nsl-telegram-icon" aria-hidden="true">'
+      + '<svg viewBox="0 0 24 24" focusable="false"><path d="M21.5 3.5 18.2 20c-.25 1.17-.92 1.46-1.86.91l-5.15-3.8-2.48 2.39c-.27.27-.5.5-1.02.5l.37-5.24 9.53-8.61c.41-.37-.09-.57-.64-.2L5.17 13.4.1 11.82c-1.1-.34-1.12-1.1.23-1.64L20.16 2.6c.92-.34 1.73.22 1.34.9Z"/></svg>'
+      + '</span>'
+      + '<span class="nsl-telegram-copy"><strong>NEED HELP?</strong><span>CHAT WITH NEXUS SUPPORT</span></span>'
+      + '<span class="nsl-telegram-arrow" aria-hidden="true">↗</span>';
+    document.body.appendChild(supportLink);
+  }
+
   var tools = header.querySelector(".nsl-tools");
   if (tools && !tools.querySelector(".nsl-socials")) {
     var socials = document.createElement("div");
