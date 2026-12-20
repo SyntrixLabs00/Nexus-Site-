@@ -5,7 +5,7 @@ const TERMS_URL = "https://nexussequencelabs.com/terms/";
 const PRIVACY_URL = "https://nexussequencelabs.com/privacy/";
 const COMPLIANCE_URL = "https://nexussequencelabs.com/compliance/";
 const SUPPORT_INBOX_CHAT_ID = "-5541153036";
-const SUPPORT_PROMPT_MARKER = "NEXUS_SUPPORT_PROMPT";
+const SUPPORT_PROMPT_MARKER = "Nexus Sequence Labs Support";
 
 function menu() {
   return {
