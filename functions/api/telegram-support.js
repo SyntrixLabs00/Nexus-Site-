@@ -4,6 +4,8 @@ const SHIPPING_URL = "https://nexussequencelabs.com/shipping/";
 const TERMS_URL = "https://nexussequencelabs.com/terms/";
 const PRIVACY_URL = "https://nexussequencelabs.com/privacy/";
 const COMPLIANCE_URL = "https://nexussequencelabs.com/compliance/";
+const SUPPORT_INBOX_CHAT_ID = "-5541153036";
+const SUPPORT_PROMPT_MARKER = "NEXUS_SUPPORT_PROMPT";
 
 function menu() {
   return {
@@ -29,13 +31,13 @@ function answerFor(topic) {
     case "policies":
       return "NEXUS POLICIES\n\nTerms: " + TERMS_URL + "\nPrivacy: " + PRIVACY_URL + "\nResearch-use and compliance information: " + COMPLIANCE_URL;
     case "human":
-      return "NEED A PERSON?\n\nOur support team can help with website, checkout, payment-status, and order questions. Please use the contact page and include your order reference if you have one. Do not send wallet recovery phrases, private keys, or passwords.\n\n" + SUPPORT_URL;
+      return SUPPORT_PROMPT_MARKER + "\nNEED A PERSON?\n\nYou're now connected to the Nexus support inbox. Reply to this message with your question and our team will respond here. Include your order reference if relevant. Never send wallet recovery phrases, private keys, or passwords.";
     default:
       return "I can help with website navigation, BTC/Monero checkout, shipping, and store policies. Choose a topic below, or contact our team here: " + SUPPORT_URL;
   }
 }
 
-async function sendTelegram(env, chatId, text, replyMarkup) {
+async function sendTelegram(env, chatId, text, replyMarkup, extra = {}) {
   const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_SUPPORT_BOT_TOKEN + "/sendMessage", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -43,12 +45,18 @@ async function sendTelegram(env, chatId, text, replyMarkup) {
       chat_id: chatId,
       text,
       disable_web_page_preview: true,
-      ...(replyMarkup ? { reply_markup: replyMarkup } : {})
+      ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+      ...extra
     })
   });
   if (!response.ok) throw new Error("Telegram sendMessage failed");
   const result = await response.json();
   if (!result.ok) throw new Error("Telegram API rejected sendMessage");
+  return result.result;
+}
+
+function supportPromptMarkup() {
+  return { force_reply: true, selective: true, input_field_placeholder: "Type your message to Nexus Support…" };
 }
 
 export async function onRequestPost({ request, env }) {
@@ -71,7 +79,9 @@ export async function onRequestPost({ request, env }) {
   const message = update.message;
   const callback = update.callback_query;
   const chatId = message?.chat?.id ?? callback?.message?.chat?.id;
-  // Temporary setup command for retrieving the private Support Inbox group ID.
+  if (!chatId) return Response.json({ ok: true });
+
+  // Temporary setup helper retained until the inbox is verified.
   if (message?.chat?.type !== "private" && /^\/groupid(?:@\w+)?$/i.test(String(message?.text || "").trim())) {
     try {
       await sendTelegram(env, chatId, "Nexus Support Inbox chat ID: " + chatId);
@@ -81,12 +91,45 @@ export async function onRequestPost({ request, env }) {
     return Response.json({ ok: true });
   }
 
-  if (!chatId) return Response.json({ ok: true });
+  // Staff replies to a ticket (or to a prior bot reply) are delivered to that customer.
+  if (message?.chat?.id === Number(SUPPORT_INBOX_CHAT_ID)) {
+    if (message.from?.is_bot || !message.reply_to_message) return Response.json({ ok: true });
+    const ticketText = String(message.reply_to_message.text || message.reply_to_message.caption || "");
+    const customerId = ticketText.match(/Customer chat ID:\s*(-?\d+)/)?.[1];
+    if (!customerId || !String(message.text || "").trim()) return Response.json({ ok: true });
+    const customerReply = SUPPORT_PROMPT_MARKER + "\nNexus Sequence Labs Support:\n" + String(message.text).trim() + "\n\nReply to this message to continue the conversation.";
+    try {
+      await sendTelegram(env, customerId, customerReply, supportPromptMarkup());
+    } catch {
+      // Keep the webhook response generic; no credentials or upstream details are exposed.
+      return new Response("Temporary delivery issue", { status: 502 });
+    }
+    return Response.json({ ok: true });
+  }
+
+  // Customer replies to the bot's force-reply prompt to open or continue a human support conversation.
+  if (message?.chat?.type === "private" && message.from?.is_bot !== true) {
+    const repliedTo = String(message.reply_to_message?.text || "");
+    if (repliedTo.includes(SUPPORT_PROMPT_MARKER)) {
+      const customerText = String(message.text || "").trim();
+      if (!customerText) return Response.json({ ok: true });
+      const customerName = [message.from?.first_name, message.from?.last_name].filter(Boolean).join(" ") || "Telegram customer";
+      const username = message.from?.username ? " (@" + message.from.username + ")" : "";
+      const ticket = "NEXUS SUPPORT TICKET\nCustomer chat ID: " + chatId + "\nCustomer: " + customerName + username + "\n\n" + customerText + "\n\nReply directly to this message to respond to the customer.";
+      try {
+        await sendTelegram(env, SUPPORT_INBOX_CHAT_ID, ticket);
+        const acknowledgement = SUPPORT_PROMPT_MARKER + "\nThanks — your message has been sent to the Nexus support team. Reply to this message if you need to add anything.";
+        await sendTelegram(env, chatId, acknowledgement, supportPromptMarkup());
+      } catch {
+        return new Response("Temporary delivery issue", { status: 502 });
+      }
+      return Response.json({ ok: true });
+    }
+  }
 
   let topic = "menu";
   if (callback) {
     topic = callback.data || "menu";
-    // Acknowledge the button press so Telegram stops showing its loading indicator.
     await fetch("https://api.telegram.org/bot" + env.TELEGRAM_SUPPORT_BOT_TOKEN + "/answerCallbackQuery", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -112,9 +155,8 @@ export async function onRequestPost({ request, env }) {
     : answerFor(topic);
 
   try {
-    await sendTelegram(env, chatId, reply, topic === "menu" ? menu() : menu());
+    await sendTelegram(env, chatId, reply, topic === "menu" ? menu() : (topic === "human" ? supportPromptMarkup() : menu()));
   } catch {
-    // Do not expose tokens or upstream response details in logs or webhook responses.
     return new Response("Temporary delivery issue", { status: 502 });
   }
 
