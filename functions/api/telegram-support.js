@@ -73,6 +73,16 @@ export async function onRequestPost({ request, env }) {
   const chatId = message?.chat?.id ?? callback?.message?.chat?.id;
   if (!chatId) return Response.json({ ok: true });
 
+  // Private-group setup helper: reveal the current chat ID to group members.
+  if (message?.chat?.type !== "private" && /^\/groupid(?:@\w+)?$/i.test(String(message?.text || "").trim())) {
+    try {
+      await sendTelegram(env, chatId, "Nexus Support Inbox chat ID: " + chatId);
+    } catch {
+      return new Response("Temporary delivery issue", { status: 502 });
+    }
+    return Response.json({ ok: true });
+  }
+
   let topic = "menu";
   if (callback) {
     topic = callback.data || "menu";
