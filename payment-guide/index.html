@@ -8,17 +8,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/css/styles.css">
   <style>
-    .guide{max-width:820px;margin:0 auto;padding:3rem 1.2rem 4rem}
-    .guide h1.page-title{margin-top:0}
-    .guide h2{color:#d4af37;font-size:1.2rem;margin:2rem 0 .7rem}
-    .guide p,.guide li{color:#c8c8c8;line-height:1.7}
-    .guide a{color:#f5d76e}
-    .guide .intro,.guide .callout{border:1px solid rgba(212,175,55,.4);background:#0c0c0c;padding:1rem 1.2rem;margin:1.2rem 0}
-    .guide .callout strong{color:#f5d76e}
-    .guide ol{padding-left:1.4rem}
-    .guide li{padding:.25rem 0}
-    .guide .fine{color:#999;font-size:.9rem}
-  </style>
+.guide{max-width:1120px;margin:0 auto;padding:2.5rem 1.2rem 4.5rem}.guide *{box-sizing:border-box}
+.guide .guide-hero{position:relative;overflow:hidden;border:1px solid rgba(212,175,55,.4);border-radius:22px;padding:clamp(1.5rem,4vw,3.3rem);background:radial-gradient(ellipse at 85% 10%,rgba(212,175,55,.17),transparent 42%),linear-gradient(135deg,#171612,#090909);box-shadow:0 18px 55px #0005}
+.guide .guide-hero:after{content:"₿";position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(8rem,23vw,18rem);line-height:1;color:#d4af370e;font-weight:800;pointer-events:none}
+.guide .guide-hero>*{position:relative;z-index:1}.guide .kicker{color:#e4c35d;letter-spacing:.18em;text-transform:uppercase;font-size:.76rem;font-weight:700;margin:0 0 1rem}
+.guide .guide-hero h1{font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.02;max-width:760px;margin:0 0 1rem;color:#f5f2e9;letter-spacing:-.045em}.guide .guide-hero h1 span{color:#e4c35d}
+.guide .guide-hero p{max-width:700px;color:#c7c5bf;font-size:1.08rem;line-height:1.75;margin:0}
+.guide .pills{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.5rem}.guide .pill{border:1px solid #d4af3755;border-radius:999px;padding:.5rem .85rem;color:#e8d48c;font-size:.83rem;background:#d4af370f}
+.guide .section-title{font-size:clamp(1.55rem,3vw,2rem);color:#f2eee3;margin:3rem 0 .5rem;letter-spacing:-.025em}.guide .lede{color:#aaa;line-height:1.65;margin:0 0 1.3rem}
+.guide .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.3rem 0}.guide .step{border:1px solid #d4af373d;border-radius:16px;background:linear-gradient(160deg,#171715,#0b0b0b);padding:1.35rem}
+.guide .num{display:inline-flex;width:2.2rem;height:2.2rem;align-items:center;justify-content:center;border-radius:50%;border:1px solid #9d8132;color:#f0d477;font-weight:800;margin-bottom:1rem}
+.guide .step h3{color:#f0d477;font-size:1.12rem;margin:0 0 .55rem}.guide .step p{color:#bdbdbd;line-height:1.65;margin:0;font-size:.96rem}
+.guide .warning{display:flex;gap:1rem;align-items:flex-start;border:1px solid #d4af3780;border-radius:15px;padding:1.15rem 1.25rem;margin:1.5rem 0;background:linear-gradient(100deg,#d4af371f,#d4af3706)}
+.guide .warning .symbol{font-size:1.55rem;color:#f0d477}.guide .warning strong{color:#f2d77b}.guide .warning p{color:#d0cbc0;line-height:1.65;margin:.25rem 0 0}
+.guide .wallets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}.guide .wallet{border:1px solid #ffffff20;border-radius:17px;padding:1.4rem;background:#101010}
+.guide .wallet-label{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:#a99a68;font-weight:700}.guide .wallet h3{font-size:1.45rem;color:#f2eee3;margin:.35rem 0 .8rem}
+.guide .wallet ol{padding-left:1.25rem;margin:.4rem 0}.guide .wallet li,.guide .checks li{color:#c8c8c8;line-height:1.65;padding:.28rem 0}.guide .wallet p{color:#999;font-size:.88rem;line-height:1.6;margin:.85rem 0 0}
+.guide a{color:#f2d477;text-decoration:underline;text-underline-offset:3px}.guide .checks{padding-left:1.25rem}
+.guide .fine{color:#929292;font-size:.86rem;line-height:1.65}.guide .help{border:1px solid #d4af3770;border-radius:18px;padding:1.5rem;background:radial-gradient(ellipse at 100% 0%,#d4af371f,transparent 50%),#10100e;margin:2rem 0}
+.guide .help h2{color:#f0d477;margin:0 0 .5rem;font-size:1.5rem}.guide .help p{color:#c8c8c8;line-height:1.7;margin:.3rem 0}
+.guide .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.guide .action{display:inline-block;border-radius:999px;padding:.72rem 1.1rem;border:1px solid #b4943e;background:#d6b54e;color:#111!important;text-decoration:none!important;font-weight:750}.guide .action.secondary{background:transparent;color:#e8d48c!important}
+@media(max-width:760px){.guide .flow,.guide .wallets{grid-template-columns:1fr}.guide .guide-hero{padding:1.5rem}.guide .guide-hero:after{right:-2%;top:60%;font-size:9rem}}
+</style>
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#050505">
   <link rel="icon" href="/mark.png">
@@ -39,45 +50,16 @@
 </header>
 <main>
 <section class="guide">
-  <p style="color:#f5d76e;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem">Nexus Sequence Labs · Payment support</p>
-  <h1 class="page-title">Bitcoin Payment Guide</h1>
-  <p class="intro">Nexus checkout generates a secure BTCPay invoice. If you choose Bitcoin, use the exact BTC amount and the Bitcoin payment destination shown on that invoice. This guide explains where to find the send function in Cash App and PayPal when your account supports external Bitcoin transfers.</p>
-  <div class="callout"><strong>Important — follow the invoice, not a saved address.</strong><br>Open checkout and generate a fresh invoice first. Copy its Bitcoin address or scan its QR code, then send only the exact BTC amount shown. Never send BTC to an address from an email, social message, old order, or a different invoice.</div>
-  <h2>1. Start with your Nexus invoice</h2>
-  <ol>
-    <li>Add your selected items to the cart and continue to checkout.</li>
-    <li>Choose Bitcoin on the BTCPay invoice if it is offered. Confirm the invoice currency, BTC amount, address or QR code, and expiration time.</li>
-    <li>Keep the invoice open while you switch to your wallet app. Use the Bitcoin network and payment type specified by the invoice. Do not select Lightning unless the invoice explicitly provides a Lightning option.</li>
-  </ol>
-  <h2>2. Cash App</h2>
-  <ol>
-    <li>Open Cash App and go to the Money tab, then Bitcoin.</li>
-    <li>Choose Send (Cash App may show this under the send/arrow controls).</li>
-    <li>Scan the Bitcoin QR code on your active Nexus invoice, or paste the invoice's Bitcoin address.</li>
-    <li>Enter the exact BTC amount shown on the invoice. Review the destination and any fee or speed options carefully.</li>
-    <li>Confirm only if the address, network, and amount match the invoice. Return to BTCPay to watch for payment confirmation.</li>
-  </ol>
-  <p class="fine">Cash App supports transfers to external Bitcoin wallets for eligible accounts. Its available withdrawal methods, limits, fees, and timing can vary. Check the details shown in your app before confirming. <a href="https://cash.app/learn/save-invest/what-is-bitcoin" target="_blank" rel="noopener">Cash App Bitcoin help</a>.</p>
-  <h2>3. PayPal</h2>
-  <ol>
-    <li>Open PayPal and go to Finances, then your crypto balance.</li>
-    <li>Select the transfer arrows, then Send.</li>
-    <li>Choose the option to send to an external crypto address. Paste the Bitcoin address from your active Nexus invoice or scan its QR code.</li>
-    <li>Enter the exact BTC amount shown on the invoice. Review the network fee and final transfer details.</li>
-    <li>Confirm only after checking that the asset is Bitcoin (BTC), the destination matches the invoice, and the amount is correct. Return to BTCPay to check payment status.</li>
-  </ol>
-  <p class="fine">PayPal requires eligible, verified accounts for external crypto transfers. PayPal currently lists a 0.001 BTC minimum for external Bitcoin transfers; this may make PayPal unsuitable for invoices below that amount. Fees, limits, availability, and processing time are determined by PayPal and may change. <a href="https://www.paypal.com/us/cshelp/article/how-do-i-transfer-my-crypto-help822" target="_blank" rel="noopener">PayPal crypto transfer instructions</a>.</p>
-  <h2>4. Safety checks before sending</h2>
-  <ul>
-    <li>BTC is not the same as Bitcoin Cash (BCH), and a Bitcoin address is not interchangeable with an address for another asset.</li>
-    <li>Use only the network and payment option shown by the live invoice. A Lightning payment and an on-chain payment are not interchangeable.</li>
-    <li>Bitcoin transfers are generally irreversible. Check the first and last characters of the address and the full amount before confirming.</li>
-    <li>Do not send a second payment if the first one is pending. Contact Nexus support and include your order number.</li>
-    <li>Never share your wallet password, recovery phrase, private keys, or account verification codes with anyone.</li>
-  </ul>
-  <div class="callout"><strong>Need help?</strong><br>If you are unsure whether your wallet can send to the invoice, pause before sending and email <a href="mailto:admin@nexussequencelabs.com">admin@nexussequencelabs.com</a>. Never send funds to an address supplied separately by support.</div>
-  <p class="fine">Cash App and PayPal are independent services. Their terms, supported features, eligibility, fees, and restrictions apply to their users. This guide does not make either service a Nexus checkout processor or imply endorsement by either company. Only use a wallet or transfer feature in a manner permitted by that provider's current terms.</p>
-  <p><a href="/payment/">Read the payment policy</a> · <a href="/shop/">Return to the shop</a></p>
+<div class="guide-hero"><p class="kicker">Nexus Sequence Labs · Checkout support</p><h1>Bitcoin checkout.<br><span>Made simple.</span></h1><p>You don't need to be a crypto expert. If you choose Bitcoin at checkout, this visual walkthrough shows how to pay from a supported wallet app using the secure BTCPay invoice generated for your order.</p><div class="pills"><span class="pill">Step-by-step walkthrough</span><span class="pill">Cash App &amp; PayPal guidance</span><span class="pill">Safety checks included</span></div></div>
+<h2 class="section-title">The process, at a glance</h2><p class="lede">Every payment starts with your own active Nexus invoice. Follow these three steps in order.</p>
+<div class="flow"><article class="step"><span class="num">01</span><h3>Generate your invoice</h3><p>Continue from your cart and choose Bitcoin on the BTCPay invoice, if offered. Keep the invoice open so you can refer to its live amount and payment destination.</p></article><article class="step"><span class="num">02</span><h3>Open your wallet</h3><p>Use a wallet that allows external Bitcoin transfers. Scan the invoice QR code or copy its Bitcoin address into the wallet's send screen.</p></article><article class="step"><span class="num">03</span><h3>Check, send &amp; confirm</h3><p>Enter the exact BTC amount displayed on the invoice. Verify the asset, network and destination, then return to the invoice to monitor confirmation.</p></article></div>
+<div class="warning"><div class="symbol">!</div><div><strong>Only pay the invoice in front of you.</strong><p>Use the address or QR code from your active BTCPay invoice—not a saved address, old order, email, social message, or address supplied separately by anyone. Invoices expire, so check the timer before sending.</p></div></div>
+<h2 class="section-title">Choose your wallet</h2><p class="lede">These are examples of wallet apps that may support external Bitcoin transfers. Features and eligibility vary by account and location.</p>
+<div class="wallets"><article class="wallet"><span class="wallet-label">Wallet walkthrough 01</span><h3>Cash App</h3><ol><li>Open Cash App and go to the Money tab, then Bitcoin.</li><li>Choose Send.</li><li>Scan the QR code on your active Nexus invoice, or paste its Bitcoin address.</li><li>Enter the exact BTC amount shown on the invoice.</li><li>Review the address, network, amount and any fee before confirming.</li></ol><p>External transfers are subject to Cash App account eligibility, limits, fees and availability. <a href="https://cash.app/learn/save-invest/what-is-bitcoin" target="_blank" rel="noopener">Cash App Bitcoin help ↗</a></p></article>
+<article class="wallet"><span class="wallet-label">Wallet walkthrough 02</span><h3>PayPal</h3><ol><li>Open PayPal and go to Finances, then your crypto balance.</li><li>Select the transfer arrows, then Send.</li><li>Choose the external crypto address option.</li><li>Paste or scan the Bitcoin address from your active Nexus invoice.</li><li>Enter the exact BTC amount and carefully review the final transfer details.</li></ol><p>External transfers require an eligible, verified account. PayPal lists a 0.001 BTC minimum for external Bitcoin transfers, which may exceed a smaller invoice. <a href="https://www.paypal.com/us/cshelp/article/how-do-i-transfer-my-crypto-help822" target="_blank" rel="noopener">PayPal transfer instructions ↗</a></p></article></div>
+<h2 class="section-title">Before you press send</h2><ul class="checks"><li>Confirm the asset is Bitcoin (BTC), not Bitcoin Cash (BCH) or another token.</li><li>Use the payment network and option shown by your invoice. On-chain Bitcoin and Lightning are not interchangeable.</li><li>Check the destination and exact amount. Bitcoin transfers are generally irreversible.</li><li>If a payment is pending, do not send a second payment. Contact support with your order number.</li><li>Never share your wallet password, recovery phrase, private keys or verification codes.</li></ul>
+<div class="help"><h2>Still not sure? We're here to help.</h2><p>If your wallet doesn't show an external Bitcoin send option, or you're unsure about a network or invoice, pause before sending. Contact Nexus support and we'll help you understand the checkout steps.</p><div class="actions"><a class="action" href="mailto:admin@nexussequencelabs.com">Email Nexus support</a><a class="action secondary" href="/shop/">Back to the shop</a></div></div>
+<p class="fine">Cash App and PayPal are independent services. Their terms, supported features, eligibility, fees, limits and processing times apply and may change. This guide does not make either service a Nexus checkout processor or imply endorsement by either company. Only use wallet features permitted by your provider. Nexus checkout currently accepts Bitcoin or Monero through BTCPay; this guide covers Bitcoin only.</p><p><a href="/payment/">Read the payment policy</a></p>
 </section>
 </main>
 <footer>
