@@ -1,5 +1,6 @@
 import { onRequestGet, onRequestPost } from "./functions/api/checkout.js";
 import { onRequestPost as onBtcpayWebhook } from "./functions/api/btcpay-webhook.js";
+import { onRequestPost as onTelegramSupport } from "./functions/api/telegram-support.js";
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -40,6 +41,10 @@ export default {
       if (request.method === "GET") return onRequestGet({ request, env });
       if (request.method === "POST") return onRequestPost({ request, env });
       return new Response("Method not allowed", { status: 405 });
+    }
+    if (url.pathname === "/api/telegram/support") {
+      if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+      return onTelegramSupport({ request, env });
     }
     if (url.pathname === "/api/btcpay/webhook") {
       if (env.NSL_ENV === "preview") return new Response("Preview webhook disabled", { status: 503 });
