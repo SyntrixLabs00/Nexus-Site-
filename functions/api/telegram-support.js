@@ -117,7 +117,7 @@ export async function onRequestPost({ request, env }) {
       const username = message.from?.username ? " (@" + message.from.username + ")" : "";
       const ticket = "NEXUS SUPPORT TICKET\nCustomer chat ID: " + chatId + "\nCustomer: " + customerName + username + "\n\n" + customerText + "\n\nReply directly to this message to respond to the customer.";
       try {
-        const sent = await sendTelegram(env, SUPPORT_INBOX_CHAT_ID, ticket);
+        await sendTelegram(env, SUPPORT_INBOX_CHAT_ID, ticket);
         const acknowledgement = SUPPORT_PROMPT_MARKER + "\nThanks — your message has been sent to the Nexus support team. Reply to this message if you need to add anything.";
         await sendTelegram(env, chatId, acknowledgement, supportPromptMarkup());
       } catch {
@@ -139,7 +139,7 @@ export async function onRequestPost({ request, env }) {
     const text = String(message?.text || "").trim().toLowerCase();
     if (text === "/start" || text === "/help" || text === "menu" || text === "start") {
       topic = "menu";
-    } else if (/payment|bitcoin|\\bbtc\\b|monero|\\bxmr\\b|invoice|pending/.test(text)) {
+    } else if (/payment|bitcoin|\bbtc\b|monero|\bxmr\b|invoice|pending/.test(text)) {
       topic = "payments";
     } else if (/ship|shipping|delivery|tracking/.test(text)) {
       topic = "shipping";
