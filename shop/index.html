@@ -9,6 +9,16 @@
   <link rel="stylesheet" href="/css/styles.css">
   <style>
     .nsl-note { color:#aaa; margin:0 0 1rem; font-size:1rem; line-height:1.55; }
+    .shop-page { max-width:1100px; margin:0 auto; padding:2.5rem 1rem 1rem; }
+    .shop-hero { position:relative; overflow:hidden; padding:clamp(1.6rem,4vw,3.2rem); border:1px solid rgba(212,175,55,.42); border-radius:12px; background:radial-gradient(ellipse at 85% 12%,rgba(212,175,55,.16),transparent 42%),linear-gradient(135deg,#15130d,#080808 65%); margin-bottom:1.5rem; }
+    .shop-eyebrow { color:#d4af37; text-transform:uppercase; letter-spacing:.18em; font-size:.73rem; font-weight:750; margin:0 0 .8rem; }
+    .shop-hero h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1.08; margin:0 0 .9rem; color:#f6f3e9; letter-spacing:-.035em; }
+    .shop-hero h1 span { color:#f0cf66; }
+    .shop-lead { max-width:720px; color:#c9c5b9; font-size:1.05rem; line-height:1.75; margin:0; }
+    .shop-hero .nsl-payment-strip { margin:1.25rem 0 .65rem; color:#d4d0c5; }
+    .shop-guide-link { display:inline-flex; align-items:center; gap:.55rem; margin-top:.35rem; color:#f0d477; font-weight:750; text-decoration:underline; text-decoration-color:rgba(240,212,119,.55); text-underline-offset:4px; }
+    .shop-guide-link:hover { color:#fff0bd; }
+    @media(max-width:640px) { .shop-page { padding:1.3rem .85rem 1rem; } .shop-hero { border-radius:9px; } }
     .nsl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; }
     .nsl-card { background:#111; border:1px solid rgba(212,175,55,.28); padding:1.15rem; border-radius:6px; display:flex; flex-direction:column; }
     .nsl-card img { width:100%; height:150px; object-fit:contain; margin-bottom:.75rem; background:#000; }
@@ -100,15 +110,18 @@
     </div>
 </header>
 <main>
-  <section style="max-width:1100px; margin:0 auto; padding:2rem 1rem 1rem;">
-  <h1 class="page-title">Shop</h1>
-
-  <div class="nsl-payment-strip" aria-label="Payment options">
-    <span class="nsl-payment-item"><span class="nsl-payment-glyph" aria-hidden="true">₿</span> Bitcoin</span>
-    <span class="nsl-payment-separator" aria-hidden="true">·</span>
-    <span class="nsl-payment-item"><span class="nsl-payment-glyph nsl-monero-glyph" aria-hidden="true">ɱ</span> Monero</span>
+  <section class="shop-page">
+  <div class="shop-hero">
+    <p class="shop-eyebrow">Nexus Sequence Labs · Research Catalog</p>
+    <h1>Shop <span>Research Compounds</span></h1>
+    <p class="shop-lead">Browse currently available research compounds, review batch documentation, and explore the supporting research context. All materials are supplied strictly for laboratory research use only.</p>
+    <div class="nsl-payment-strip" aria-label="Supported payment methods">
+      <span class="nsl-payment-item"><span class="nsl-payment-glyph" aria-hidden="true">₿</span> Bitcoin</span>
+      <span class="nsl-payment-separator" aria-hidden="true">·</span>
+      <span class="nsl-payment-item"><span class="nsl-payment-glyph nsl-monero-glyph" aria-hidden="true">ɱ</span> Monero</span>
+    </div>
+    <a class="shop-guide-link" href="/payment/">Explore the Bitcoin &amp; Monero payment guide <span aria-hidden="true">→</span></a>
   </div>
-  <p class="nsl-note" style="margin:.35rem 0 1.4rem"><a href="/payment/" style="color:#f5d76e;text-decoration:underline;text-underline-offset:4px;font-weight:700">View the Bitcoin &amp; Monero payment guide →</a> <span style="color:#999">See how secure BTCPay checkout works.</span></p>
 
     <div class="nsl-grid" id="catalog">
 
