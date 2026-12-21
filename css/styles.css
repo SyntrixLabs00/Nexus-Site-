@@ -1469,3 +1469,64 @@ main:has(> section[style*="max-width:760px"]) > section a {color:#e4ca7f;font-we
 @media (max-width: 560px) {
   .nsl-payment-strip { gap: .45rem .65rem; }
 }
+
+
+/* Persistent Telegram support CTA */
+.nsl-telegram-support {
+  position: fixed;
+  right: clamp(14px, 2.2vw, 28px);
+  bottom: clamp(14px, 2.2vw, 28px);
+  z-index: 850;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 66px;
+  padding: .65rem 1rem .65rem .7rem;
+  color: #f7f5ef;
+  text-decoration: none;
+  background: linear-gradient(135deg, #111416 0%, #080a0b 100%);
+  border: 1px solid rgba(201,169,75,.78);
+  border-radius: 999px;
+  box-shadow: 0 12px 34px rgba(0,0,0,.52), 0 0 0 3px rgba(201,169,75,.10);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.nsl-telegram-support:hover {
+  color: #fff;
+  border-color: #e4c66a;
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(0,0,0,.58), 0 0 0 4px rgba(201,169,75,.15);
+}
+.nsl-telegram-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: #229ed9;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+}
+.nsl-telegram-icon svg { display:block; width:23px; height:23px; fill:currentColor; }
+.nsl-telegram-copy { display:flex; flex-direction:column; gap:.08rem; line-height:1.2; }
+.nsl-telegram-copy strong { color:#e4c66a; font-size:.7rem; letter-spacing:.13em; }
+.nsl-telegram-copy > span { color:#f4f2ec; font-size:.76rem; font-weight:750; letter-spacing:.045em; }
+.nsl-telegram-arrow { color:#e4c66a; font-size:1.15rem; margin-left:.15rem; }
+@media (max-width:560px) {
+  .nsl-telegram-support {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    min-height: 58px;
+    gap: .55rem;
+    padding: .5rem .8rem .5rem .55rem;
+  }
+  .nsl-telegram-icon { flex-basis:40px; width:40px; height:40px; }
+  .nsl-telegram-icon svg { width:21px; height:21px; }
+  .nsl-telegram-copy strong { font-size:.64rem; }
+  .nsl-telegram-copy > span { font-size:.69rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nsl-telegram-support { transition:none; }
+  .nsl-telegram-support:hover { transform:none; }
+}
+

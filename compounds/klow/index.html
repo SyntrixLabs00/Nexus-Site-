@@ -33,6 +33,19 @@
 .nsl-product-eyebrow,.nsl-buy-kicker{color:#d4af37;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700}
 .nsl-product-copy .page-title{margin:.4rem 0 .5rem}
 .nsl-product-status{color:#f0d786;font-size:.9rem;font-weight:650;letter-spacing:.04em}
+.nsl-product-subtitle{margin:0 0 .85rem;line-height:1.45}
+.nsl-payment-guide-card{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin-top:1.25rem;padding:1rem 1.15rem;background:linear-gradient(110deg,rgba(212,175,55,.12),rgba(12,12,12,.96) 62%);border:1px solid rgba(212,175,55,.42);border-left:3px solid #d4af37;text-decoration:none;color:#eee;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.nsl-payment-guide-card:hover{border-color:#f0d786;background:linear-gradient(110deg,rgba(212,175,55,.2),rgba(12,12,12,.98) 62%);transform:translateY(-1px)}
+.nsl-payment-guide-copy{display:grid;gap:.2rem}
+.nsl-payment-guide-kicker{color:#d4af37;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.nsl-payment-guide-title{color:#f5d76e;font-size:1rem;font-weight:750}
+.nsl-payment-guide-note{color:#aaa;font-size:.82rem;line-height:1.45}
+.nsl-payment-guide-coins{display:flex;align-items:center;gap:.45rem;flex:0 0 auto}
+.nsl-payment-guide-coin{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#d4af37;color:#111;font-size:1.15rem;font-weight:900}
+.nsl-payment-guide-coin.xmr{background:#e87532;color:#fff}
+.nsl-payment-guide-arrow{color:#f5d76e;font-size:1.3rem;margin-left:.2rem}
+@media(max-width:520px){.nsl-payment-guide-card{align-items:flex-start}.nsl-payment-guide-coins{gap:.25rem}.nsl-payment-guide-coin{width:30px;height:30px;font-size:1rem}}
+
 .nsl-product-copy>p:not(.nsl-product-eyebrow):not(.nsl-product-status):not(.nsl-product-subtitle){color:#c8c8c8;line-height:1.8}
 .nsl-product-docs{display:grid;gap:.55rem;margin-top:1.6rem;padding:1.1rem 1.2rem;border-left:2px solid #d4af37;background:#0b0b0b}
 .nsl-product-docs strong{color:#f0d786;margin-bottom:.15rem}
@@ -108,7 +121,7 @@
       </div>
       <p class="nsl-product-feedback" id="nsl-product-feedback" role="status" aria-live="polite"></p>
       <ul class="nsl-buy-assurances">
-        <li>Batch documentation available above</li>
+        <li>Batch documentation available</li>
         <li>Secure BTCPay invoice checkout</li>
         <li>Bitcoin and Monero accepted</li>
         <li>Free U.S. shipping on product totals over $250</li>
@@ -123,7 +136,10 @@
     <span aria-hidden="true"> · </span>
     <a href="/shipping/">Shipping details</a>
     <span aria-hidden="true"> · </span>
-    <a href="/payment/">Bitcoin &amp; Monero guide</a>
+    <a class="nsl-payment-guide-card" href="/payment/" aria-label="Open the Bitcoin and Monero payment guide">
+      <span class="nsl-payment-guide-copy"><span class="nsl-payment-guide-kicker">Payment walkthrough</span><span class="nsl-payment-guide-title">Bitcoin &amp; Monero checkout</span><span class="nsl-payment-guide-note">See how the secure BTCPay invoice works before you order.</span></span>
+      <span class="nsl-payment-guide-coins" aria-hidden="true"><span class="nsl-payment-guide-coin">₿</span><span class="nsl-payment-guide-coin xmr">ɱ</span><span class="nsl-payment-guide-arrow">→</span></span>
+    </a>
   </section>
 </main>
 <footer>
