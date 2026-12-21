@@ -27,7 +27,7 @@ function answerFor(topic) {
     case "payments":
       return "PAYMENTS\n\nNexus checkout supports Bitcoin (BTC) and Monero (XMR) where enabled. Start from the website checkout and follow the invoice instructions shown for your order.\n\nIf an invoice shows pending, allow the network and invoice processor time to update. If you believe you paid but the order still appears pending, do not pay a second time—contact support with your order reference and transaction details. Never share wallet seed phrases, private keys, or passwords.\n\nPayment guide: " + PAYMENT_URL;
     case "shipping":
-      return "SHIPPING\n\nFree shipping is available on orders over $250. For current shipping details and order questions, see the shipping page.\n\n" + SHIPPING_URL;
+      return "SHIPPING\n\nFree shipping is available on orders over $150. For current shipping details and order questions, see the shipping page.\n\n" + SHIPPING_URL;
     case "policies":
       return "NEXUS POLICIES\n\nTerms: " + TERMS_URL + "\nPrivacy: " + PRIVACY_URL + "\nResearch-use and compliance information: " + COMPLIANCE_URL;
     case "human":
