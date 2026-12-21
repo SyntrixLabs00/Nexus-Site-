@@ -15,11 +15,9 @@
     .shop-hero h1 { font-size:clamp(2rem,5vw,3.25rem); line-height:1.08; margin:0 0 .9rem; color:#f6f3e9; letter-spacing:-.035em; }
     .shop-hero h1 span { color:#f0cf66; }
     .shop-lead { max-width:720px; color:#c9c5b9; font-size:1.05rem; line-height:1.75; margin:0; }
-    .shop-hero .nsl-payment-strip { margin:1.25rem 0 .65rem; color:#d4d0c5; }
-    .shop-guide-link { display:inline-flex; align-items:center; gap:.55rem; margin-top:.35rem; color:#f0d477; font-weight:750; text-decoration:underline; text-decoration-color:rgba(240,212,119,.55); text-underline-offset:4px; }
-    .shop-guide-link:hover { color:#fff0bd; }
-    .shop-payment-card { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; position:relative; overflow:hidden; margin:0 0 1.8rem; padding:1.35rem 1.6rem; border:1px solid rgba(212,175,55,.48); border-left:5px solid #d4af37; background:linear-gradient(110deg,rgba(212,175,55,.12),rgba(10,10,10,.96) 48%); color:inherit; text-decoration:none; transition:border-color .2s ease,background .2s ease,transform .2s ease; }
-    .shop-payment-card:hover { border-color:rgba(240,207,102,.85); background:linear-gradient(110deg,rgba(212,175,55,.17),rgba(10,10,10,.98) 55%); transform:translateY(-1px); }
+    .shop-payment-card { display:flex; align-items:center; justify-content:space-between; gap:1.5rem; position:relative; overflow:hidden; margin:1.45rem 0 0; padding:1.15rem 0 0; border:0; border-top:1px solid rgba(212,175,55,.34); background:transparent; color:inherit; text-decoration:none; transition:color .2s ease; }
+    .shop-payment-card:hover .shop-payment-title { color:#fff0bd; }
+    .shop-payment-card:focus-visible { outline:2px solid #f0cf66; outline-offset:5px; }
     .shop-payment-copy { min-width:0; }
     .shop-payment-eyebrow { margin:0 0 .55rem; color:#d4af37; font-size:.76rem; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
     .shop-payment-title { margin:0 0 .35rem; color:#f1d16c; font-size:clamp(1.1rem,2.2vw,1.45rem); font-weight:800; }
@@ -28,7 +26,7 @@
     .shop-payment-coin { display:grid; place-items:center; width:clamp(48px,4vw,66px); height:clamp(48px,4vw,66px); border-radius:50%; background:#dcb52f; color:#17130a; font-size:2rem; font-weight:900; }
     .shop-payment-coin.monero { background:#ed762e; color:white; font-size:2rem; }
     .shop-payment-arrow { margin-left:.35rem; font-size:2.2rem; line-height:1; }
-    @media(max-width:640px) { .shop-payment-card { padding:1.1rem; gap:.8rem; } .shop-payment-art { gap:.35rem; } .shop-payment-coin { width:42px; height:42px; font-size:1.55rem; } .shop-payment-coin.monero { font-size:1.55rem; } .shop-payment-arrow { font-size:1.7rem; } .shop-payment-desc { font-size:.9rem; } }
+    @media(max-width:640px) { .shop-payment-card { gap:.8rem; } .shop-payment-art { gap:.35rem; } .shop-payment-coin { width:42px; height:42px; font-size:1.55rem; } .shop-payment-coin.monero { font-size:1.55rem; } .shop-payment-arrow { font-size:1.7rem; } .shop-payment-desc { font-size:.9rem; } }
     @media(max-width:640px) { .shop-page { padding:1.3rem .85rem 1rem; } .shop-hero { border-radius:9px; } }
     .nsl-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; }
     .nsl-card { background:#111; border:1px solid rgba(212,175,55,.28); padding:1.15rem; border-radius:6px; display:flex; flex-direction:column; }
@@ -126,15 +124,7 @@
     <p class="shop-eyebrow">Nexus Sequence Labs · Research Catalog</p>
     <h1>Shop <span>Research Compounds</span></h1>
     <p class="shop-lead">Browse currently available research compounds, review batch documentation, and explore the supporting research context. All materials are supplied strictly for laboratory research use only.</p>
-    <div class="nsl-payment-strip" aria-label="Supported payment methods">
-      <span class="nsl-payment-item"><span class="nsl-payment-glyph" aria-hidden="true">₿</span> Bitcoin</span>
-      <span class="nsl-payment-separator" aria-hidden="true">·</span>
-      <span class="nsl-payment-item"><span class="nsl-payment-glyph nsl-monero-glyph" aria-hidden="true">ɱ</span> Monero</span>
-    </div>
-    <a class="shop-guide-link" href="/payment/">Explore the Bitcoin &amp; Monero payment guide <span aria-hidden="true">→</span></a>
-  </div>
-
-  <a class="shop-payment-card" href="/payment/" aria-label="Read the Bitcoin and Monero checkout walkthrough">
+    <a class="shop-payment-card" href="/payment/" aria-label="Read the Bitcoin and Monero checkout walkthrough">
     <div class="shop-payment-copy">
       <p class="shop-payment-eyebrow">Payment Walkthrough</p>
       <h2 class="shop-payment-title">Bitcoin &amp; Monero checkout</h2>
@@ -145,7 +135,8 @@
       <span class="shop-payment-coin monero">ɱ</span>
       <span class="shop-payment-arrow">→</span>
     </div>
-  </a>
+    </a>
+  </div>
 
     <div class="nsl-grid" id="catalog">
 
