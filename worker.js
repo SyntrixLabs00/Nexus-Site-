@@ -16,6 +16,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // Permanent redirects for retired research URLs reported by Search Console.
+    const legacyRedirects = {
+      "/research/studies/retatrutide-phase-2.html": "/compounds/retatrutide/",
+      "/research/articles/receptors-and-pathways.html": "/research/articles/incretin-receptors.html"
+    };
+    const redirectTarget = legacyRedirects[url.pathname];
+    if (redirectTarget) {
+      return Response.redirect(new URL(redirectTarget, url.origin), 301);
+    }
+
     // Preview uses its own Supabase project and never creates or processes live BTCPay invoices.
     if (env.NSL_ENV === "preview" && url.pathname === "/js/supabase-config.js") {
       if (!env.SUPABASE_URL || !env.SUPABASE_PUBLISHABLE_KEY) {
