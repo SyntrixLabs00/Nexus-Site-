@@ -25,6 +25,36 @@
   <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://nexussequencelabs.com/"},{"@type":"ListItem","position":2,"name":"Compounds","item":"https://nexussequencelabs.com/compounds/"},{"@type":"ListItem","position":3,"name":"GHK-Cu","item":"https://nexussequencelabs.com/compounds/ghk-cu/"}]}
 </script>
+
+<style>
+.nsl-product-page{max-width:1120px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+.nsl-product-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.nsl-product-copy{max-width:680px}
+.nsl-product-eyebrow,.nsl-buy-kicker{color:#d4af37;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700}
+.nsl-product-copy .page-title{margin:.4rem 0 .5rem}
+.nsl-product-status{color:#f0d786;font-size:.9rem;font-weight:650;letter-spacing:.04em}
+.nsl-product-copy>p:not(.nsl-product-eyebrow):not(.nsl-product-status):not(.nsl-product-subtitle){color:#c8c8c8;line-height:1.8}
+.nsl-product-docs{display:grid;gap:.55rem;margin-top:1.6rem;padding:1.1rem 1.2rem;border-left:2px solid #d4af37;background:#0b0b0b}
+.nsl-product-docs strong{color:#f0d786;margin-bottom:.15rem}
+.nsl-product-docs a,.nsl-product-next a{color:#f0d786;text-underline-offset:3px}
+.nsl-buy-panel{position:sticky;top:1.5rem;background:linear-gradient(145deg,#121212,#080808);border:1px solid rgba(212,175,55,.42);padding:1.5rem;box-shadow:0 18px 48px rgba(0,0,0,.3)}
+.nsl-buy-kicker{margin:0 0 .9rem}
+.nsl-buy-name{font-size:1.45rem;font-weight:700;color:#f5d76e;margin:0}
+.nsl-buy-size{color:#aaa;font-size:.9rem;margin:.3rem 0}
+.nsl-buy-price{font-size:2rem;font-weight:700;color:#fff;margin:1rem 0}
+.nsl-buy-qty-label{display:block;color:#ccc;font-size:.85rem;margin-bottom:.4rem}
+.nsl-buy-actions{display:grid;grid-template-columns:76px 1fr;gap:.6rem}
+.nsl-product-qty{width:100%;min-height:48px;background:#050505;color:#fff;border:1px solid #555;padding:.5rem;text-align:center;font-size:1rem}
+.nsl-product-add{min-height:48px;border:1px solid #d4af37;background:#d4af37;color:#111;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:.7rem}
+.nsl-product-add:hover{background:#f0d786}
+.nsl-product-feedback{min-height:1.4em;color:#f0d786;font-size:.85rem}
+.nsl-buy-assurances{list-style:none;padding:0;margin:1rem 0;color:#c8c8c8;font-size:.88rem;line-height:1.8}
+.nsl-buy-assurances li:before{content:"✓";color:#d4af37;margin-right:.55rem}
+.nsl-product-cart{display:block;text-align:center;padding:.8rem;border:1px solid rgba(212,175,55,.55);color:#f5d76e;text-decoration:none;font-weight:700}
+.nsl-buy-disclaimer{color:#888;font-size:.76rem;line-height:1.5;margin:1rem 0 0}
+.nsl-product-next{border-top:1px solid #292929;margin-top:2.5rem;padding-top:1.2rem;color:#aaa;font-size:.9rem}
+@media(max-width:760px){.nsl-product-layout{grid-template-columns:1fr}.nsl-buy-panel{position:static}.nsl-product-page{padding:1.6rem 1rem 2.5rem}}
+</style>
 </head>
 <body>
 <script src="/js/age-gate.js"></script>
@@ -51,23 +81,51 @@
       <label class="nsl-iconbtn nsl-burger" for="nsl-nav-toggle"><svg class="nsl-burger-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="nsl-burger-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></label>
     </div>
 </header>
-<main>
-  <section style="max-width:760px; margin:0 auto;">
-    <h1 class="page-title">GHK-Cu</h1>
-    <p style="color:#d4af37; font-weight:600;">Copper-Binding Tripeptide</p>
-        <p style="color:#d4af37; font-weight:600;">In stock · 100 mg</p>
-
-    <p>GHK-Cu is a naturally occurring copper-binding tripeptide. Research has focused on its effects on extracellular matrix remodeling, collagen synthesis, and antioxidant signaling in laboratory models.</p>
-
-    <p>Studies have examined its influence on wound healing pathways, fibroblast activity, and gene expression related to tissue repair. It has also been investigated for its role in copper transport and modulation of inflammatory responses in experimental settings.</p>
-
-    <p>Available research is primarily preclinical. GHK-Cu is supplied strictly for laboratory research use only and is not intended for human or veterinary use.</p>
-    <p><a href="/shop/">View in the shop</a><br>
-    <a href="/certificates/quick/02_GHK-Cu_100mg_Quick_COA_Review.pdf" target="_blank" rel="noopener">Nexus Quick COA Review (PDF)</a><br>
-    <a href="/certificates/COA/ghkcu-100mg-260705.pdf" target="_blank" rel="noopener">View certificate</a></p>
+<main class="nsl-product-page">
+  <section class="nsl-product-layout" aria-labelledby="product-title">
+    <div class="nsl-product-copy">
+      <p class="nsl-product-eyebrow">Nexus Sequence Labs · Research Catalog</p>
+      <h1 class="page-title" id="product-title">GHK-Cu</h1>
+      <p class="nsl-product-subtitle" style="color:#d4af37;font-weight:600;">Copper-Binding Tripeptide</p>
+      <p class="nsl-product-status">Currently listed · 100 mg</p>
+      <p>GHK-Cu is a naturally occurring copper-binding tripeptide. Research has focused on its effects on extracellular matrix remodeling, collagen synthesis, and antioxidant signaling in laboratory models.</p>
+      <p>Studies have examined its influence on wound healing pathways, fibroblast activity, and gene expression related to tissue repair. It has also been investigated for its role in copper transport and modulation of inflammatory responses in experimental settings.</p>
+      <p>Available research is primarily preclinical. GHK-Cu is supplied strictly for laboratory research use only and is not intended for human or veterinary use.</p>
+      <div class="nsl-product-docs">
+        <strong>Batch documentation</strong>
+        <a href="/certificates/quick/02_GHK-Cu_100mg_Quick_COA_Review.pdf" target="_blank" rel="noopener">Nexus Quick COA Review (PDF)</a>
+        <a href="/certificates/COA/ghkcu-100mg-260705.pdf" target="_blank" rel="noopener">View certificate</a>
+      </div>
+    </div>
+    <aside class="nsl-buy-panel" aria-label="GHK-Cu listing details">
+      <p class="nsl-buy-kicker">Available listing</p>
+      <p class="nsl-buy-name">GHK-Cu</p>
+      <p class="nsl-buy-size">100 mg · Laboratory research use only</p>
+      <p class="nsl-buy-price">$65</p>
+      <label class="nsl-buy-qty-label" for="nsl-product-qty">Quantity</label>
+      <div class="nsl-buy-actions">
+        <input id="nsl-product-qty" class="nsl-product-qty" type="number" min="1" max="99" step="1" value="1" inputmode="numeric">
+        <button class="nsl-product-add" type="button" data-id="ghkcu" data-name="GHK-Cu" data-size="100 mg" data-price="65">Add to cart</button>
+      </div>
+      <p class="nsl-product-feedback" id="nsl-product-feedback" role="status" aria-live="polite"></p>
+      <ul class="nsl-buy-assurances">
+        <li>Batch documentation available above</li>
+        <li>Secure BTCPay invoice checkout</li>
+        <li>Bitcoin and Monero accepted</li>
+        <li>Free U.S. shipping on product totals over $250</li>
+      </ul>
+      <a class="nsl-product-cart" href="/cart/">View cart / checkout</a>
+      <p class="nsl-buy-disclaimer">21+ research access. Laboratory research only. Not for human or veterinary use.</p>
+    </aside>
   </section>
-
-  
+  <section class="nsl-product-next">
+    <p>Need more context before reviewing the listing?</p>
+    <a href="/research/articles/how-to-read-a-result.html">Learn how to read a research result</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/shipping/">Shipping details</a>
+    <span aria-hidden="true"> · </span>
+    <a href="/payment/">Bitcoin &amp; Monero guide</a>
+  </section>
 </main>
 <footer>
     <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left; padding:2rem 1rem;">
@@ -80,7 +138,7 @@
       <div>
         <h4 style="color:#d4af37; margin-bottom:0.8rem;">Help</h4>
         <a href="/shipping/">Shipping</a><br>
-        <a href="/payment/">Payment Policies</a><br>
+        <a href="/payment/">Bitcoin &amp; Monero Payment Guide</a><br>
         <a href="/contact/">Contact</a>
       </div>
       <div>
@@ -98,5 +156,7 @@
     </div>
   </footer>
   <script src="/js/nav.js"></script>
+<script src="/js/product-add-to-cart.js"></script>
+
 </body>
 </html>
