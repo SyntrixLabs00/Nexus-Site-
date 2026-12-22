@@ -46,10 +46,17 @@ const ALLOWED_CHECKOUT_ORIGINS = new Set([
 ]);
 
 function allowed(request) {
-  // Only accept browser checkout requests from the canonical HTTPS site origins.
-  // Missing, null, malformed, and unapproved origins are rejected.
+  // Require both the browser Origin and the actual request host to be canonical.
+  // This prevents direct calls through the public workers.dev hostname even if
+  // a non-browser client forges an approved Origin header.
   const origin = request.headers.get("origin") || "";
-  return ALLOWED_CHECKOUT_ORIGINS.has(origin);
+  let requestOrigin = "";
+  try {
+    requestOrigin = new URL(request.url).origin;
+  } catch (e) {
+    return false;
+  }
+  return ALLOWED_CHECKOUT_ORIGINS.has(origin) && origin === requestOrigin;
 }
 
 function stateCode(value) {
