@@ -22,6 +22,26 @@
   <meta name="twitter:title" content="Research Compound Reference | Nexus Sequence Labs">
   <meta name="twitter:description" content="Reference pages for research compounds. Each page says whether the material is in stock or listed for reference only. Not for human or veterinary use.">
   <meta name="twitter:image" content="https://nexussequencelabs.com/mark.png">
+
+  <style>
+    .nsl-compounds-page { max-width: 1240px; margin: 0 auto; padding: clamp(2.5rem, 5vw, 4.5rem) 1.25rem; }
+    .nsl-compounds-eyebrow { color: #d4af37; font-size: .72rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 .75rem; }
+    .nsl-compounds-page .page-title { color: #f4f1e8; margin: 0 0 .8rem; }
+    .nsl-compounds-lead { max-width: 700px; color: #bdbdbd; line-height: 1.7; margin: 0 0 2rem; }
+    .nsl-compounds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.15rem; }
+    .nsl-compound-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; color: inherit; text-decoration: none; background: #0b0b0b; border: 1px solid rgba(212,175,55,.3); box-shadow: 0 12px 35px rgba(0,0,0,.2); transition: border-color .2s, transform .2s; }
+    .nsl-compound-card:hover { border-color: #e3c25a; transform: translateY(-2px); }
+    .nsl-compound-card img { display: block; width: 100%; height: 220px; object-fit: contain; padding: .8rem; background: #f5f2ea; }
+    .nsl-compound-card-body { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.05rem 1.1rem; border-top: 1px solid rgba(212,175,55,.28); }
+    .nsl-compound-card h2 { color: #f5d76e; font-size: .98rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .35rem; }
+    .nsl-compound-size { color: #bdbdbd; font-size: .88rem; letter-spacing: .04em; margin: 0 0 .4rem; }
+    .nsl-compound-price { color: #f4f4f4; font-size: 1.2rem; font-weight: 700; margin: 0 0 .9rem; }
+    .nsl-compound-link { margin-top: auto; padding-top: .75rem; border-top: 1px solid rgba(212,175,55,.22); color: #f5d76e; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .nsl-compounds-footnote { color: #999; font-size: .85rem; margin: 1.5rem 0 0; }
+    @media (max-width: 560px) { .nsl-compounds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; } .nsl-compound-card img { height: 155px; padding: .45rem; } .nsl-compound-card-body { padding: .8rem; } .nsl-compound-card h2 { font-size: .83rem; } .nsl-compound-price { font-size: 1.05rem; } }
+    @media (prefers-reduced-motion: reduce) { .nsl-compound-card { transition: none; } .nsl-compound-card:hover { transform: none; } }
+  </style>
+
 </head>
 <body>
 <script src="/js/age-gate.js"></script>
@@ -51,17 +71,17 @@
 <main>
   <section class="nsl-compounds-page">
     <p class="nsl-compounds-eyebrow">CURRENT RESEARCH CATALOG</p>
-    <h1 class="page-title">Compounds</h1>
-    <p class="nsl-compounds-lead">A focused selection of currently listed research compounds. Each reference page provides compound-specific context and current availability.</p>
+    <h1 class="page-title">Available Compounds</h1>
+    <p class="nsl-compounds-lead">Browse our currently available research compounds and product details. Each listing links to its compound-specific research profile.</p>
     <div class="nsl-compounds-grid">
-      <a href="/compounds/bpc-157/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>BPC-157</h2><p>Synthetic peptide studied in preclinical tissue-repair research models.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/ghk-cu/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>GHK-Cu</h2><p>Copper-binding tripeptide studied in tissue-remodeling and gene-expression research.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/klow/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>KLOW</h2><p>Research blend listing KPV, GHK-Cu, BPC-157, and TB-500.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/mots-c/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>MOTS-c</h2><p>Mitochondrial-derived peptide studied in metabolic regulation research.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/retatrutide/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>Retatrutide</h2><p>Investigational triple GIP, GLP-1, and glucagon receptor agonist; not FDA-approved.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/semaglutide/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>Semaglutide</h2><p>GLP-1 receptor agonist studied in metabolic and glucose-regulation research.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/tb-500/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>TB-500</h2><p>Thymosin beta-4-related research material associated with tissue-repair models.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
-      <a href="/compounds/tesamorelin/" class="nsl-compound-card"><span class="nsl-compound-status">IN STOCK</span><h2>Tesamorelin</h2><p>Growth hormone-releasing hormone analogue studied in endocrine research.</p><span class="nsl-compound-link">View research profile <span aria-hidden="true">→</span></span></a>
+      <a href="/compounds/bpc-157/" class="nsl-compound-card"><img src="/assets/BPC-157%2010MG.png" alt="BPC-157, 10 mg"><div class="nsl-compound-card-body"><h2>BPC-157</h2><p class="nsl-compound-size">10 mg</p><p class="nsl-compound-price">$49</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/ghk-cu/" class="nsl-compound-card"><img src="/assets/GHK-Cu%20100MG.png" alt="GHK-Cu, 100 mg"><div class="nsl-compound-card-body"><h2>GHK-Cu</h2><p class="nsl-compound-size">100 mg</p><p class="nsl-compound-price">$65</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/klow/" class="nsl-compound-card"><img src="/assets/KLOW%2080MG.png" alt="KLOW, 80 mg"><div class="nsl-compound-card-body"><h2>KLOW</h2><p class="nsl-compound-size">80 mg</p><p class="nsl-compound-price">$89</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/mots-c/" class="nsl-compound-card"><img src="/assets/MOTS-C%2040MG.png" alt="MOTS-c, 40 mg"><div class="nsl-compound-card-body"><h2>MOTS-c</h2><p class="nsl-compound-size">40 mg</p><p class="nsl-compound-price">$55</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/retatrutide/" class="nsl-compound-card"><img src="/assets/Retatrutide%2010.png" alt="Retatrutide, 10 mg"><div class="nsl-compound-card-body"><h2>Retatrutide</h2><p class="nsl-compound-size">10 mg</p><p class="nsl-compound-price">$69</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/semaglutide/" class="nsl-compound-card"><img src="/assets/Semaglutide%205MG.png" alt="Semaglutide, 5 mg"><div class="nsl-compound-card-body"><h2>Semaglutide</h2><p class="nsl-compound-size">5 mg</p><p class="nsl-compound-price">$49</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/tb-500/" class="nsl-compound-card"><img src="/assets/TB-500%2010MG.png" alt="TB-500, 10 mg"><div class="nsl-compound-card-body"><h2>TB-500</h2><p class="nsl-compound-size">10 mg</p><p class="nsl-compound-price">$45</p><span class="nsl-compound-link">View compound →</span></div></a>
+      <a href="/compounds/tesamorelin/" class="nsl-compound-card"><img src="/assets/Tesamorelin%2010MG.png" alt="Tesamorelin, 10 mg"><div class="nsl-compound-card-body"><h2>Tesamorelin</h2><p class="nsl-compound-size">10 mg</p><p class="nsl-compound-price">$65</p><span class="nsl-compound-link">View compound →</span></div></a>
     </div>
     <p class="nsl-compounds-footnote">All materials are offered strictly for laboratory research use. Not for human or veterinary use.</p>
   </section>
