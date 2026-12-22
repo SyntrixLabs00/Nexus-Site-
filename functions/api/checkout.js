@@ -40,13 +40,16 @@ function moneroConfigured(env) {
   return String(env.BTCPAY_XMR_ENABLED || "").toLowerCase() === "true";
 }
 
+const ALLOWED_CHECKOUT_ORIGINS = new Set([
+  "https://nexussequencelabs.com",
+  "https://www.nexussequencelabs.com"
+]);
+
 function allowed(request) {
+  // Only accept browser checkout requests from the canonical HTTPS site origins.
+  // Missing, null, malformed, and unapproved origins are rejected.
   const origin = request.headers.get("origin") || "";
-  if (!origin) return true;
-  let host = "";
-  try { host = new URL(origin).hostname; } catch (e) { return false; }
-  if (host === "nexussequencelabs.com" || host === "www.nexussequencelabs.com") return true;
-  return host.endsWith(".pages.dev") && host.toLowerCase().indexOf("nexus") !== -1;
+  return ALLOWED_CHECKOUT_ORIGINS.has(origin);
 }
 
 function stateCode(value) {
@@ -91,6 +94,19 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   if (!allowed(context.request)) return json({ error: "checkout_failed" }, 403);
   if (!configured(context.env)) return json({ error: "not_configured" }, 503);
+
+  // Cloudflare sets CF-Connecting-IP at the edge. This is a short-window
+  // abuse brake; Cloudflare's built-in limiter is approximate and per location.
+  const clientIp = context.request.headers.get("CF-Connecting-IP");
+  if (!clientIp) return json({ error: "checkout_unavailable" }, 503);
+  try {
+    const limit = await context.env.CHECKOUT_LIMITER.limit({ key: clientIp });
+    if (!limit.success) return json({ error: "rate_limited" }, 429);
+  } catch (error) {
+    // Fail closed if the limiter binding is unavailable or errors.
+    console.error("Checkout rate limiter unavailable:", error && error.message || String(error));
+    return json({ error: "checkout_unavailable" }, 503);
+  }
 
   let body;
   try { body = await context.request.json(); } catch (e) { return json({ error: "bad_cart" }, 400); }
