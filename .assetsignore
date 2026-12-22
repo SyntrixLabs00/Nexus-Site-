@@ -3,3 +3,8 @@ functions
 wrangler.json
 .git
 .assetsignore
+_headers
+.env*
+.dev.vars*
+*.pem
+*.key
