@@ -78,7 +78,7 @@ const worker = {
     const assetResponse = await env.ASSETS.fetch(request);
     const assetHeaders = new Headers(assetResponse.headers);
     if ((request.method === "GET" || request.method === "HEAD") &&
-        /text\\/html/i.test(assetHeaders.get("content-type") || "")) {
+        (assetHeaders.get("content-type") || "").includes("text/html")) {
       // Keep HTML pages current after production releases; static assets remain cacheable.
       assetHeaders.set("Cache-Control", "no-cache, max-age=0, must-revalidate");
       assetHeaders.set("CDN-Cache-Control", "no-store");
