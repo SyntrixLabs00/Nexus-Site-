@@ -1,7 +1,12 @@
 {
-  "name": "nexus-site","main": "worker.js",
+  "name": "nexus-site",
+  "main": "worker.js",
   "compatibility_date": "2026-12-05",
-  "send_email": [{ "name": "EMAIL" }],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
@@ -21,5 +26,15 @@
       "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_aOD85z1kys__7ex_fCZ8WQ_-YuwMmYI",
       "BTCPAY_XMR_ENABLED": "false"
     }
-  }
+  },
+  "ratelimits": [
+    {
+      "name": "CHECKOUT_LIMITER",
+      "namespace_id": "2026122101",
+      "simple": {
+        "limit": 5,
+        "period": 10
+      }
+    }
+  ]
 }
