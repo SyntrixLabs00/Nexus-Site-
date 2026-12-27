@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+<title id="title">GHK-Cu research map</title><desc id="desc">A conceptual map of GHK peptide complexing with copper and three separate evidence domains: fibroblast matrix studies, animal wound models, and limited human topical research.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121619"/><stop offset="1" stop-color="#07090a"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9b7934"/><stop offset=".5" stop-color="#e5c56b"/><stop offset="1" stop-color="#9b7934"/></linearGradient></defs>
+<rect width="1200" height="620" fill="url(#bg)"/>
+<g opacity=".12" stroke="#c9a348" stroke-width="1"><path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/><path d="M100 0V620M200 0V620M300 0V620M400 0V620M500 0V620M600 0V620M700 0V620M800 0V620M900 0V620M1000 0V620M1100 0V620"/></g>
+<text x="64" y="68" fill="#c9a348" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">NEXUS SEQUENCE LABS · RESEARCH MAP</text>
+<text x="64" y="118" fill="#f2f0e8" font-family="Georgia,serif" font-size="40">GHK-Cu: chemistry to evidence</text>
+<rect x="64" y="168" width="1072" height="170" rx="8" fill="#0d1113" stroke="#9c7b38" stroke-opacity=".65"/>
+<text x="104" y="220" fill="#aeb5b8" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">TRIPEPTIDE</text>
+<text x="104" y="278" fill="#f5f1e6" font-family="Georgia,serif" font-size="40">GHK</text>
+<text x="104" y="310" fill="#b9c0c2" font-family="Arial,sans-serif" font-size="18">Gly · His · Lys</text>
+<path d="M350 255H475" stroke="url(#gold)" stroke-width="3"/><path d="M460 243L476 255L460 267" fill="none" stroke="#d9b95f" stroke-width="3"/>
+<circle cx="585" cy="255" r="55" fill="#171a1b" stroke="url(#gold)" stroke-width="3"/><text x="585" y="265" text-anchor="middle" fill="#f0d27a" font-family="Arial,sans-serif" font-size="26" font-weight="700">Cu²⁺</text>
+<path d="M650 255H765" stroke="url(#gold)" stroke-width="3"/><path d="M750 243L766 255L750 267" fill="none" stroke="#d9b95f" stroke-width="3"/>
+<text x="810" y="238" fill="#aeb5b8" font-family="Arial,sans-serif" font-size="17" letter-spacing="2">COPPER COMPLEX</text><text x="810" y="288" fill="#f5f1e6" font-family="Georgia,serif" font-size="36">GHK-Cu</text>
+<text x="64" y="390" fill="#c9a348" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">THREE DISTINCT EVIDENCE DOMAINS</text>
+<g>
+<rect x="64" y="420" width="330" height="140" rx="6" fill="#0c1012" stroke="#8d7138" stroke-opacity=".8"/>
+<text x="92" y="463" fill="#e4cf91" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">01 · IN VITRO</text><text x="92" y="505" fill="#f3f1ea" font-family="Georgia,serif" font-size="27">Fibroblast studies</text><text x="92" y="535" fill="#aeb5b8" font-family="Arial,sans-serif" font-size="16">Collagen · MMP · TIMP</text>
+<rect x="435" y="420" width="330" height="140" rx="6" fill="#0c1012" stroke="#8d7138" stroke-opacity=".8"/>
+<text x="463" y="463" fill="#e4cf91" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">02 · ANIMAL MODELS</text><text x="463" y="505" fill="#f3f1ea" font-family="Georgia,serif" font-size="27">Wound research</text><text x="463" y="535" fill="#aeb5b8" font-family="Arial,sans-serif" font-size="16">Matrix · repair markers</text>
+<rect x="806" y="420" width="330" height="140" rx="6" fill="#0c1012" stroke="#8d7138" stroke-opacity=".8"/>
+<text x="834" y="463" fill="#e4cf91" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">03 · HUMAN DATA</text><text x="834" y="505" fill="#f3f1ea" font-family="Georgia,serif" font-size="27">Limited topical studies</text><text x="834" y="535" fill="#aeb5b8" font-family="Arial,sans-serif" font-size="16">Small · formulation-specific</text>
+</g>
+<text x="64" y="595" fill="#858e91" font-family="Arial,sans-serif" font-size="14">Conceptual summary · not a molecular structure or clinical efficacy claim</text>
+</svg>
