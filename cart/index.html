@@ -91,12 +91,9 @@
       </div>
       <div class="cart-summary-row"><span>Products</span><strong id="subtotal">$0.00</strong></div>
       <div class="cart-summary-row"><span>Shipping &amp; handling</span><strong id="shipping">$0.00</strong></div>
-      <div class="cart-summary-row" id="discount-row" hidden><span>Promo discount</span><strong id="discount">−$0.00</strong></div>
       <div class="cart-summary-row total"><span>Estimated total</span><strong id="total">$0.00</strong></div>
       <p class="cart-shipping" id="shipping-message">A flat $10 shipping and handling charge applies to product subtotals of $150 or less. Free shipping applies to product subtotals over $150.</p>
       <div class="cart-progress"><span id="shipping-progress" style="width:0%"></span></div>
-      <div class="cart-code"><input id="promo-code" type="text" maxlength="20" autocomplete="off" placeholder="Enter promo code" aria-label="Promo code"><button id="apply-code" type="button">Apply</button></div>
-      <p class="cart-code-status" id="code-status" role="status"></p>
       <form class="cart-form" id="order-form" novalidate>
         <h3>Contact &amp; shipping details</h3>
         <label class="cart-field">Full name<input name="name" autocomplete="name" maxlength="80" required></label>
@@ -139,7 +136,7 @@
     tb500:{name:"TB-500",size:"10 mg",price:45,image:"/assets/TB-500%2010MG.png"},
     tesa:{name:"Tesamorelin",size:"10 mg",price:65,image:"/assets/Tesamorelin%2010MG.png"}
   };
-  var cart={},code="",bitcoinOn=false,moneroOn=false;
+  var cart={},bitcoinOn=false,moneroOn=false;
   var $=function(id){return document.getElementById(id);};
   var money=function(n){return "$"+n.toFixed(2);};
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -157,7 +154,7 @@
   function totals(){
     var sub=0,count=0;Object.keys(cart).forEach(function(id){sub+=cart[id].price*cart[id].qty;count+=cart[id].qty;});
     var free=sub>FREE_OVER,shipping=sub===0||free?0:SHIPPING,discount=0;
-    return {sub:sub,count:count,shipping:shipping,discount:discount,total:sub+shipping-discount,free:free};
+    return {sub:sub,count:count,shipping:shipping,total:sub+shipping,free:free};
   }
   function paintBadge(){
     var badge=document.querySelector(".nsl-badge");if(!badge)return;
@@ -177,16 +174,10 @@
       }).join("");
     }
     $("subtotal").textContent=money(t.sub);$("shipping").textContent=money(t.shipping);$("total").textContent=money(t.total);
-    $("discount-row").hidden=!t.discount;$("discount").textContent="−"+money(t.discount);
     var remaining=Math.max(0,FREE_OVER+0.01-t.sub);
     $("shipping-message").textContent=t.free?"Your order qualifies for free shipping.":t.sub===0?"Free shipping applies to product totals over $150.":"Add "+money(remaining)+" more in products to qualify for free shipping.";
     $("shipping-progress").style.width=Math.min(100,t.sub/FREE_OVER*100)+"%";
     paintBadge();
-  }
-  function setCode(){
-    var entered=$("promo-code").value.trim().toUpperCase();
-    if(!entered){code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status";$("code-status").textContent="Enter a code if you have one.";render();return;}
-    code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status bad";$("code-status").textContent="No promotional codes are currently active.";render();
   }
   function showError(message){$("checkout-error").innerHTML='<p class="cart-alert error">'+escapeHtml(message)+'</p>';}
   var STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",AA:"Armed Forces Americas",AE:"Armed Forces Europe",AP:"Armed Forces Pacific",AS:"American Samoa",GU:"Guam",MP:"Northern Mariana Islands",PR:"Puerto Rico",VI:"U.S. Virgin Islands"};
@@ -222,7 +213,7 @@
     var ids=Object.keys(cart);if(!ids.length){showError("Your cart is empty.");return;}
     var btn=$("checkout-button");btn.disabled=true;btn.textContent="Opening secure checkout…";
     fetch("/api/checkout",{method:"POST",headers:{"content-type":"application/json","accept":"application/json"},body:JSON.stringify({
-      items:ids.map(function(id){return {id:id,qty:cart[id].qty};}),code:code,
+      items:ids.map(function(id){return {id:id,qty:cart[id].qty};}),
       name:f.elements.namedItem("name").value.trim(),email:f.elements.namedItem("email").value.trim(),addr:f.elements.namedItem("addr").value.trim(),
       city:f.elements.namedItem("city").value.trim(),state:f.elements.namedItem("state").value.trim(),zip:f.elements.namedItem("zip").value.trim(),ruo:f.elements.namedItem("ruo").checked
     })}).then(function(r){return r.json().then(function(d){return {status:r.status,data:d||{}};});})
@@ -244,8 +235,6 @@
     var q=parseInt(ev.target.value,10);if(!q)delete cart[id];else cart[id].qty=clamp(q);save();render();
   });
   $("clear-cart").addEventListener("click",function(){if(!Object.keys(cart).length)return;if(window.confirm("Clear all items from your cart?")){cart={};save();render();}});
-  $("apply-code").addEventListener("click",setCode);
-  $("promo-code").addEventListener("keydown",function(ev){if(ev.key==="Enter"){ev.preventDefault();setCode();}});
   $("order-form").addEventListener("submit",submit);
   window.addEventListener("storage",function(ev){if(ev.key===KEY){cart={};load();render();}});
   fetch("/api/checkout",{headers:{"accept":"application/json"}}).then(function(r){return r.json();}).then(function(d){
