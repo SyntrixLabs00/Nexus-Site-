@@ -97,7 +97,6 @@
       <div class="cart-progress"><span id="shipping-progress" style="width:0%"></span></div>
       <div class="cart-code"><input id="promo-code" type="text" maxlength="20" autocomplete="off" placeholder="Enter promo code" aria-label="Promo code"><button id="apply-code" type="button">Apply</button></div>
       <p class="cart-code-status" id="code-status" role="status"></p>
-      <p class="cart-note">Current offer: <strong>HOLIDAY10</strong> takes 10% off the product subtotal through December 25, 2026 (11:59 p.m. ET).</p>
       <form class="cart-form" id="order-form" novalidate>
         <h3>Contact &amp; shipping details</h3>
         <label class="cart-field">Full name<input name="name" autocomplete="name" maxlength="80" required></label>
@@ -112,7 +111,7 @@
         <div id="checkout-error" aria-live="assertive"></div>
         <button class="cart-primary" type="submit" id="checkout-button">Continue to checkout</button>
         <p class="cart-note" id="payment-note">Checkout currently accepts Bitcoin and Monero through a secure BTCPay invoice. Card and bank payments are not currently available. The invoice displays the exact amount and available payment methods. <a href="/payment/">Payment details</a>.</p>
-        <p class="cart-note cart-assistance">Need assistance? <a href="mailto:admin@nexussequencelabs.com">Email us</a>.</p>
+        <p class="cart-note cart-assistance">Need assistance? <a href="mailto:admin@nexussequencelabs.com">Email us</a> or <a href="https://t.me/Nexus_Sequence_Labs" target="_blank" rel="noopener noreferrer">message Nexus on Telegram</a>.</p>
       </form>
     </aside>
   </div>
@@ -130,7 +129,6 @@
 (function(){
   "use strict";
   var KEY="nsl-cart", SHIPPING=10, FREE_OVER=150;
-  var CODE_ENDS=Date.parse("2026-12-26T04:59:59.000Z");
   var CATALOG={
     bpc157:{name:"BPC-157",size:"10 mg",price:49,image:"/assets/BPC-157%2010MG.png"},
     ghkcu:{name:"GHK-Cu",size:"100 mg",price:65,image:"/assets/GHK-Cu%20100MG.png"},
@@ -159,7 +157,6 @@
   function totals(){
     var sub=0,count=0;Object.keys(cart).forEach(function(id){sub+=cart[id].price*cart[id].qty;count+=cart[id].qty;});
     var free=sub>FREE_OVER,shipping=sub===0||free?0:SHIPPING,discount=0;
-    if(code==="HOLIDAY10"&&Date.now()<=CODE_ENDS)discount=Math.round(sub*10)/100;
     return {sub:sub,count:count,shipping:shipping,discount:discount,total:sub+shipping-discount,free:free};
   }
   function paintBadge(){
@@ -189,11 +186,7 @@
   function setCode(){
     var entered=$("promo-code").value.trim().toUpperCase();
     if(!entered){code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status";$("code-status").textContent="Enter a code if you have one.";render();return;}
-    if(entered==="HOLIDAY10"&&Date.now()<=CODE_ENDS){
-      code=entered;try{localStorage.setItem("nsl-promo-code",code);}catch(e){}$("code-status").className="cart-code-status good";$("code-status").textContent="HOLIDAY10 applied — 10% off product subtotal.";render();
-    }else{
-      code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status bad";$("code-status").textContent="That code is not currently active.";render();
-    }
+    code="";try{localStorage.removeItem("nsl-promo-code");}catch(e){}$("code-status").className="cart-code-status bad";$("code-status").textContent="No promotional codes are currently active.";render();
   }
   function showError(message){$("checkout-error").innerHTML='<p class="cart-alert error">'+escapeHtml(message)+'</p>';}
   var STATE_NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",AA:"Armed Forces Americas",AE:"Armed Forces Europe",AP:"Armed Forces Pacific",AS:"American Samoa",GU:"Guam",MP:"Northern Mariana Islands",PR:"Puerto Rico",VI:"U.S. Virgin Islands"};
@@ -266,7 +259,8 @@
       $("checkout-button").textContent="Continue to checkout";
     }
   }).catch(function(){});
-  try{var fromUrl=new URLSearchParams(location.search).get("code")||localStorage.getItem("nsl-promo-code")||"";if(fromUrl){$("promo-code").value=fromUrl;setCode();}}catch(e){}
+  try{localStorage.removeItem("nsl-promo-code");}catch(e){}
+  $("promo-code").disabled=true;$("promo-code").placeholder="No active codes";$("apply-code").disabled=true;$("apply-code").textContent="Unavailable";$("code-status").textContent="No promotional codes are currently active.";
   load();render();
 })();
 </script>
