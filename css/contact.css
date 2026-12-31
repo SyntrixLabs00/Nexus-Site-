@@ -44,3 +44,6 @@
 .nsl-contact-grid {
   padding-top: 0;
 }
+
+.nsl-contact-button-secondary{margin-top:10px;background:transparent;color:#e4c873;border-color:rgba(198,166,79,.45)}
+.nsl-contact-button-secondary:hover{color:#fff0bd;background:rgba(212,175,55,.08)}
