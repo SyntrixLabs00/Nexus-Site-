@@ -31,7 +31,17 @@ function json(body, status) {
 }
 
 function configured(env) {
-  return !!(env.BTCPAY_STORE_ID && env.BTCPAY_API_KEY);
+  // Do not advertise checkout as available unless invoice creation, webhook
+  // verification, order persistence, and abuse limiting are all configured.
+  return !!(
+    env.BTCPAY_STORE_ID &&
+    env.BTCPAY_API_KEY &&
+    env.BTCPAY_WEBHOOK_SECRET &&
+    env.SUPABASE_URL &&
+    env.SUPABASE_SERVICE_ROLE_KEY &&
+    env.CHECKOUT_LIMITER &&
+    typeof env.CHECKOUT_LIMITER.limit === "function"
+  );
 }
 
 // Enable only after the Monero plugin, node, wallet, and store payment method
