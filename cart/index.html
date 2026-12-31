@@ -52,7 +52,7 @@
     .cart-progress{height:4px;background:#292929;border-radius:9px;overflow:hidden;margin-top:.55rem}
     .cart-progress span{display:block;height:100%;background:#c9a94b}
     @media(max-width:800px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}}
-    @media(max-width:520px){.cart-item{grid-template-columns:70px minmax(0,1fr);gap:.75rem}.cart-thumb{width:70px;height:78px}.cart-line-total{grid-column:2;justify-self:start}.cart-two{grid-template-columns:1fr}.cart-actions{align-items:flex-start;flex-direction:column}.cart-code button{padding:.65rem .75rem}}
+    @media(max-width:520px){.cart-item{grid-template-columns:70px minmax(0,1fr);gap:.75rem}.cart-thumb{width:70px;height:78px}.cart-line-total{grid-column:2;justify-self:start}.cart-two{grid-template-columns:1fr}.cart-actions{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
@@ -150,7 +150,7 @@
   function save(){try{localStorage.setItem(KEY,JSON.stringify(cart));}catch(e){$("checkout-error").innerHTML='<p class="cart-alert error">This browser could not save your cart. Keep this page open until checkout is complete.</p>';}}
   function totals(){
     var sub=0,count=0;Object.keys(cart).forEach(function(id){sub+=cart[id].price*cart[id].qty;count+=cart[id].qty;});
-    var free=sub>FREE_OVER,shipping=sub===0||free?0:SHIPPING,discount=0;
+    var free=sub>FREE_OVER,shipping=sub===0||free?0:SHIPPING;
     return {sub:sub,count:count,shipping:shipping,total:sub+shipping,free:free};
   }
   function paintBadge(){
