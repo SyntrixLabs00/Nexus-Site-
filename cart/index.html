@@ -34,11 +34,8 @@
     .cart-summary-row{display:flex;justify-content:space-between;gap:1rem;color:#bfc2c2;margin:.65rem 0;font-size:.92rem}
     .cart-summary-row.total{border-top:1px solid rgba(201,169,75,.25);padding-top:1rem;margin-top:1rem;color:#f5d982;font-size:1.2rem;font-weight:750}
     .cart-shipping{margin:1rem 0;padding:.8rem .9rem;background:rgba(201,169,75,.07);border:1px solid rgba(201,169,75,.16);border-radius:6px;color:#d9c47f;font-size:.86rem}
-    .cart-code{display:flex;gap:.5rem;margin-top:1.2rem}
-    .cart-code input,.cart-field input{min-width:0;width:100%;background:#050505;border:1px solid #454545;border-radius:5px;padding:.75rem;color:#f4f4f4;font:inherit}
-    .cart-code button,.cart-primary{background:linear-gradient(135deg,#e3c878,#b99543);color:#15130d;border:1px solid #d4af37;border-radius:5px;padding:.7rem 1rem;font-weight:800;cursor:pointer;white-space:nowrap}
-    .cart-code-status{min-height:1.3em;color:#b7bdbe;font-size:.82rem;margin-top:.45rem}
-    .cart-code-status.good{color:#e4cf8e}.cart-code-status.bad{color:#e6a7a0}
+    .cart-field input{min-width:0;width:100%;background:#050505;border:1px solid #454545;border-radius:5px;padding:.75rem;color:#f4f4f4;font:inherit}
+    .cart-primary{background:linear-gradient(135deg,#e3c878,#b99543);color:#15130d;border:1px solid #d4af37;border-radius:5px;padding:.7rem 1rem;font-weight:800;cursor:pointer;white-space:nowrap}
     .cart-actions{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-top:1.2rem}
     .cart-secondary{color:#d6c17e;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
     .cart-form{display:grid;gap:.8rem;margin-top:1.25rem}
@@ -222,7 +219,7 @@
         try{var u=new URL(res.data.checkoutLink);if(u.protocol==="https:"&&u.hostname==="btcpay.nexussequencelabs.com"){window.location.href=u.toString();return;}}catch(e){}
       }
       btn.disabled=false;btn.textContent="Continue to checkout";
-      var messages={bad_address:"Check the contact and U.S. shipping details.",research_ack_required:"Confirm the 21+ laboratory research acknowledgment.",bad_code:"The promo code is no longer valid. Remove it and try again.",bad_cart:"The cart could not be priced. Refresh and try again.",not_configured:"Checkout is not available right now. Please email us for assistance.",order_record_failed:"The invoice could not be recorded. No payment was taken."};
+      var messages={bad_address:"Check the contact and U.S. shipping details.",research_ack_required:"Confirm the 21+ laboratory research acknowledgment.",bad_cart:"The cart could not be priced. Refresh and try again.",not_configured:"Checkout is not available right now. Please email us for assistance.",order_record_failed:"The invoice could not be recorded. No payment was taken."};
       showError(messages[res.data.error]||"Checkout could not be opened. Please email us for assistance.");
     }).catch(function(){btn.disabled=false;btn.textContent="Continue to secure checkout";showError("A connection error prevented checkout. Please email us for assistance.");});
   }
@@ -248,8 +245,6 @@
       $("checkout-button").textContent="Continue to checkout";
     }
   }).catch(function(){});
-  try{localStorage.removeItem("nsl-promo-code");}catch(e){}
-  $("promo-code").disabled=true;$("promo-code").placeholder="No active codes";$("apply-code").disabled=true;$("apply-code").textContent="Unavailable";$("code-status").textContent="No promotional codes are currently active.";
   load();render();
 })();
 </script>
