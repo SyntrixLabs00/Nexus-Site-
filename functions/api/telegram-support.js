@@ -47,7 +47,8 @@ async function sendTelegram(env, chatId, text, replyMarkup, extra = {}) {
       disable_web_page_preview: true,
       ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
       ...extra
-    })
+    }),
+    signal: AbortSignal.timeout(10000)
   });
   if (!response.ok) throw new Error("Telegram sendMessage failed");
   const result = await response.json();
@@ -70,8 +71,11 @@ export async function onRequestPost({ request, env }) {
   }
 
   let update;
+  let raw;
   try {
-    update = await request.json();
+    raw = await request.text();
+    if (raw.length > 65536) return new Response("Payload too large", { status: 413 });
+    update = JSON.parse(raw);
   } catch {
     return new Response("Bad request", { status: 400 });
   }
@@ -80,16 +84,6 @@ export async function onRequestPost({ request, env }) {
   const callback = update.callback_query;
   const chatId = message?.chat?.id ?? callback?.message?.chat?.id;
   if (!chatId) return Response.json({ ok: true });
-
-  // Temporary setup helper retained until the inbox is verified.
-  if (message?.chat?.type !== "private" && /^\/groupid(?:@\w+)?$/i.test(String(message?.text || "").trim())) {
-    try {
-      await sendTelegram(env, chatId, "Nexus Support Inbox chat ID: " + chatId);
-    } catch {
-      return new Response("Temporary delivery issue", { status: 502 });
-    }
-    return Response.json({ ok: true });
-  }
 
   // Staff replies to a ticket (or to a prior bot reply) are delivered to that customer.
   if (message?.chat?.id === Number(SUPPORT_INBOX_CHAT_ID)) {
@@ -111,7 +105,7 @@ export async function onRequestPost({ request, env }) {
   if (message?.chat?.type === "private" && message.from?.is_bot !== true) {
     const repliedTo = String(message.reply_to_message?.text || "");
     if (repliedTo.includes(SUPPORT_PROMPT_MARKER)) {
-      const customerText = String(message.text || "").trim();
+      const customerText = String(message.text || "").trim().slice(0, 3500);
       if (!customerText) return Response.json({ ok: true });
       const customerName = [message.from?.first_name, message.from?.last_name].filter(Boolean).join(" ") || "Telegram customer";
       const username = message.from?.username ? " (@" + message.from.username + ")" : "";
