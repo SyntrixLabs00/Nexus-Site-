@@ -207,6 +207,7 @@ export async function onRequestPost(context) {
 
   const shippingAddress = [who.addr, who.city, who.state + " " + who.zip, "US"].join(", ");
 
+  let orderPersisted = false;
   try {
     const saved = await fetch(supabaseUrl + "/rest/v1/rpc/apply_btcpay_invoice_event", {
       method: "POST",
@@ -229,8 +230,33 @@ export async function onRequestPost(context) {
       }),
       signal: AbortSignal.timeout(10000)
     });
-    if (!saved.ok) return json({ error: "order_record_failed" }, 502);
-  } catch (e) {
+    orderPersisted = saved.ok;
+  } catch (error) {
+    console.error("Order persistence request failed:", error && error.message || String(error));
+  }
+
+  // A timed-out RPC may still have committed. Confirm by invoice ID before
+  // treating the order as lost or asking the customer to retry checkout.
+  if (!orderPersisted) {
+    try {
+      await readPersistedOrderStatus(context.env, invoiceId);
+      orderPersisted = true;
+    } catch (error) {
+      console.error("Order persistence could not be confirmed:", error && error.message || String(error));
+    }
+  }
+
+  if (!orderPersisted) {
+    await sendOwnerAlert(context.env, "URGENT — unlinked BTCPay invoice " + orderId, [
+      "Event: BTCPay invoice was created but the Nexus order record could not be confirmed.",
+      "Order reference: " + orderId,
+      "Total: $" + dollars(priced.total) + " USD",
+      "Customer: " + who.name,
+      "Customer email: " + who.email,
+      "Items: " + itemDesc,
+      "Invoice requires manual reconciliation. Do not fulfill unless the order and payment are verified.",
+      "BTCPay invoice: " + invoiceId
+    ]);
     return json({ error: "order_record_failed" }, 502);
   }
 
