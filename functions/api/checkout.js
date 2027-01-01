@@ -157,7 +157,7 @@ export async function onRequestPost(context) {
   const store = String(context.env.BTCPAY_STORE_ID).trim();
   if (!/^[A-Za-z0-9]+$/.test(store)) return json({ error: "not_configured" }, 503);
 
-  const orderId = "nsl-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  const orderId = "nsl-" + crypto.randomUUID();
   const itemDesc = priced.lines.map(function (line) {
     return line.qty + " x " + line.name + " " + line.size;
   }).join(", ");
