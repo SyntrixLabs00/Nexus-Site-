@@ -1,4 +1,5 @@
 import { sendOwnerAlert, claimOrderAlert, releaseOrderAlert } from "./order-alerts.js";
+import { readPersistedOrderStatus } from "./order-state.js";
 
 const BTCPAY = "https://btcpay.nexussequencelabs.com";
 
@@ -136,12 +137,25 @@ export async function onRequestPost(context) {
   }
   if (!saved.ok) return response(502, "Order update failed");
 
-  const reviewNeeded = orderStatus === "pending" &&
-    (eventType === "InvoiceInvalid" || ["paidlate", "paidpartial", "paidover", "marked"].includes(additionalStatus));
+  // The database function deliberately preserves terminal order states. Read
+  // the committed state back before choosing an alert so a late settlement
+  // cannot be reported as paid when the order was already cancelled (or vice versa).
+  let persistedStatus;
+  try {
+    persistedStatus = await readPersistedOrderStatus(env, invoiceId);
+  } catch (error) {
+    console.error("Persisted order status verification failed:", error && error.message || String(error));
+    return response(502, "Order status verification failed");
+  }
+
+  const terminalConflict = (orderStatus === "paid" || orderStatus === "cancelled") &&
+    persistedStatus !== orderStatus;
+  const reviewNeeded = terminalConflict || (persistedStatus === "pending" &&
+    (eventType === "InvoiceInvalid" || ["paidlate", "paidpartial", "paidover", "marked"].includes(additionalStatus)));
   let alertType = "";
   let alertSubject = "";
   let alertDetails = [];
-  if (orderStatus === "paid" && eventType === "InvoiceSettled") {
+  if (persistedStatus === "paid" && orderStatus === "paid" && eventType === "InvoiceSettled") {
     alertType = "paid";
     alertSubject = "Payment received — NSL order " + orderNumber;
     alertDetails = [
@@ -154,7 +168,7 @@ export async function onRequestPost(context) {
       "Payment status: PAID",
       "BTCPay invoice: " + invoiceId
     ];
-  } else if (orderStatus === "cancelled" && eventType === "InvoiceExpired") {
+  } else if (persistedStatus === "cancelled" && orderStatus === "cancelled" && eventType === "InvoiceExpired") {
     alertType = "expired";
     alertSubject = "Payment expired — NSL order " + orderNumber;
     alertDetails = [
@@ -179,6 +193,8 @@ export async function onRequestPost(context) {
       "Items: " + items,
       "Invoice status: " + invoiceStatus,
       "Additional status: " + (additionalStatus || "none"),
+      "Persisted order status: " + persistedStatus,
+      terminalConflict ? "WARNING: BTCPay state conflicts with the terminal order state; do not fulfill automatically." : "",
       "BTCPay invoice: " + invoiceId
     ];
   }
