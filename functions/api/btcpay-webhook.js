@@ -148,7 +148,7 @@ export async function onRequestPost(context) {
     return response(502, "Order status verification failed");
   }
 
-  const terminalConflict = (orderStatus === "paid" || orderStatus === "cancelled") &&
+  const terminalConflict = (persistedStatus === "paid" || persistedStatus === "cancelled") &&
     persistedStatus !== orderStatus;
   const reviewNeeded = terminalConflict || (persistedStatus === "pending" &&
     (eventType === "InvoiceInvalid" || ["paidlate", "paidpartial", "paidover", "marked"].includes(additionalStatus)));
