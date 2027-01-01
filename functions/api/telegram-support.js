@@ -70,6 +70,8 @@ export async function onRequestPost({ request, env }) {
     return new Response("Unauthorized", { status: 401 });
   }
 
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > 65536) return new Response("Payload too large", { status: 413 });
   let update;
   let raw;
   try {
