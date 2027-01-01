@@ -125,9 +125,15 @@ export async function onRequestPost(context) {
     return json({ error: "checkout_unavailable" }, 503);
   }
 
+  const declaredLength = Number(context.request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > 16384) return json({ error: "bad_cart" }, 413);
   let body;
-  try { body = await context.request.json(); } catch (e) { return json({ error: "bad_cart" }, 400); }
-  if (!body || typeof body !== "object") return json({ error: "bad_cart" }, 400);
+  try {
+    const raw = await context.request.text();
+    if (raw.length > 16384) return json({ error: "bad_cart" }, 413);
+    body = JSON.parse(raw);
+  } catch (e) { return json({ error: "bad_cart" }, 400); }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "bad_cart" }, 400);
 
   if (body.ruo !== true) return json({ error: "research_ack_required" }, 400);
 
