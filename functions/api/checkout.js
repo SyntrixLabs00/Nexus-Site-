@@ -1,5 +1,6 @@
 import { dollars, quote } from "./order.js";
 import { sendOwnerAlert } from "./order-alerts.js";
+import { readPersistedOrderStatus } from "./order-state.js";
 
 const BTCPAY = "https://btcpay.nexussequencelabs.com";
 
@@ -233,6 +234,18 @@ export async function onRequestPost(context) {
     return json({ error: "order_record_failed" }, 502);
   }
 
+  let persistedStatus = "unknown";
+  try {
+    persistedStatus = await readPersistedOrderStatus(context.env, invoiceId);
+  } catch (error) {
+    console.error("New order status verification failed:", error && error.message || String(error));
+  }
+
+  const statusLabel = persistedStatus === "paid" ? "PAID — verify fulfillment"
+    : persistedStatus === "cancelled" ? "CANCELLED / EXPIRED — verify payment history"
+    : persistedStatus === "pending" ? "Awaiting payment"
+    : "STATUS COULD NOT BE VERIFIED — manual review required";
+
   await sendOwnerAlert(context.env, "New NSL order " + orderId, [
     "Event: New order created",
     "Order: " + orderId,
@@ -240,7 +253,7 @@ export async function onRequestPost(context) {
     "Customer: " + who.name,
     "Customer email: " + who.email,
     "Items: " + itemDesc,
-    "Payment status: Awaiting payment",
+    "Payment status: " + statusLabel,
     "BTCPay invoice: " + invoiceId
   ]);
 
