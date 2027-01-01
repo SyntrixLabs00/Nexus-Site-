@@ -31,6 +31,8 @@ async function validSignature(raw, secret, supplied) {
 
 export async function onRequestPost(context) {
   const env = context.env;
+  const declaredLength = Number(context.request.headers.get("content-length") || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > 65536) return response(413, "Payload too large");
   const raw = await context.request.text();
   // BTCPay invoice events are small JSON documents; cap the body before HMAC work.
   if (raw.length > 65536) return response(413, "Payload too large");
