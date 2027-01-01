@@ -78,7 +78,7 @@ function stateCode(value) {
 
 function clean(value, min, max) {
   const text = String(value || "").trim();
-  if (text.length < min || text.length > max || /[<>]/.test(text)) return "";
+  if (text.length < min || text.length > max || /[<>\u0000-\u001F\u007F]/.test(text)) return "";
   return text;
 }
 
