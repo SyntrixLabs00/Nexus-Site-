@@ -1,5 +1,6 @@
 import { dollars, quote } from "./order.js";
 import { sendOwnerAlert } from "./order-alerts.js";
+import { readPersistedOrderStatus } from "./order-state.js";
 
 const BTCPAY = "https://btcpay.nexussequencelabs.com";
 
@@ -156,7 +157,7 @@ export async function onRequestPost(context) {
   const store = String(context.env.BTCPAY_STORE_ID).trim();
   if (!/^[A-Za-z0-9]+$/.test(store)) return json({ error: "not_configured" }, 503);
 
-  const orderId = "nsl-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  const orderId = "nsl-" + crypto.randomUUID();
   const itemDesc = priced.lines.map(function (line) {
     return line.qty + " x " + line.name + " " + line.size;
   }).join(", ");
@@ -206,6 +207,7 @@ export async function onRequestPost(context) {
 
   const shippingAddress = [who.addr, who.city, who.state + " " + who.zip, "US"].join(", ");
 
+  let orderPersisted = false;
   try {
     const saved = await fetch(supabaseUrl + "/rest/v1/rpc/apply_btcpay_invoice_event", {
       method: "POST",
@@ -228,10 +230,47 @@ export async function onRequestPost(context) {
       }),
       signal: AbortSignal.timeout(10000)
     });
-    if (!saved.ok) return json({ error: "order_record_failed" }, 502);
-  } catch (e) {
+    orderPersisted = saved.ok;
+  } catch (error) {
+    console.error("Order persistence request failed:", error && error.message || String(error));
+  }
+
+  // A timed-out RPC may still have committed. Confirm by invoice ID before
+  // treating the order as lost or asking the customer to retry checkout.
+  if (!orderPersisted) {
+    try {
+      await readPersistedOrderStatus(context.env, invoiceId);
+      orderPersisted = true;
+    } catch (error) {
+      console.error("Order persistence could not be confirmed:", error && error.message || String(error));
+    }
+  }
+
+  if (!orderPersisted) {
+    await sendOwnerAlert(context.env, "URGENT — unlinked BTCPay invoice " + orderId, [
+      "Event: BTCPay invoice was created but the Nexus order record could not be confirmed.",
+      "Order reference: " + orderId,
+      "Total: $" + dollars(priced.total) + " USD",
+      "Customer: " + who.name,
+      "Customer email: " + who.email,
+      "Items: " + itemDesc,
+      "Invoice requires manual reconciliation. Do not fulfill unless the order and payment are verified.",
+      "BTCPay invoice: " + invoiceId
+    ]);
     return json({ error: "order_record_failed" }, 502);
   }
+
+  let persistedStatus = "unknown";
+  try {
+    persistedStatus = await readPersistedOrderStatus(context.env, invoiceId);
+  } catch (error) {
+    console.error("New order status verification failed:", error && error.message || String(error));
+  }
+
+  const statusLabel = persistedStatus === "paid" ? "PAID — verify fulfillment"
+    : persistedStatus === "cancelled" ? "CANCELLED / EXPIRED — verify payment history"
+    : persistedStatus === "pending" ? "Awaiting payment"
+    : "STATUS COULD NOT BE VERIFIED — manual review required";
 
   await sendOwnerAlert(context.env, "New NSL order " + orderId, [
     "Event: New order created",
@@ -240,7 +279,7 @@ export async function onRequestPost(context) {
     "Customer: " + who.name,
     "Customer email: " + who.email,
     "Items: " + itemDesc,
-    "Payment status: Awaiting payment",
+    "Payment status: " + statusLabel,
     "BTCPay invoice: " + invoiceId
   ]);
 

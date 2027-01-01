@@ -60,6 +60,27 @@ function supportPromptMarkup() {
   return { force_reply: true, selective: true, input_field_placeholder: "Type your message to Nexus Support…" };
 }
 
+async function isSupportAdministrator(env, userId) {
+  if (!userId || !env.TELEGRAM_SUPPORT_BOT_TOKEN) return false;
+  try {
+    const response = await fetch(
+      "https://api.telegram.org/bot" + env.TELEGRAM_SUPPORT_BOT_TOKEN + "/getChatMember",
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ chat_id: SUPPORT_INBOX_CHAT_ID, user_id: userId }),
+        signal: AbortSignal.timeout(10000)
+      }
+    );
+    if (!response.ok) return false;
+    const payload = await response.json();
+    if (!payload || payload.ok !== true || !payload.result) return false;
+    return payload.result.status === "creator" || payload.result.status === "administrator";
+  } catch {
+    return false;
+  }
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.TELEGRAM_SUPPORT_BOT_TOKEN || !env.TELEGRAM_SUPPORT_WEBHOOK_SECRET) {
     return new Response("Telegram support is not configured", { status: 503 });
@@ -91,6 +112,12 @@ export async function onRequestPost({ request, env }) {
   // Staff replies to a ticket (or to a prior bot reply) are delivered to that customer.
   if (message?.chat?.id === Number(SUPPORT_INBOX_CHAT_ID)) {
     if (message.from?.is_bot || !message.reply_to_message) return Response.json({ ok: true });
+    // Only Telegram group owners/admins may send customer-facing replies.
+    // Fail closed if Telegram cannot verify the sender's current membership.
+    if (!await isSupportAdministrator(env, message.from?.id)) {
+      console.warn("Ignored support-inbox reply from a non-administrator or unverifiable sender");
+      return Response.json({ ok: true });
+    }
     const ticketText = String(message.reply_to_message.text || message.reply_to_message.caption || "");
     const customerId = ticketText.match(/Customer chat ID:\s*(-?\d+)/)?.[1];
     if (!customerId || !String(message.text || "").trim()) return Response.json({ ok: true });
