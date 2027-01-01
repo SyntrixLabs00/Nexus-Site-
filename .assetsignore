@@ -8,3 +8,7 @@ _headers
 .dev.vars*
 *.pem
 *.key
+# Internal deployment and database material must never be served as website assets.
+supabase
+/docs
+*.sql
