@@ -76,6 +76,7 @@ export async function onRequestPost({ request, env }) {
     raw = await request.text();
     if (raw.length > 65536) return new Response("Payload too large", { status: 413 });
     update = JSON.parse(raw);
+    if (!update || typeof update !== "object") return new Response("Bad request", { status: 400 });
   } catch {
     return new Response("Bad request", { status: 400 });
   }
@@ -91,7 +92,7 @@ export async function onRequestPost({ request, env }) {
     const ticketText = String(message.reply_to_message.text || message.reply_to_message.caption || "");
     const customerId = ticketText.match(/Customer chat ID:\s*(-?\d+)/)?.[1];
     if (!customerId || !String(message.text || "").trim()) return Response.json({ ok: true });
-    const customerReply = SUPPORT_PROMPT_MARKER + "\nNexus Sequence Labs Support:\n" + String(message.text).trim() + "\n\nReply to this message to continue the conversation.";
+    const customerReply = SUPPORT_PROMPT_MARKER + "\nNexus Sequence Labs Support:\n" + String(message.text).trim().slice(0, 3500) + "\n\nReply to this message to continue the conversation.";
     try {
       await sendTelegram(env, customerId, customerReply, supportPromptMarkup());
     } catch {
